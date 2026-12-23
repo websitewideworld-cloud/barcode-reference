@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.2.0 — 2026-12-23
+- Cross-diffed `data/symbologies.json` against `formats/taxonomy.json` and open-source ecosystems (`zint`, `bwipp`).
+- Added 9 newly discovered/missing records: `flattermarken`, `patch-code`, `code-93i`, `dataglyphs`, `hcc2d`, `upnqr`, `cepnet`, `aztec-mesa`, and `codablock-a`.
+- Total catalog expanded to **108 records** (**101** optical barcode records + **7** non-optical related technologies).
+
 ## 2.1.0 — 2026-12-23
 - Added `scripts/audit_completeness.py` checking the Master Catalog checklist (now **93 / 93** items present).
 - Added 13 previously missing records across `data/symbologies_1d.json`, `data/symbologies_2d.json`, and `data/symbologies_other.json`: `isbt-128`, `anker-code`, `usps-fim`, `cpc-4-state`, `data-matrix-ecc000-140`, `dmre`, `datastrip-2d`, `supercode`, `hccb`, `ocr-a`, `ocr-b`, `micr-e-13b`, and `cmc-7` (keeping OCR/MICR strictly under `Related Technology`, `is_barcode_symbology: false`).

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "last_updated": "2026-12-23",
-  "count": 99,
+  "count": 108,
   "symbologies": [
     {
       "id": "anker-code",
@@ -472,6 +472,49 @@
       "source_ids": [
         "aim-code93",
         "zxing-cpp"
+      ]
+    },
+    {
+      "id": "code-93i",
+      "name": "Code 93i",
+      "category": "1D",
+      "family": "Code 93 Family",
+      "variants": [
+        "Code 93i"
+      ],
+      "standard": "AIM USS-Code 93i (extension of Code 93)",
+      "is_barcode_symbology": true,
+      "numeric_support": true,
+      "uppercase_support": true,
+      "lowercase_support": true,
+      "alphabetic_restrictions": "Full ASCII via shift pairs + FNC1–FNC4 control chars",
+      "alphanumeric_support": "Yes",
+      "special_characters": "Full 7-bit ASCII + function codes",
+      "ascii_support": "Full 7-bit ASCII",
+      "unicode_support": "Not supported",
+      "binary_support": false,
+      "character_encoding": "Extended Code 93 adding concatenable symbol support and FNC1–FNC4",
+      "input_length": "Variable (supports symbol concatenation)",
+      "length_type": "variable",
+      "capacity": "Variable alphanumeric/ASCII",
+      "encoding_modes": [
+        "Code 93 + Extended + FNC1–FNC4"
+      ],
+      "checksum": "Dual Modulo 47 check characters (C and K)",
+      "error_correction": "None",
+      "start_stop_patterns": "Code 93 Start/Stop + termination bar",
+      "quiet_zone": "Minimum 10X",
+      "check_digit": "required",
+      "orientation": "Horizontal",
+      "color_support": "Monochrome",
+      "gs1_support": "No (supports FNC1 for industrial framing)",
+      "applications": [
+        "Industrial labeling requiring Code 93 concatenation"
+      ],
+      "official_spec_url": "https://www.aimglobal.org/",
+      "verification_status": "Limited verification",
+      "source_ids": [
+        "aim-code93"
       ]
     },
     {
@@ -2111,6 +2154,49 @@
       ]
     },
     {
+      "id": "dataglyphs",
+      "name": "DataGlyphs",
+      "category": "2D",
+      "family": "Color and Proprietary 2D",
+      "variants": [
+        "Binary micro-slanted glyphs"
+      ],
+      "standard": "Xerox PARC proprietary (1990s)",
+      "is_barcode_symbology": true,
+      "numeric_support": true,
+      "uppercase_support": true,
+      "lowercase_support": true,
+      "alphabetic_restrictions": "Steganographic / binary payload embedding",
+      "alphanumeric_support": "Yes",
+      "special_characters": "Arbitrary binary bytes",
+      "ascii_support": "Full ASCII",
+      "unicode_support": "Application-defined",
+      "binary_support": true,
+      "character_encoding": "Tiny +45° / -45° slanted line glyphs blended into print background/imagery",
+      "input_length": "Variable (scales with printed area)",
+      "length_type": "variable",
+      "capacity": "Up to thousands of bytes per page depending on DPI & glyph size",
+      "encoding_modes": [
+        "Binary micro-glyph"
+      ],
+      "checksum": "Proprietary EC / sync lattice",
+      "error_correction": "Proprietary",
+      "start_stop_patterns": "Distributed sync grid embedded in glyph pattern",
+      "quiet_zone": "Application-dependent",
+      "check_digit": "absent",
+      "orientation": "Omnidirectional / page-aligned",
+      "color_support": "Monochrome or blended grayscale/color tint",
+      "gs1_support": "No",
+      "applications": [
+        "Document tracking",
+        "Anti-counterfeiting",
+        "Paper metadata steganography"
+      ],
+      "official_spec_url": "",
+      "verification_status": "Documented (proprietary)",
+      "source_ids": []
+    },
+    {
       "id": "datastrip-2d",
       "name": "Datastrip 2D (Softstrip)",
       "category": "2D",
@@ -2934,6 +3020,51 @@
       ]
     },
     {
+      "id": "upnqr",
+      "name": "UPNQR (Universal Payment Network QR — Slovenia)",
+      "category": "2D",
+      "family": "Standard QR Code Family",
+      "variants": [
+        "UPNQR (strictly QR Version 15-M, ISO-8859-2)"
+      ],
+      "standard": "ZBS Slovenia UPN QR Specification (over ISO/IEC 18004)",
+      "is_barcode_symbology": true,
+      "numeric_support": true,
+      "uppercase_support": true,
+      "lowercase_support": true,
+      "alphabetic_restrictions": "20-line structured text starting with 'UPNQR' (ISO-8859-2)",
+      "alphanumeric_support": "Yes (ISO-8859-2 Central European)",
+      "special_characters": "Newline-delimited banking fields + Slovenian diacritics (Č, Š, Ž)",
+      "ascii_support": "Yes (ISO-8859-2 superset)",
+      "unicode_support": "No (strictly ISO-8859-2)",
+      "binary_support": false,
+      "character_encoding": "QR Code Model 2 strictly fixed to Version 15 (77x77), EC Level M, ISO-8859-2",
+      "input_length": "Fixed Version 15-M structured payment payload (max ~411 bytes payload spec)",
+      "length_type": "variable",
+      "capacity": "Fixed QR Version 15-M (77x77 modules)",
+      "encoding_modes": [
+        "Byte (ISO-8859-2)"
+      ],
+      "checksum": "Reed-Solomon GF(256) Level M + 3-digit payload control sum",
+      "error_correction": "Reed-Solomon Level M (~15%)",
+      "start_stop_patterns": "Standard QR Version 15 finder/alignment patterns",
+      "quiet_zone": "Minimum 4X",
+      "check_digit": "required",
+      "orientation": "Omnidirectional (360°)",
+      "color_support": "Monochrome",
+      "gs1_support": "No (Slovenian payment standard)",
+      "applications": [
+        "Slovenian bank payment slips"
+      ],
+      "official_spec_url": "https://www.zint.org.uk/manual/chapter/6",
+      "verification_status": "Verified (ecosystem)",
+      "source_ids": [
+        "iso-18004",
+        "zint",
+        "okapibarcode"
+      ]
+    },
+    {
       "id": "vericode",
       "name": "VeriCode",
       "category": "2D",
@@ -2973,6 +3104,49 @@
       "official_spec_url": "",
       "verification_status": "Documented (proprietary)",
       "source_ids": []
+    },
+    {
+      "id": "codablock-a",
+      "name": "Codablock A",
+      "category": "Stacked",
+      "family": "Codablock Family",
+      "variants": [
+        "Codablock A (2 to 22 rows)"
+      ],
+      "standard": "AIM ISS-Codablock A (legacy predecessor to Codablock F)",
+      "is_barcode_symbology": true,
+      "numeric_support": true,
+      "uppercase_support": true,
+      "lowercase_support": false,
+      "alphabetic_restrictions": "Code 39 character set (uppercase A–Z, 0–9, punctuation)",
+      "alphanumeric_support": "Yes (Code 39 43-char set)",
+      "special_characters": "- . space $ / + %",
+      "ascii_support": "43-character Code 39 subset",
+      "unicode_support": "Not supported",
+      "binary_support": false,
+      "character_encoding": "Stacked Code 39 rows (2–22 rows)",
+      "input_length": "Variable (up to 22 rows)",
+      "length_type": "variable",
+      "capacity": "Variable (lower density than Codablock F)",
+      "encoding_modes": [
+        "Code 39 stacked"
+      ],
+      "checksum": "Row-level check characters",
+      "error_correction": "None",
+      "start_stop_patterns": "Code 39-derived row framing",
+      "quiet_zone": "Minimum 10X",
+      "check_digit": "required",
+      "orientation": "Horizontal",
+      "color_support": "Monochrome",
+      "gs1_support": "No",
+      "applications": [
+        "Legacy healthcare/blood banking"
+      ],
+      "official_spec_url": "https://www.zint.org.uk/manual/chapter/6",
+      "verification_status": "Limited verification",
+      "source_ids": [
+        "zint"
+      ]
     },
     {
       "id": "codablock-f",
@@ -3402,6 +3576,49 @@
       ]
     },
     {
+      "id": "aztec-mesa",
+      "name": "Aztec Mesa (Composite Extension)",
+      "category": "Composite",
+      "family": "Aztec Family",
+      "variants": [
+        "Aztec Mesa over linear host barcode"
+      ],
+      "standard": "AIM / Aztec Code extension (ISO/IEC 24778 companion)",
+      "is_barcode_symbology": true,
+      "numeric_support": true,
+      "uppercase_support": true,
+      "lowercase_support": true,
+      "alphabetic_restrictions": "Same modes as Aztec Code",
+      "alphanumeric_support": "Yes",
+      "special_characters": "Full byte range",
+      "ascii_support": "Full ASCII",
+      "unicode_support": "Yes via ECI",
+      "binary_support": true,
+      "character_encoding": "Aztec 2D matrix layers arranged above/below a linear host barcode",
+      "input_length": "Variable (bounded by host width and layer count)",
+      "length_type": "variable",
+      "capacity": "Variable composite 2D payload paired with linear host",
+      "encoding_modes": [
+        "Aztec modes"
+      ],
+      "checksum": "Reed-Solomon (Aztec)",
+      "error_correction": "Reed-Solomon",
+      "start_stop_patterns": "Attached to linear host symbol",
+      "quiet_zone": "Inherits linear host margin",
+      "check_digit": "absent",
+      "orientation": "Horizontal / composite imaging",
+      "color_support": "Monochrome",
+      "gs1_support": "No (historical composite)",
+      "applications": [
+        "Historical composite parcel/logistics labels"
+      ],
+      "official_spec_url": "https://www.iso.org/standard/82441.html",
+      "verification_status": "Limited verification",
+      "source_ids": [
+        "iso-24778"
+      ]
+    },
+    {
       "id": "gs1-composite-cc-a",
       "name": "GS1 Composite CC-A",
       "category": "Composite",
@@ -3666,6 +3883,49 @@
       "official_spec_url": "",
       "verification_status": "Limited verification",
       "source_ids": []
+    },
+    {
+      "id": "cepnet",
+      "name": "CEPNet (Brazilian Postal Barcode)",
+      "category": "Postal",
+      "family": "Postal Family",
+      "variants": [
+        "CEPNet (9-digit / 47 bars)"
+      ],
+      "standard": "Correios Brazil (derived from USPS POSTNET)",
+      "is_barcode_symbology": true,
+      "numeric_support": true,
+      "uppercase_support": false,
+      "lowercase_support": false,
+      "alphabetic_restrictions": "Digits 0–9 only",
+      "alphanumeric_support": "No",
+      "special_characters": "None",
+      "ascii_support": "Digits 0–9 only",
+      "unicode_support": "Not supported",
+      "binary_support": false,
+      "character_encoding": "2-state tall/short bars derived from POSTNET (5 bars per digit)",
+      "input_length": "8 CEP digits + 1 check digit = fixed 9 digits (47 bars)",
+      "length_type": "fixed",
+      "capacity": "Fixed 9 digits (47 bars incl. frame bars and check digit)",
+      "encoding_modes": [
+        "2-state height-modulated"
+      ],
+      "checksum": "Mandatory Modulo 10 (unweighted digit sum)",
+      "error_correction": "None",
+      "start_stop_patterns": "Single tall frame bar at start and stop",
+      "quiet_zone": "Minimum 3 mm left/right",
+      "check_digit": "required",
+      "orientation": "Horizontal",
+      "color_support": "Monochrome",
+      "gs1_support": "No",
+      "applications": [
+        "Brazil Correios automated mail sorting"
+      ],
+      "official_spec_url": "https://www.zint.org.uk/manual/chapter/6",
+      "verification_status": "Verified (ecosystem)",
+      "source_ids": [
+        "zint"
+      ]
     },
     {
       "id": "deutsche-post-identcode",
@@ -4167,6 +4427,51 @@
       ]
     },
     {
+      "id": "hcc2d",
+      "name": "HCC2D (High Capacity Colored 2D Code)",
+      "category": "Color",
+      "family": "Color QR Family",
+      "variants": [
+        "4-color HCC2D",
+        "8-color HCC2D"
+      ],
+      "standard": "Academic / experimental extension of ISO/IEC 18004 (QR Code)",
+      "is_barcode_symbology": true,
+      "numeric_support": true,
+      "uppercase_support": true,
+      "lowercase_support": true,
+      "alphabetic_restrictions": "Same modes as QR Code Model 2 over color palettes",
+      "alphanumeric_support": "Yes",
+      "special_characters": "Full byte range",
+      "ascii_support": "Full ASCII",
+      "unicode_support": "Yes (UTF-8)",
+      "binary_support": true,
+      "character_encoding": "QR Code geometry + 4-color (2 bits/module) or 8-color (3 bits/module) palette + Color Palette Pattern (CPP)",
+      "input_length": "Variable (per QR version and palette size)",
+      "length_type": "variable",
+      "capacity": "~2x (4-color) to ~3x (8-color) density of equivalent monochrome QR Code",
+      "encoding_modes": [
+        "QR modes + multi-color palette"
+      ],
+      "checksum": "Reed-Solomon GF(256)",
+      "error_correction": "Reed-Solomon (L, M, Q, H)",
+      "start_stop_patterns": "QR corner finders + Color Palette Pattern (CPP) border",
+      "quiet_zone": "Minimum 4X",
+      "check_digit": "absent",
+      "orientation": "Omnidirectional (360°)",
+      "color_support": "Polychrome (4 or 8 colors)",
+      "gs1_support": "No",
+      "applications": [
+        "High-density optical file transfer",
+        "Research"
+      ],
+      "official_spec_url": "https://hcc2d.com/",
+      "verification_status": "Limited verification",
+      "source_ids": [
+        "iso-18004"
+      ]
+    },
+    {
       "id": "hccb",
       "name": "HCCB (High Capacity Color Barcode / Microsoft Tag)",
       "category": "Color",
@@ -4303,6 +4608,99 @@
       "applications": [
         "Color inkjet packaging",
         "Marketing + traceability"
+      ],
+      "official_spec_url": "https://www.zint.org.uk/manual/chapter/6",
+      "verification_status": "Verified (ecosystem)",
+      "source_ids": [
+        "zint",
+        "bwipp"
+      ]
+    },
+    {
+      "id": "flattermarken",
+      "name": "Flattermarken (Flutter Marks)",
+      "category": "Specialized",
+      "family": "Specialized and Legacy Linear",
+      "variants": [
+        "Flattermarken sequential sheet marks"
+      ],
+      "standard": "Traditional European printing/bookbinding convention",
+      "is_barcode_symbology": true,
+      "numeric_support": true,
+      "uppercase_support": false,
+      "lowercase_support": false,
+      "alphabetic_restrictions": "Positional collation mark (numeric sheet index)",
+      "alphanumeric_support": "No",
+      "special_characters": "None",
+      "ascii_support": "Digits 0–9 (positional shift encoding)",
+      "unicode_support": "Not supported",
+      "binary_support": false,
+      "character_encoding": "Identical bars shifted vertically/horizontally to verify book signature order",
+      "input_length": "Variable sheet count (no general text payload)",
+      "length_type": "variable",
+      "capacity": "Page/signature sequence position only",
+      "encoding_modes": [
+        "Positional collation mark"
+      ],
+      "checksum": "None",
+      "error_correction": "None",
+      "start_stop_patterns": "None",
+      "quiet_zone": "Spine margin per bindery spec",
+      "check_digit": "absent",
+      "orientation": "Horizontal along folded signature spine",
+      "color_support": "Monochrome",
+      "gs1_support": "No",
+      "applications": [
+        "Bookbinding collation verification"
+      ],
+      "official_spec_url": "https://github.com/bwipp/postscriptbarcode",
+      "verification_status": "Verified (ecosystem)",
+      "source_ids": [
+        "bwipp"
+      ]
+    },
+    {
+      "id": "patch-code",
+      "name": "Patch Code (Kodak Patch T / II / III)",
+      "category": "Specialized",
+      "family": "Specialized and Legacy Linear",
+      "variants": [
+        "Patch 1",
+        "Patch 2",
+        "Patch 3",
+        "Patch 4",
+        "Patch 6",
+        "Patch T"
+      ],
+      "standard": "Kodak Document Imaging Control Sheet Specification",
+      "is_barcode_symbology": true,
+      "numeric_support": false,
+      "uppercase_support": false,
+      "lowercase_support": false,
+      "alphabetic_restrictions": "Fixed command patterns only (no general text)",
+      "alphanumeric_support": "No (6 fixed control patterns)",
+      "special_characters": "None",
+      "ascii_support": "Not text-based (scanner control signal)",
+      "unicode_support": "Not supported",
+      "binary_support": false,
+      "character_encoding": "Distinct vertical wide/narrow bar patterns triggering document scanner actions",
+      "input_length": "Fixed 1 pattern per control sheet",
+      "length_type": "fixed",
+      "capacity": "6 predefined control signals (Patch 1/2/3/4/6/T)",
+      "encoding_modes": [
+        "Fixed control pattern"
+      ],
+      "checksum": "None",
+      "error_correction": "None",
+      "start_stop_patterns": "Self-contained control pattern",
+      "quiet_zone": "Centered on separator sheet",
+      "check_digit": "absent",
+      "orientation": "Vertical/horizontal on control sheet",
+      "color_support": "Monochrome",
+      "gs1_support": "No",
+      "applications": [
+        "High-speed document batch separation",
+        "Simplex/duplex toggle"
       ],
       "official_spec_url": "https://www.zint.org.uk/manual/chapter/6",
       "verification_status": "Verified (ecosystem)",

@@ -32,3 +32,17 @@
 | LOGMARS | Application profile grouped under `code-39` record | Low |
 | ArUco / AprilTag | Computer vision fiducial markers, intentionally outside barcode catalog | Excluded |
 | CM Code | No primary source retrieved; excluded rather than fabricated | Excluded |
+
+## 3. Added in v2.2.0 (Independent Taxonomy & Ecosystem Cross-Diff)
+
+| Format | Category | Standard | Status |
+|---|---|---|---|
+| Flattermarken | Specialized | European printing/bookbinding | Added (`flattermarken`) |
+| Patch Code | Specialized | Kodak Document Imaging Control | Added (`patch-code`) |
+| Code 93i | 1D | AIM USS-Code 93i | Added (`code-93i`) |
+| DataGlyphs | 2D (proprietary) | Xerox PARC (1990s) | Added (`dataglyphs`) |
+| HCC2D | Color | Experimental QR extension | Added (`hcc2d`) |
+| UPNQR | 2D (app profile) | ZBS Slovenia (QR V15-M, ISO-8859-2) | Added (`upnqr`) |
+| CEPNet | Postal | Correios Brazil (POSTNET-derived) | Added (`cepnet`) |
+| Aztec Mesa | Composite | AIM / Aztec extension | Added (`aztec-mesa`) |
+| Codablock A | Stacked (legacy) | AIM ISS-Codablock A | Added (`codablock-a`) |
