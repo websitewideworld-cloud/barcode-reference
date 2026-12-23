@@ -569,6 +569,24 @@
           DB.standards.map(s => [`<a href="${esc(s.url)}" target="_blank" rel="noopener"><strong>${esc(s.code)}</strong></a>`, esc(s.title), esc(s.organization), esc(s.scope)])
         );
         break;
+      case "iso15424":
+        app.innerHTML = `
+          <div class="notice">${esc(DB.iso15424.note)}</div>
+          ${renderSimpleTable(
+            "ISO/IEC 15424:2025 Symbology Identifier Registry",
+            DB.iso15424.standard,
+            ["Identifier", "Symbology", "Category", "Database Record", "Verification", "Notes"],
+            DB.iso15424.entries.map(e => [
+              `<code>${esc(e.code)}</code>`,
+              `<strong>${esc(e.symbology_name)}</strong>`,
+              `<span class="badge badge-blue">${esc(e.category)}</span>`,
+              e.record_id ? `<a href="#symbology/${esc(e.record_id)}"><code>${esc(e.record_id)}</code></a>` : `<span class="badge badge-muted">None</span>`,
+              statusBadge(e.verification_status),
+              esc(e.notes)
+            ])
+          )}
+        `;
+        break;
       case "charsets":
         app.innerHTML = renderSimpleTable(
           "Character Sets & Control Mechanisms",

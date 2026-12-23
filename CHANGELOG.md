@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.4.0 — 2026-12-23
+- Added `data/iso15424_registry.json` cross-referencing ISO/IEC 15424:2025 `]cm` data carrier identifier codes against existing canonical records (29 entries; no duplicate symbologies added).
+- Added `#iso15424` International Symbology Registry page to `site/index.html` and `site/app.js`.
+- Wired `data/iso15424_registry.json` into `scripts/validate_database.py` and `scripts/build_site_data.py`.
+
 ## 2.3.0 — 2026-12-23
 - Added machine-readable `data/coverage_audit.json` generated automatically by `scripts/audit_completeness.py`.
 - Updated `coop-2-of-5` to record its `NEC 2 of 5` alias rather than creating a duplicate entry.

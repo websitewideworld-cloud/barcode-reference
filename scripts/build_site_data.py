@@ -40,6 +40,7 @@ def main() -> int:
         "checksums": load_json(DATA / "checksums.json")["algorithms"],
         "gs1": load_json(DATA / "gs1_reference.json"),
         "gs1_validators": load_json(DATA / "gs1_validators.json"),
+        "iso15424": load_json(DATA / "iso15424_registry.json"),
         "glossary": load_json(DATA / "glossary.json")["terms"],
     }
 
