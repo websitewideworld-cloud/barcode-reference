@@ -41,3 +41,30 @@ wheels/
 *.log
 .temp/
 tmp/
+
+# Private agent working directories
+.agents/
+.agent/
+.antigravity/
+.claude/work/
+.gemini/work/
+
+# Private agent session files
+AGENTS.local.md
+GEMINI.local.md
+CLAUDE.local.md
+agent_session.log
+agent_execution.log
+agent_temporary_plan.md
+agent_private_notes.md
+agent_internal_report.md
+
+# Local-only working directories
+agent_work/
+agent_notes/
+agent_reports/
+internal_work/
+internal_notes/
+internal_reports/
+research_work/
+temporary_work/
