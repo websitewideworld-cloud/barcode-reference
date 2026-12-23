@@ -1,31 +1,23 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "last_verified": "2026-12-23",
   "compatibility_statuses": [
+    "Verified by independent fixture",
+    "Verified by upstream test",
+    "Documented by upstream",
     "Implemented and independently verified",
     "Implemented, verification limited",
     "Partial support",
+    "Partial",
     "Read-only",
     "Write-only",
     "Unsupported",
     "Unknown",
+    "Not independently tested",
     "Proprietary restriction"
   ],
-  "verification_notice": "These three repositories are the owner's primary comparison group. Their GitHub repositories under websitewideworld-cloud were not publicly indexed for automated source inspection during this session; statuses reflect only owner-supplied descriptions and are conservatively marked 'Unknown' or 'Implemented, verification limited' where decoder source code has not yet been independently inspected.",
+  "verification_notice": "Each of the three owner repositories has its own independent entry, route, and compatibility table. None of these three repositories under websitewideworld-cloud were publicly indexed for automated source inspection during this session; statuses strictly reflect owner-supplied descriptions and remain honestly flagged as 'Documented by upstream', 'Not independently tested', 'Partial', 'Unsupported', or 'Unknown' until direct source/test inspection is performed.",
   "repositories": [
-    {
-      "id": "universal-qr-barcode-reader",
-      "name": "universal-qr-barcode-reader",
-      "github_url": "https://github.com/websitewideworld-cloud/universal-qr-barcode-reader",
-      "language": "C++17 (stable C API, CMake)",
-      "license": "MIT",
-      "visibility": "Public",
-      "role": "Primary decoder library (1D + 2D)",
-      "gallery_image_decoding": "Supported",
-      "direct_camera": "Requires additional frontend integration",
-      "description": "Universal cross-platform C++17 barcode decoding library for 1D and 2D symbologies, including QR Code, with a stable C API, CMake support, and offline image decoding.",
-      "verification_status": "Owner-declared; source code inspection pending"
-    },
     {
       "id": "postaldecode",
       "name": "PostalDecode",
@@ -36,8 +28,42 @@
       "role": "Primary postal barcode decoder library",
       "gallery_image_decoding": "Supported",
       "direct_camera": "Supported",
+      "generator_capability": "None (decoder-only)",
       "description": "Lightweight, cross-platform C/C++ library for decoding postal barcodes including POSTNET, PLANET, USPS IMb, Australia Post, RM4SCC, KIX, Japan Post, Korean Postal Authority Code, and Royal Mail variants.",
-      "verification_status": "Owner-declared; source code inspection pending"
+      "verification_status": "Documented by upstream; source/test inspection pending",
+      "formats": [
+        { "id": "postnet", "name": "POSTNET", "category": "Postal", "status": "Documented by upstream", "verification": "Not independently tested" },
+        { "id": "planet", "name": "PLANET", "category": "Postal", "status": "Documented by upstream", "verification": "Not independently tested" },
+        { "id": "usps-imb", "name": "USPS IMb", "category": "Postal", "status": "Documented by upstream", "verification": "Not independently tested" },
+        { "id": "australia-post-4-state", "name": "Australia Post 4-State", "category": "Postal", "status": "Documented by upstream", "verification": "Not independently tested" },
+        { "id": "rm4scc", "name": "RM4SCC", "category": "Postal", "status": "Documented by upstream", "verification": "Not independently tested" },
+        { "id": "kix", "name": "KIX", "category": "Postal", "status": "Documented by upstream", "verification": "Not independently tested" },
+        { "id": "japan-post", "name": "Japan Post Customer Barcode", "category": "Postal", "status": "Documented by upstream", "verification": "Not independently tested" },
+        { "id": "korean-postal-authority", "name": "Korean Postal Authority Code", "category": "Postal", "status": "Documented by upstream", "verification": "Not independently tested" },
+        { "id": "royal-mail-mailmark-4-state", "name": "Royal Mail Mailmark", "category": "Postal", "status": "Partial", "verification": "Not independently tested" }
+      ]
+    },
+    {
+      "id": "universal-qr-barcode-reader",
+      "name": "universal-qr-barcode-reader",
+      "github_url": "https://github.com/websitewideworld-cloud/universal-qr-barcode-reader",
+      "language": "C++17 (stable C API, CMake)",
+      "license": "MIT",
+      "visibility": "Public",
+      "role": "Primary decoder library (1D + 2D)",
+      "gallery_image_decoding": "Supported",
+      "direct_camera": "Requires additional frontend integration",
+      "generator_capability": "None (decoder-only)",
+      "description": "Universal cross-platform C++17 barcode decoding library for 1D and 2D symbologies, including QR Code, with a stable C API, CMake support, and offline image decoding.",
+      "verification_status": "Documented by upstream; source/test inspection pending",
+      "formats": [
+        { "id": "qr-code-model-2", "name": "QR Code Model 2", "category": "2D", "status": "Documented by upstream", "verification": "Not independently tested" },
+        { "id": "data-matrix-ecc200", "name": "Data Matrix ECC 200", "category": "2D", "status": "Unknown", "verification": "Not independently tested" },
+        { "id": "aztec-code", "name": "Aztec Code", "category": "2D", "status": "Unknown", "verification": "Not independently tested" },
+        { "id": "pdf417", "name": "PDF417", "category": "Stacked", "status": "Unknown", "verification": "Not independently tested" },
+        { "id": "code-128", "name": "Code 128", "category": "1D", "status": "Unknown", "verification": "Not independently tested" },
+        { "id": "ean-13", "name": "EAN-13", "category": "1D", "status": "Unknown", "verification": "Not independently tested" }
+      ]
     },
     {
       "id": "universal-1d-barcode-decoder",
@@ -49,85 +75,39 @@
       "role": "Primary 1D barcode decoder library",
       "gallery_image_decoding": "Supported",
       "direct_camera": "Requires additional frontend integration",
-      "description": "Cross-platform C++17 library for offline 1D barcode decoding with a stable C API and CMake. Description states 81 registered formats across retail, industrial, logistics, and postal families.",
-      "verification_status": "Owner-declared; enum/registry vs. decoder verification pending"
+      "generator_capability": "None (decoder-only)",
+      "description": "Cross-platform C++17 library for offline 1D barcode decoding with a stable C API and CMake. Upstream description states 81 registered formats across retail, industrial, logistics, and postal families.",
+      "verification_status": "Documented by upstream; enum/registry vs. decoder verification pending",
+      "formats": [
+        { "id": "ean-13", "name": "EAN-13", "category": "1D", "status": "Unknown", "verification": "Not independently tested" },
+        { "id": "ean-8", "name": "EAN-8", "category": "1D", "status": "Unknown", "verification": "Not independently tested" },
+        { "id": "upc-a", "name": "UPC-A", "category": "1D", "status": "Unknown", "verification": "Not independently tested" },
+        { "id": "upc-e", "name": "UPC-E", "category": "1D", "status": "Unknown", "verification": "Not independently tested" },
+        { "id": "code-128", "name": "Code 128", "category": "1D", "status": "Unknown", "verification": "Not independently tested" },
+        { "id": "code-39", "name": "Code 39", "category": "1D", "status": "Unknown", "verification": "Not independently tested" },
+        { "id": "code-93", "name": "Code 93", "category": "1D", "status": "Unknown", "verification": "Not independently tested" },
+        { "id": "interleaved-2-of-5", "name": "Interleaved 2 of 5", "category": "1D", "status": "Unknown", "verification": "Not independently tested" },
+        { "id": "codabar", "name": "Codabar", "category": "1D", "status": "Unknown", "verification": "Not independently tested" },
+        { "id": "qr-code-model-2", "name": "QR Code Model 2", "category": "2D", "status": "Unsupported", "verification": "1D-only library scope" },
+        { "id": "data-matrix-ecc200", "name": "Data Matrix ECC 200", "category": "2D", "status": "Unsupported", "verification": "1D-only library scope" }
+      ]
     }
   ],
   "compatibility_matrix": {
-    "qr-code-model-2": {
-      "universal-qr-barcode-reader": "Implemented, verification limited",
-      "postaldecode": "Unsupported",
-      "universal-1d-barcode-decoder": "Unsupported"
-    },
-    "postnet": {
-      "universal-qr-barcode-reader": "Unknown",
-      "postaldecode": "Implemented, verification limited",
-      "universal-1d-barcode-decoder": "Unknown"
-    },
-    "planet": {
-      "universal-qr-barcode-reader": "Unknown",
-      "postaldecode": "Implemented, verification limited",
-      "universal-1d-barcode-decoder": "Unknown"
-    },
-    "usps-imb": {
-      "universal-qr-barcode-reader": "Unknown",
-      "postaldecode": "Implemented, verification limited",
-      "universal-1d-barcode-decoder": "Unknown"
-    },
-    "australia-post-4-state": {
-      "universal-qr-barcode-reader": "Unknown",
-      "postaldecode": "Implemented, verification limited",
-      "universal-1d-barcode-decoder": "Unknown"
-    },
-    "rm4scc": {
-      "universal-qr-barcode-reader": "Unknown",
-      "postaldecode": "Implemented, verification limited",
-      "universal-1d-barcode-decoder": "Unknown"
-    },
-    "kix": {
-      "universal-qr-barcode-reader": "Unknown",
-      "postaldecode": "Implemented, verification limited",
-      "universal-1d-barcode-decoder": "Unknown"
-    },
-    "japan-post": {
-      "universal-qr-barcode-reader": "Unknown",
-      "postaldecode": "Implemented, verification limited",
-      "universal-1d-barcode-decoder": "Unknown"
-    },
-    "korean-postal-authority": {
-      "universal-qr-barcode-reader": "Unknown",
-      "postaldecode": "Implemented, verification limited",
-      "universal-1d-barcode-decoder": "Unknown"
-    },
-    "royal-mail-mailmark-4-state": {
-      "universal-qr-barcode-reader": "Unknown",
-      "postaldecode": "Partial support",
-      "universal-1d-barcode-decoder": "Unknown"
-    },
-    "code-128": {
-      "universal-qr-barcode-reader": "Unknown",
-      "postaldecode": "Unsupported",
-      "universal-1d-barcode-decoder": "Unknown"
-    },
-    "ean-13": {
-      "universal-qr-barcode-reader": "Unknown",
-      "postaldecode": "Unsupported",
-      "universal-1d-barcode-decoder": "Unknown"
-    },
-    "data-matrix-ecc200": {
-      "universal-qr-barcode-reader": "Unknown",
-      "postaldecode": "Unsupported",
-      "universal-1d-barcode-decoder": "Unsupported"
-    },
-    "pdf417": {
-      "universal-qr-barcode-reader": "Unknown",
-      "postaldecode": "Unsupported",
-      "universal-1d-barcode-decoder": "Unsupported"
-    },
-    "aztec-code": {
-      "universal-qr-barcode-reader": "Unknown",
-      "postaldecode": "Unsupported",
-      "universal-1d-barcode-decoder": "Unsupported"
-    }
+    "qr-code-model-2": { "universal-qr-barcode-reader": "Documented by upstream", "postaldecode": "Unsupported", "universal-1d-barcode-decoder": "Unsupported" },
+    "postnet": { "universal-qr-barcode-reader": "Unknown", "postaldecode": "Documented by upstream", "universal-1d-barcode-decoder": "Unknown" },
+    "planet": { "universal-qr-barcode-reader": "Unknown", "postaldecode": "Documented by upstream", "universal-1d-barcode-decoder": "Unknown" },
+    "usps-imb": { "universal-qr-barcode-reader": "Unknown", "postaldecode": "Documented by upstream", "universal-1d-barcode-decoder": "Unknown" },
+    "australia-post-4-state": { "universal-qr-barcode-reader": "Unknown", "postaldecode": "Documented by upstream", "universal-1d-barcode-decoder": "Unknown" },
+    "rm4scc": { "universal-qr-barcode-reader": "Unknown", "postaldecode": "Documented by upstream", "universal-1d-barcode-decoder": "Unknown" },
+    "kix": { "universal-qr-barcode-reader": "Unknown", "postaldecode": "Documented by upstream", "universal-1d-barcode-decoder": "Unknown" },
+    "japan-post": { "universal-qr-barcode-reader": "Unknown", "postaldecode": "Documented by upstream", "universal-1d-barcode-decoder": "Unknown" },
+    "korean-postal-authority": { "universal-qr-barcode-reader": "Unknown", "postaldecode": "Documented by upstream", "universal-1d-barcode-decoder": "Unknown" },
+    "royal-mail-mailmark-4-state": { "universal-qr-barcode-reader": "Unknown", "postaldecode": "Partial", "universal-1d-barcode-decoder": "Unknown" },
+    "code-128": { "universal-qr-barcode-reader": "Unknown", "postaldecode": "Unsupported", "universal-1d-barcode-decoder": "Unknown" },
+    "ean-13": { "universal-qr-barcode-reader": "Unknown", "postaldecode": "Unsupported", "universal-1d-barcode-decoder": "Unknown" },
+    "data-matrix-ecc200": { "universal-qr-barcode-reader": "Unknown", "postaldecode": "Unsupported", "universal-1d-barcode-decoder": "Unsupported" },
+    "pdf417": { "universal-qr-barcode-reader": "Unknown", "postaldecode": "Unsupported", "universal-1d-barcode-decoder": "Unsupported" },
+    "aztec-code": { "universal-qr-barcode-reader": "Unknown", "postaldecode": "Unsupported", "universal-1d-barcode-decoder": "Unsupported" }
   }
 }

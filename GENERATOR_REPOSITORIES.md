@@ -197,8 +197,25 @@
 - **License:** MIT
 - **Maintenance status:** Active
 - **Output formats:** SVG / Canvas / module output
-- **Write support:** QR Code Model 2, Data Matrix ECC 200, Aztec Code, PDF417 (plus 1D formats; kept conservative until per-format test inspection).
+- **Write support:** QR Code Model 2, Data Matrix ECC 200, Aztec Code, PDF417, EAN-13, EAN-8, UPC-A, UPC-E, Code 128 (upstream reports 19 canonical symbologies total; remaining entries pending direct source/test inspection).
 - **Verification:** Documented by upstream (`WebReflection/barcode`).
+
+---
+
+### 15. `Sythos/JS_Barcode_Universal` (Encoder / Renderer)
+
+- **GitHub URL:** https://github.com/Sythos/JS_Barcode_Universal
+- **Website:** https://sythos.net/
+- **Type:** Independent implementation (zero runtime dependencies; Browser, Web Workers, Node.js, Bun)
+- **License:** MIT
+- **Maintenance status:** Active
+- **Color generation:** Yes (incl. JAB Code via subpath)
+- **GS1 support:** GS1-128, GS1 DataBar (Stacked/Omni/Composite), Swiss QR-bill / SEPA payload helpers
+- **Output formats:** SVG, Canvas / module matrix
+- **Write support (1D):** EAN-8, EAN-13, UPC-A, UPC-E, Code 39, Code 93, Code 128, GS1-128, GS1 DataBar (Omni/Stacked), Codabar, ITF, Code 11, MSI Plessey, Telepen Alpha/Numeric, **Pharmacode (write-only by design)**.
+- **Write support (2D):** QR Code, Micro QR, rMQR, Data Matrix ECC 200, Aztec Code, Aztec Rune, PDF417, MaxiCode, DotCode, Han Xin Code, JAB Code, Swiss QR Code.
+- **Write support (Postal):** USPS IMb, POSTNET, PLANET.
+- **Verification:** Documented by upstream (`Sythos/JS_Barcode_Universal` README & docs).
 
 ---
 

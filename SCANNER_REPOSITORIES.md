@@ -15,7 +15,69 @@
 | `universal-qr-barcode-reader` | https://github.com/websitewideworld-cloud/universal-qr-barcode-reader | C++17 (C API, CMake) | MIT | Supported | Requires additional frontend integration | Owner-declared; source inspection pending |
 | `universal-1d-barcode-decoder` | https://github.com/websitewideworld-cloud/universal-1d-barcode-decoder | C++17 (C API, CMake) | Verify `LICENSE` | Supported | Requires additional frontend integration | Owner-declared; enum vs. decoder check pending |
 
-> **Accuracy note:** Because these three repositories were not publicly indexed for automated source inspection during this session, exact per-format statuses in `data/primary_repos.json` conservatively use `Implemented, verification limited`, `Partial support`, `Unsupported`, or `Unknown`. Do not promote any entry to `Implemented and independently verified` until its actual decoder implementation and tests are inspected.
+> **Accuracy note:** Because these three repositories were not publicly indexed for automated source inspection during this session, each has its own independent table below with conservative statuses (`Documented by upstream`, `Partial`, `Unsupported`, `Unknown`, `Not independently tested`).
+
+### Primary Repo 1 — PostalDecode
+
+- **GitHub URL:** https://github.com/websitewideworld-cloud/PostalDecode
+- **Language / Build:** C/C++ (CMake)
+- **License:** Other (verify `LICENSE` file in repository)
+- **Gallery / image decoding:** Supported
+- **Direct camera:** Supported
+- **Generator capability:** None (decoder-only)
+
+| Barcode format | Category | Decoder status | Gallery | Camera | Verification |
+|---|---|---|---|---|---|
+| POSTNET | Postal | Documented by upstream | Supported | Supported | Not independently tested |
+| PLANET | Postal | Documented by upstream | Supported | Supported | Not independently tested |
+| USPS IMb | Postal | Documented by upstream | Supported | Supported | Not independently tested |
+| Australia Post 4-State | Postal | Documented by upstream | Supported | Supported | Not independently tested |
+| RM4SCC | Postal | Documented by upstream | Supported | Supported | Not independently tested |
+| KIX | Postal | Documented by upstream | Supported | Supported | Not independently tested |
+| Japan Post Customer Barcode | Postal | Documented by upstream | Supported | Supported | Not independently tested |
+| Korean Postal Authority Code | Postal | Documented by upstream | Supported | Supported | Not independently tested |
+| Royal Mail Mailmark | Postal | Partial | Supported | Supported | Not independently tested |
+
+### Primary Repo 2 — `universal-qr-barcode-reader`
+
+- **GitHub URL:** https://github.com/websitewideworld-cloud/universal-qr-barcode-reader
+- **Language / Build:** C++17 (stable C API, CMake)
+- **License:** MIT
+- **Gallery / image decoding:** Supported
+- **Direct camera:** Requires additional frontend integration
+- **Generator capability:** None (decoder-only)
+
+| Barcode format | Category | Decoder status | Gallery | Camera | Verification |
+|---|---|---|---|---|---|
+| QR Code Model 2 | 2D | Documented by upstream | Supported | Requires frontend integration | Not independently tested |
+| Data Matrix ECC 200 | 2D | Unknown | Supported | Requires frontend integration | Not independently tested |
+| Aztec Code | 2D | Unknown | Supported | Requires frontend integration | Not independently tested |
+| PDF417 | Stacked | Unknown | Supported | Requires frontend integration | Not independently tested |
+| Code 128 | 1D | Unknown | Supported | Requires frontend integration | Not independently tested |
+| EAN-13 | 1D | Unknown | Supported | Requires frontend integration | Not independently tested |
+
+### Primary Repo 3 — `universal-1d-barcode-decoder`
+
+- **GitHub URL:** https://github.com/websitewideworld-cloud/universal-1d-barcode-decoder
+- **Language / Build:** C++17 (stable C API, CMake)
+- **License:** Verify `LICENSE` file in repository
+- **Gallery / image decoding:** Supported
+- **Direct camera:** Requires additional frontend integration
+- **Generator capability:** None (decoder-only)
+
+| Barcode format | Category | Decoder status | Gallery | Camera | Verification |
+|---|---|---|---|---|---|
+| EAN-13 | 1D | Unknown | Supported | Requires frontend integration | Not independently tested |
+| EAN-8 | 1D | Unknown | Supported | Requires frontend integration | Not independently tested |
+| UPC-A | 1D | Unknown | Supported | Requires frontend integration | Not independently tested |
+| UPC-E | 1D | Unknown | Supported | Requires frontend integration | Not independently tested |
+| Code 128 | 1D | Unknown | Supported | Requires frontend integration | Not independently tested |
+| Code 39 | 1D | Unknown | Supported | Requires frontend integration | Not independently tested |
+| Code 93 | 1D | Unknown | Supported | Requires frontend integration | Not independently tested |
+| Interleaved 2 of 5 | 1D | Unknown | Supported | Requires frontend integration | Not independently tested |
+| Codabar | 1D | Unknown | Supported | Requires frontend integration | Not independently tested |
+| QR Code Model 2 | 2D | Unsupported | Unsupported | Unsupported | 1D-only library scope |
+| Data Matrix ECC 200 | 2D | Unsupported | Unsupported | Unsupported | 1D-only library scope |
 
 ---
 
@@ -250,8 +312,20 @@
 - **License:** MIT
 - **Maintenance:** Active
 - **Image / Camera:** Image input supported; worker-ready for live browser frames
-- **Supported formats:** QR Code, Data Matrix, Aztec Code, PDF417 (plus 1D formats; kept conservative until per-format test inspection).
-- **Verification:** Documented by upstream (`WebReflection/barcode`).
+- **Supported formats:** Confirmed 2D (`QR Code Model 2`, `Data Matrix ECC 200`, `Aztec Code`, `PDF417`) and confirmed 1D (`EAN-13`, `EAN-8`, `UPC-A`, `UPC-E`, `Code 128`). Upstream reports 19 canonical symbologies total; remaining unverified entries await direct source/test inspection.
+- **Verification:** Documented by upstream (`WebReflection/barcode` / `@webreflection/barcode`).
+
+### 13. `Sythos/JS_Barcode_Universal`
+- **GitHub URL:** https://github.com/Sythos/JS_Barcode_Universal
+- **Website:** https://sythos.net/
+- **Type:** Independent implementation (zero runtime dependencies; Browser, Web Workers, Node.js, Bun)
+- **License:** MIT
+- **Maintenance:** Active
+- **Image / Camera:** Image input supported; framework-agnostic frame input for cameras
+- **Supported 1D formats (read):** EAN-8, EAN-13, UPC-A, UPC-E, Code 39, Code 93, Code 128, GS1-128, GS1 DataBar (Omnidirectional/Stacked), Codabar, ITF, Code 11, MSI Plessey, Telepen Alpha/Numeric, USPS IMb, POSTNET, PLANET.
+- **Supported 2D formats (read):** QR Code, Micro QR, rMQR, Data Matrix ECC 200, Aztec Code, Aztec Rune, PDF417, MaxiCode, DotCode, Han Xin Code, JAB Code.
+- **Write-only exception:** Pharmacode is intentionally excluded from automatic image scanning (documented as write-only in `GENERATOR_REPOSITORIES.md`).
+- **Verification:** Documented by upstream (`Sythos/JS_Barcode_Universal` README & docs).
 
 ---
 

@@ -134,12 +134,15 @@
       <div class="card-grid">
         ${DB.primary_repos.repositories.map(r => `
           <div class="card">
-            <div class="card-title"><a href="${esc(r.github_url)}" target="_blank" rel="noopener">${esc(r.name)}</a></div>
+            <div class="card-title"><a href="#repo/${esc(r.id)}">${esc(r.name)}</a></div>
             <div class="card-meta">${esc(r.language)} · License: ${esc(r.license)}</div>
             <div style="font-size:0.84rem"><strong>Gallery/Image:</strong> ${esc(r.gallery_image_decoding || "Unknown")}</div>
             <div style="font-size:0.84rem"><strong>Direct Camera:</strong> ${esc(r.direct_camera || "Unknown")}</div>
             <div style="font-size:0.88rem">${esc(r.description)}</div>
-            <div><span class="badge badge-amber">${esc(r.verification_status)}</span></div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+              <span class="badge badge-amber">${esc(r.verification_status)}</span>
+              <a href="#repo/${esc(r.id)}" style="font-size:0.82rem;font-weight:600">View decoder table →</a>
+            </div>
           </div>
         `).join("")}
       </div>
@@ -343,18 +346,63 @@
     `;
   }
 
+  function renderPrimaryRepoPage(id) {
+    const r = DB.primary_repos.repositories.find(x => x.id === id);
+    if (!r) return `<h1>Repository Not Found</h1><p class="lead">No primary repository with ID <code>${esc(id)}</code>.</p><a class="btn" href="#home">Back to Home</a>`;
+    const rows = r.formats || [];
+    const oneD = rows.filter(f => f.category === "1D");
+    const twoD = rows.filter(f => f.category === "2D" || f.category === "Stacked" || f.category === "Composite");
+    const postal = rows.filter(f => f.category === "Postal");
+    return `
+      <p><a href="#home">← Back to Home</a> · <a href="#compare-scanners">Compare All Scanners</a></p>
+      <h1>${esc(r.name)}</h1>
+      <p class="lead">${esc(r.description)}</p>
+      <div class="notice">${esc(DB.primary_repos.verification_notice)}</div>
+      <div class="table-wrap" style="margin-bottom:20px">
+        <table class="kv-table"><tbody>
+          <tr><td>GitHub URL</td><td><a href="${esc(r.github_url)}" target="_blank" rel="noopener">${esc(r.github_url)}</a></td></tr>
+          <tr><td>Language / Build</td><td>${esc(r.language)}</td></tr>
+          <tr><td>License</td><td>${esc(r.license)}</td></tr>
+          <tr><td>Gallery / Image Decoding</td><td><span class="badge badge-green">${esc(r.gallery_image_decoding)}</span></td></tr>
+          <tr><td>Direct Camera Integration</td><td><span class="badge ${r.direct_camera === "Supported" ? "badge-green" : "badge-amber"}">${esc(r.direct_camera)}</span></td></tr>
+          <tr><td>Generator Capability</td><td>${esc(r.generator_capability || "None (decoder-only)")}</td></tr>
+          <tr><td>Verification Status</td><td>${statusBadge(r.verification_status)}</td></tr>
+        </tbody></table>
+      </div>
+      <h2>Independent Format Compatibility Table (${rows.length} entries: ${oneD.length} 1D · ${twoD.length} 2D/Stacked · ${postal.length} Postal)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Barcode Format</th><th>Category</th><th>Decoder Status</th><th>Gallery</th><th>Camera</th><th>Verification</th></tr></thead>
+          <tbody>
+            ${rows.map(f => `<tr>
+              <td><a href="#symbology/${esc(f.id)}"><strong>${esc(f.name)}</strong></a></td>
+              <td><span class="badge badge-blue">${esc(f.category)}</span></td>
+              <td>${statusBadge(f.status)}</td>
+              <td>${esc(r.gallery_image_decoding)}</td>
+              <td>${esc(r.direct_camera)}</td>
+              <td>${statusBadge(f.verification)}</td>
+            </tr>`).join("")}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
   function renderComparison(list, title, role) {
     const repos = list.filter(r => r.is_open_source);
+    const prim = role === "decoder" ? DB.primary_repos.repositories : [];
+    const matrix = DB.primary_repos.compatibility_matrix;
     const syms = DB.symbologies.filter(s => s.is_barcode_symbology);
     return `
       <h1>${esc(title)}</h1>
-      <p class="lead">Matrix comparing open-source ${esc(role)} support across documented symbologies.</p>
+      <p class="lead">Matrix comparing ${role === "decoder" ? "all 3 primary repositories individually alongside " : ""}open-source ${esc(role)} support across documented symbologies.</p>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
               <th>Symbology</th>
               <th>Category</th>
+              ${prim.map(p => `<th><a href="#repo/${esc(p.id)}">${esc(p.name)}</a></th>`).join("")}
               ${repos.map(r => `<th>${esc(r.name.split(" ")[0])}</th>`).join("")}
             </tr>
           </thead>
@@ -362,6 +410,10 @@
             ${syms.map(s => `<tr>
               <td><a href="#symbology/${esc(s.id)}"><strong>${esc(s.name)}</strong></a></td>
               <td><span class="badge badge-blue">${esc(s.category)}</span></td>
+              ${prim.map(p => {
+                const pm = (matrix[s.id] || {})[p.id] || "Unknown";
+                return `<td>${statusBadge(pm)}</td>`;
+              }).join("")}
               ${repos.map(r => {
                 const full = (r.supported_1d || []).includes(s.id) || (r.supported_2d || []).includes(s.id) || (r.supported_postal || []).includes(s.id);
                 const part = (r.partial_formats || []).includes(s.id);
@@ -422,6 +474,10 @@
 
     if (hash.startsWith("symbology/")) {
       app.innerHTML = renderDetail(hash.slice("symbology/".length));
+      return;
+    }
+    if (hash.startsWith("repo/")) {
+      app.innerHTML = renderPrimaryRepoPage(hash.slice("repo/".length));
       return;
     }
 

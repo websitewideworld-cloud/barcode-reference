@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.0 — 2026-12-23
+- Added **three completely separate primary repository pages** (`#repo/postaldecode`, `#repo/universal-qr-barcode-reader`, `#repo/universal-1d-barcode-decoder`) in `site/index.html` and `site/app.js`, plus three independent per-format tables in `SCANNER_REPOSITORIES.md` and `data/primary_repos.json`.
+- Updated `#compare-scanners` to display all three primary repositories individually alongside external open-source decoders.
+- Added `Sythos/JS_Barcode_Universal` (MIT, zero runtime dependencies) to both `data/scanner_repositories.json` and `data/generator_repositories.json`, recording `Pharmacode` as write-only by design.
+- Updated `WebReflection/barcode` with confirmed 1D (`EAN-13`, `EAN-8`, `UPC-A`, `UPC-E`, `Code 128`) and 2D (`QR`, `Data Matrix`, `Aztec`, `PDF417`) entries.
+- Expanded `VALID_COMPAT_STATUS` in `scripts/validate_database.py`.
+
 ## 1.2.0 — 2026-12-23
 - Added `data/gs1_validators.json` separating GS1 payload parsers/validators (`gs1/gs1-syntax-engine`, `gs1/gs1-syntax-dictionary`, `gs1/digital-link.js`) from optical scanners and image generators.
 - Added `WebReflection/barcode` (MIT, WASM/WebGPU Workers) to scanner and generator inventories.
