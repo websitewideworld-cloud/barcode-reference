@@ -1851,6 +1851,92 @@
         "zint",
         "bwipp"
       ]
+    },
+    {
+      "id": "isbt-128",
+      "name": "ISBT 128",
+      "category": "1D",
+      "family": "Code 128 Family",
+      "variants": [
+        "ISBT 128 (Code 128 application profile)"
+      ],
+      "standard": "ICCBBA ISBT 128 Technical Specification (over ISO/IEC 15417)",
+      "is_barcode_symbology": true,
+      "numeric_support": true,
+      "uppercase_support": true,
+      "lowercase_support": true,
+      "alphabetic_restrictions": "Code 128 A/B/C with ICCBBA data identifier prefixes",
+      "alphanumeric_support": "Yes (Code 128 character sets)",
+      "special_characters": "Code 128 ASCII + ICCBBA identifier chars",
+      "ascii_support": "Full 7-bit ASCII",
+      "unicode_support": "Not supported",
+      "binary_support": false,
+      "character_encoding": "Code 128 with ICCBBA standardized data structures (e.g., '=' prefix)",
+      "input_length": "Variable (bounded by ICCBBA label structure and Code 128 width)",
+      "length_type": "variable",
+      "capacity": "Variable (typically 5–20 chars per blood/tissue label field)",
+      "encoding_modes": [
+        "Code 128 A/B/C"
+      ],
+      "checksum": "Mandatory Modulo 103 (symbol) + ISO 7064 Mod 37-2 (donation ID)",
+      "error_correction": "None",
+      "start_stop_patterns": "Code 128 Start/Stop",
+      "quiet_zone": "Minimum 10X",
+      "check_digit": "required",
+      "orientation": "Horizontal (bidirectional)",
+      "color_support": "Monochrome",
+      "gs1_support": "No (ICCBBA medical standard)",
+      "applications": [
+        "Blood transfusion",
+        "Cellular therapy",
+        "Tissue banking"
+      ],
+      "official_spec_url": "https://www.isbt128.org/",
+      "verification_status": "Verified (standard)",
+      "source_ids": [
+        "iso-15417"
+      ]
+    },
+    {
+      "id": "anker-code",
+      "name": "Anker Code",
+      "category": "1D",
+      "family": "Specialized and Legacy Linear",
+      "variants": [
+        "Anker Code (historical)"
+      ],
+      "standard": "Anker Werke (proprietary historical specification, obsolete)",
+      "is_barcode_symbology": true,
+      "numeric_support": true,
+      "uppercase_support": false,
+      "lowercase_support": false,
+      "alphabetic_restrictions": "Legacy numeric retail/POS only",
+      "alphanumeric_support": "No",
+      "special_characters": "Unknown (historical)",
+      "ascii_support": "Digits 0–9",
+      "unicode_support": "Not supported",
+      "binary_support": false,
+      "character_encoding": "Legacy bar/space optical code (pre-EAN European POS)",
+      "input_length": "UNKNOWN (historical obsolete spec)",
+      "length_type": "variable",
+      "capacity": "UNKNOWN",
+      "encoding_modes": [
+        "Legacy numeric"
+      ],
+      "checksum": "UNKNOWN",
+      "error_correction": "None",
+      "start_stop_patterns": "Legacy start/stop",
+      "quiet_zone": "UNKNOWN",
+      "check_digit": "optional",
+      "orientation": "Horizontal",
+      "color_support": "Monochrome",
+      "gs1_support": "No",
+      "applications": [
+        "Historical European retail POS (pre-1980s)"
+      ],
+      "official_spec_url": "",
+      "verification_status": "Documented (proprietary)",
+      "source_ids": []
     }
   ]
 }

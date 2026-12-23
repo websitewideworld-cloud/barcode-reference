@@ -1,8 +1,49 @@
 {
   "schema_version": "1.0.0",
   "last_updated": "2026-12-23",
-  "count": 86,
+  "count": 99,
   "symbologies": [
+    {
+      "id": "anker-code",
+      "name": "Anker Code",
+      "category": "1D",
+      "family": "Specialized and Legacy Linear",
+      "variants": [
+        "Anker Code (historical)"
+      ],
+      "standard": "Anker Werke (proprietary historical specification, obsolete)",
+      "is_barcode_symbology": true,
+      "numeric_support": true,
+      "uppercase_support": false,
+      "lowercase_support": false,
+      "alphabetic_restrictions": "Legacy numeric retail/POS only",
+      "alphanumeric_support": "No",
+      "special_characters": "Unknown (historical)",
+      "ascii_support": "Digits 0–9",
+      "unicode_support": "Not supported",
+      "binary_support": false,
+      "character_encoding": "Legacy bar/space optical code (pre-EAN European POS)",
+      "input_length": "UNKNOWN (historical obsolete spec)",
+      "length_type": "variable",
+      "capacity": "UNKNOWN",
+      "encoding_modes": [
+        "Legacy numeric"
+      ],
+      "checksum": "UNKNOWN",
+      "error_correction": "None",
+      "start_stop_patterns": "Legacy start/stop",
+      "quiet_zone": "UNKNOWN",
+      "check_digit": "optional",
+      "orientation": "Horizontal",
+      "color_support": "Monochrome",
+      "gs1_support": "No",
+      "applications": [
+        "Historical European retail POS (pre-1980s)"
+      ],
+      "official_spec_url": "",
+      "verification_status": "Documented (proprietary)",
+      "source_ids": []
+    },
     {
       "id": "bc412",
       "name": "BC412",
@@ -1168,6 +1209,51 @@
       ]
     },
     {
+      "id": "isbt-128",
+      "name": "ISBT 128",
+      "category": "1D",
+      "family": "Code 128 Family",
+      "variants": [
+        "ISBT 128 (Code 128 application profile)"
+      ],
+      "standard": "ICCBBA ISBT 128 Technical Specification (over ISO/IEC 15417)",
+      "is_barcode_symbology": true,
+      "numeric_support": true,
+      "uppercase_support": true,
+      "lowercase_support": true,
+      "alphabetic_restrictions": "Code 128 A/B/C with ICCBBA data identifier prefixes",
+      "alphanumeric_support": "Yes (Code 128 character sets)",
+      "special_characters": "Code 128 ASCII + ICCBBA identifier chars",
+      "ascii_support": "Full 7-bit ASCII",
+      "unicode_support": "Not supported",
+      "binary_support": false,
+      "character_encoding": "Code 128 with ICCBBA standardized data structures (e.g., '=' prefix)",
+      "input_length": "Variable (bounded by ICCBBA label structure and Code 128 width)",
+      "length_type": "variable",
+      "capacity": "Variable (typically 5–20 chars per blood/tissue label field)",
+      "encoding_modes": [
+        "Code 128 A/B/C"
+      ],
+      "checksum": "Mandatory Modulo 103 (symbol) + ISO 7064 Mod 37-2 (donation ID)",
+      "error_correction": "None",
+      "start_stop_patterns": "Code 128 Start/Stop",
+      "quiet_zone": "Minimum 10X",
+      "check_digit": "required",
+      "orientation": "Horizontal (bidirectional)",
+      "color_support": "Monochrome",
+      "gs1_support": "No (ICCBBA medical standard)",
+      "applications": [
+        "Blood transfusion",
+        "Cellular therapy",
+        "Tissue banking"
+      ],
+      "official_spec_url": "https://www.isbt128.org/",
+      "verification_status": "Verified (standard)",
+      "source_ids": [
+        "iso-15417"
+      ]
+    },
+    {
       "id": "itf-14",
       "name": "ITF-14",
       "category": "1D",
@@ -1916,6 +2002,58 @@
       ]
     },
     {
+      "id": "data-matrix-ecc000-140",
+      "name": "Data Matrix ECC 000–140 (Legacy)",
+      "category": "2D",
+      "family": "Data Matrix Family",
+      "variants": [
+        "ECC 000",
+        "ECC 050",
+        "ECC 080",
+        "ECC 100",
+        "ECC 140"
+      ],
+      "standard": "Legacy RVSI/Acuity specification (obsolete; superseded by ECC 200)",
+      "is_barcode_symbology": true,
+      "numeric_support": true,
+      "uppercase_support": true,
+      "lowercase_support": true,
+      "alphabetic_restrictions": "Odd-sized matrices only (9x9 to 49x49)",
+      "alphanumeric_support": "Yes (Base11/Base27/Base37/Base41/ASCII/Base256)",
+      "special_characters": "Full byte range (in Base256)",
+      "ascii_support": "Full ASCII",
+      "unicode_support": "Not standard",
+      "binary_support": true,
+      "character_encoding": "Legacy convolutional error-correction Data Matrix (odd dimensions)",
+      "input_length": "Variable (9x9 to 49x49 odd-dimension grids)",
+      "length_type": "variable",
+      "capacity": "Up to ~500 numeric / ~311 alnum (ECC 000 49x49; reduced with EC)",
+      "encoding_modes": [
+        "Base11",
+        "Base27",
+        "Base37",
+        "Base41",
+        "ASCII",
+        "Base256"
+      ],
+      "checksum": "Convolutional EC + CRC (NOT Reed-Solomon)",
+      "error_correction": "Convolutional (ECC 050–140; none in ECC 000)",
+      "start_stop_patterns": "Solid L-shape + alternating clock borders",
+      "quiet_zone": "Minimum 1X",
+      "check_digit": "absent",
+      "orientation": "Omnidirectional",
+      "color_support": "Monochrome",
+      "gs1_support": "No (use ECC 200 for GS1 DataMatrix)",
+      "applications": [
+        "Historical industrial tracking (deprecated)"
+      ],
+      "official_spec_url": "https://www.iso.org/standard/82442.html",
+      "verification_status": "Verified (standard)",
+      "source_ids": [
+        "iso-16022"
+      ]
+    },
+    {
       "id": "data-matrix-ecc200",
       "name": "Data Matrix ECC 200",
       "category": "2D",
@@ -1970,6 +2108,99 @@
         "gs1-genspecs",
         "zxing-cpp",
         "libdmtx"
+      ]
+    },
+    {
+      "id": "datastrip-2d",
+      "name": "Datastrip 2D (Softstrip)",
+      "category": "2D",
+      "family": "Color and Proprietary 2D",
+      "variants": [
+        "Datastrip 2D / Cauzin Softstrip"
+      ],
+      "standard": "Datastrip / Cauzin Systems (proprietary, historical)",
+      "is_barcode_symbology": true,
+      "numeric_support": true,
+      "uppercase_support": true,
+      "lowercase_support": true,
+      "alphabetic_restrictions": "Proprietary",
+      "alphanumeric_support": "Yes (proprietary)",
+      "special_characters": "Full byte range",
+      "ascii_support": "Full ASCII",
+      "unicode_support": "Unknown",
+      "binary_support": true,
+      "character_encoding": "High-density rectangular strip with vertical clock & checkerboard borders",
+      "input_length": "Variable (multi-strip binary files)",
+      "length_type": "variable",
+      "capacity": "Up to ~2,000+ bytes per printed strip (historical)",
+      "encoding_modes": [
+        "Proprietary binary"
+      ],
+      "checksum": "Parity + CRC (proprietary)",
+      "error_correction": "Proprietary",
+      "start_stop_patterns": "Checkerboard top header + side rack tracks",
+      "quiet_zone": "Strip border margin",
+      "check_digit": "absent",
+      "orientation": "Linear strip",
+      "color_support": "Monochrome",
+      "gs1_support": "No",
+      "applications": [
+        "Historical software distribution on paper",
+        "ID cards"
+      ],
+      "official_spec_url": "",
+      "verification_status": "Documented (proprietary)",
+      "source_ids": []
+    },
+    {
+      "id": "dmre",
+      "name": "DMRE (Data Matrix Rectangular Extension)",
+      "category": "2D",
+      "family": "Data Matrix Family",
+      "variants": [
+        "18 extended rectangular sizes (e.g., 8x64, 12x64, 16x64, 24x64, 26x64)"
+      ],
+      "standard": "ISO/IEC 21471:2020",
+      "is_barcode_symbology": true,
+      "numeric_support": true,
+      "uppercase_support": true,
+      "lowercase_support": true,
+      "alphabetic_restrictions": "None",
+      "alphanumeric_support": "Yes (ECC 200 encoding modes)",
+      "special_characters": "Full byte range 0x00–0xFF",
+      "ascii_support": "Full ASCII",
+      "unicode_support": "Yes via UTF-8 + ECI",
+      "binary_support": true,
+      "character_encoding": "Standard Data Matrix ECC 200 encoding over extended rectangular grids",
+      "input_length": "Variable across 18 DMRE symbol sizes",
+      "length_type": "variable",
+      "capacity": "Up to 2,360 numeric digits (26x64 / extended DMRE matrix sizes)",
+      "encoding_modes": [
+        "ASCII",
+        "C40",
+        "Text",
+        "X12",
+        "EDIFACT",
+        "Base256"
+      ],
+      "checksum": "Reed-Solomon GF(256)",
+      "error_correction": "Reed-Solomon GF(256)",
+      "start_stop_patterns": "Solid L-shape + alternating clock borders",
+      "quiet_zone": "Minimum 1X",
+      "check_digit": "absent",
+      "orientation": "Omnidirectional (360°)",
+      "color_support": "Monochrome",
+      "gs1_support": "Compatible via FNC1",
+      "applications": [
+        "Narrow medical vials",
+        "Curved surgical tools",
+        "Small packaging"
+      ],
+      "official_spec_url": "https://www.iso.org/standard/70948.html",
+      "verification_status": "Verified (standard)",
+      "source_ids": [
+        "iso-21471",
+        "iso-16022"
       ]
     },
     {
@@ -2613,6 +2844,49 @@
       "source_ids": [
         "zbar"
       ]
+    },
+    {
+      "id": "supercode",
+      "name": "SuperCode",
+      "category": "2D",
+      "family": "Color and Proprietary 2D",
+      "variants": [
+        "SuperCode (packetized multi-row)"
+      ],
+      "standard": "Public domain specification (1994, historical)",
+      "is_barcode_symbology": true,
+      "numeric_support": true,
+      "uppercase_support": true,
+      "lowercase_support": true,
+      "alphabetic_restrictions": "None",
+      "alphanumeric_support": "Yes",
+      "special_characters": "Full byte range",
+      "ascii_support": "Full ASCII",
+      "unicode_support": "Unknown",
+      "binary_support": true,
+      "character_encoding": "Packet-structured multi-row code with irregular symbol shapes",
+      "input_length": "Variable",
+      "length_type": "variable",
+      "capacity": "Variable (up to ~4,000 chars documented)",
+      "encoding_modes": [
+        "ASCII",
+        "Binary",
+        "Numeric"
+      ],
+      "checksum": "Reed-Solomon",
+      "error_correction": "Reed-Solomon (configurable)",
+      "start_stop_patterns": "Packet boundary framing",
+      "quiet_zone": "Minimum 1–2X",
+      "check_digit": "absent",
+      "orientation": "Omnidirectional",
+      "color_support": "Monochrome",
+      "gs1_support": "No",
+      "applications": [
+        "Historical experimental/industrial labeling"
+      ],
+      "official_spec_url": "",
+      "verification_status": "Limited verification",
+      "source_ids": []
     },
     {
       "id": "swiss-qr-code",
@@ -3353,6 +3627,47 @@
       ]
     },
     {
+      "id": "cpc-4-state",
+      "name": "Canada Post CPC 4-State Barcode",
+      "category": "Postal",
+      "family": "Postal Family",
+      "variants": [
+        "CPC 4-State"
+      ],
+      "standard": "Canada Post Corporation specification",
+      "is_barcode_symbology": true,
+      "numeric_support": true,
+      "uppercase_support": true,
+      "lowercase_support": false,
+      "alphabetic_restrictions": "Canadian postal code format (A#A #A#)",
+      "alphanumeric_support": "Yes (alphanumeric postal routing)",
+      "special_characters": "None",
+      "ascii_support": "Subset (0–9, A–Z)",
+      "unicode_support": "Not supported",
+      "binary_support": false,
+      "character_encoding": "4-state height-modulated bars (T, A, D, F)",
+      "input_length": "Fixed per CPC service specification",
+      "length_type": "fixed-set",
+      "capacity": "Encodes Canadian postal code & delivery point data",
+      "encoding_modes": [
+        "4-state postal"
+      ],
+      "checksum": "Per CPC spec (error-detecting/correcting)",
+      "error_correction": "Per CPC spec",
+      "start_stop_patterns": "Start/Stop frame bars",
+      "quiet_zone": "Per Canada Post specification",
+      "check_digit": "required",
+      "orientation": "Horizontal",
+      "color_support": "Monochrome",
+      "gs1_support": "No",
+      "applications": [
+        "Canada Post mail sorting"
+      ],
+      "official_spec_url": "",
+      "verification_status": "Limited verification",
+      "source_ids": []
+    },
+    {
       "id": "deutsche-post-identcode",
       "name": "Deutsche Post Identcode",
       "category": "Postal",
@@ -3757,6 +4072,53 @@
       ]
     },
     {
+      "id": "usps-fim",
+      "name": "USPS FIM (Facing Identification Mark)",
+      "category": "Postal",
+      "family": "Postal Family",
+      "variants": [
+        "FIM A",
+        "FIM B",
+        "FIM C",
+        "FIM D",
+        "FIM E"
+      ],
+      "standard": "USPS Domestic Mail Manual (DMM)",
+      "is_barcode_symbology": true,
+      "numeric_support": false,
+      "uppercase_support": true,
+      "lowercase_support": false,
+      "alphabetic_restrictions": "Encodes only 5 fixed mail-facing types (A, B, C, D, E)",
+      "alphanumeric_support": "No (5 fixed patterns only)",
+      "special_characters": "None",
+      "ascii_support": "A–E pattern identifiers",
+      "unicode_support": "Not supported",
+      "binary_support": false,
+      "character_encoding": "9-position vertical bar/space patterns (A–E)",
+      "input_length": "Fixed 1 pattern (9 bars/spaces)",
+      "length_type": "fixed",
+      "capacity": "5 possible values (A, B, C, D, E)",
+      "encoding_modes": [
+        "Fixed facing mark"
+      ],
+      "checksum": "None",
+      "error_correction": "None",
+      "start_stop_patterns": "None (fixed 9-position pattern)",
+      "quiet_zone": "Top-right envelope clearance per USPS DMM",
+      "check_digit": "absent",
+      "orientation": "Vertical on mailpiece upper-right",
+      "color_support": "Monochrome",
+      "gs1_support": "No",
+      "applications": [
+        "USPS automated mail facing & postage verification"
+      ],
+      "official_spec_url": "https://postalpro.usps.com/mailing/intelligent-mail-barcode/",
+      "verification_status": "Verified (standard)",
+      "source_ids": [
+        "usps-imb"
+      ]
+    },
+    {
       "id": "usps-imb",
       "name": "USPS Intelligent Mail Barcode (IMb / OneCode)",
       "category": "Postal",
@@ -3803,6 +4165,48 @@
         "zint",
         "bwipp"
       ]
+    },
+    {
+      "id": "hccb",
+      "name": "HCCB (High Capacity Color Barcode / Microsoft Tag)",
+      "category": "Color",
+      "family": "Color and Proprietary 2D",
+      "variants": [
+        "4-color triangle grid",
+        "8-color triangle grid"
+      ],
+      "standard": "Microsoft proprietary (discontinued 2015)",
+      "is_barcode_symbology": true,
+      "numeric_support": true,
+      "uppercase_support": true,
+      "lowercase_support": true,
+      "alphabetic_restrictions": "Typically encoded short URL pointers",
+      "alphanumeric_support": "Yes",
+      "special_characters": "URL / byte payload",
+      "ascii_support": "Full ASCII",
+      "unicode_support": "Unknown",
+      "binary_support": true,
+      "character_encoding": "Grid of colored isosceles triangles (2 or 3 bits per triangle)",
+      "input_length": "Fixed per palette/grid density",
+      "length_type": "variable",
+      "capacity": "~3.5x higher density than black/white 2D codes of similar area (proprietary)",
+      "encoding_modes": [
+        "Color triangle palette encoding"
+      ],
+      "checksum": "Proprietary EC + color calibration strip",
+      "error_correction": "Reed-Solomon (proprietary)",
+      "start_stop_patterns": "Bottom color reference bar + white/black border",
+      "quiet_zone": "Framing border",
+      "check_digit": "absent",
+      "orientation": "Omnidirectional",
+      "color_support": "Polychrome (4 or 8 colors)",
+      "gs1_support": "No",
+      "applications": [
+        "Historical mobile marketing (discontinued)"
+      ],
+      "official_spec_url": "",
+      "verification_status": "Documented (proprietary)",
+      "source_ids": []
     },
     {
       "id": "jab-code",
@@ -3955,6 +4359,88 @@
       ]
     },
     {
+      "id": "cmc-7",
+      "name": "MICR CMC-7 (Magnetic Ink Character Recognition) — Non-Barcode",
+      "category": "Related Technology",
+      "family": "Related Technologies",
+      "variants": [
+        "CMC-7"
+      ],
+      "standard": "ISO 1004-2:2013",
+      "is_barcode_symbology": false,
+      "numeric_support": true,
+      "uppercase_support": true,
+      "lowercase_support": false,
+      "alphabetic_restrictions": "Digits 0–9, uppercase A–Z, and 5 control symbols (NOT barcode)",
+      "alphanumeric_support": "Yes (magnetic ink font)",
+      "special_characters": "5 magnetic control symbols",
+      "ascii_support": "Subset",
+      "unicode_support": "Not applicable",
+      "binary_support": false,
+      "character_encoding": "7 vertical magnetized strokes separated by narrow/wide gaps",
+      "input_length": "Check-field dependent",
+      "length_type": "not-applicable",
+      "capacity": "Not an optical barcode symbology",
+      "encoding_modes": [
+        "Magnetic ink font"
+      ],
+      "checksum": "Application-defined",
+      "error_correction": "None",
+      "start_stop_patterns": "Not applicable",
+      "quiet_zone": "MICR clear band",
+      "check_digit": "not-applicable",
+      "orientation": "Horizontal bottom band",
+      "color_support": "Magnetic iron-oxide ink",
+      "gs1_support": "No",
+      "applications": [
+        "Continental European & Latin American bank checks"
+      ],
+      "official_spec_url": "https://www.iso.org/standard/53961.html",
+      "verification_status": "Verified (standard)",
+      "source_ids": []
+    },
+    {
+      "id": "micr-e-13b",
+      "name": "MICR E-13B (Magnetic Ink Character Recognition) — Non-Barcode",
+      "category": "Related Technology",
+      "family": "Related Technologies",
+      "variants": [
+        "E-13B"
+      ],
+      "standard": "ISO 1004-1:2013 / ANSI X9.100-20",
+      "is_barcode_symbology": false,
+      "numeric_support": true,
+      "uppercase_support": false,
+      "lowercase_support": false,
+      "alphabetic_restrictions": "10 digits + 4 control symbols (NOT optical barcode)",
+      "alphanumeric_support": "No (0–9 + Transit, On-Us, Amount, Dash)",
+      "special_characters": "Transit, On-Us, Amount, Dash",
+      "ascii_support": "Not ASCII",
+      "unicode_support": "Not applicable",
+      "binary_support": false,
+      "character_encoding": "Magnetic ink character waveform recognition",
+      "input_length": "Check-field dependent",
+      "length_type": "not-applicable",
+      "capacity": "Not an optical barcode symbology",
+      "encoding_modes": [
+        "Magnetic ink font"
+      ],
+      "checksum": "Bank routing check digit (ABA Mod 10 weights 3-7-1)",
+      "error_correction": "None",
+      "start_stop_patterns": "Not applicable",
+      "quiet_zone": "MICR clear band",
+      "check_digit": "not-applicable",
+      "orientation": "Horizontal bottom band",
+      "color_support": "Magnetic iron-oxide ink",
+      "gs1_support": "No",
+      "applications": [
+        "US, Canada, UK, Australia bank checks"
+      ],
+      "official_spec_url": "https://www.iso.org/standard/53960.html",
+      "verification_status": "Verified (standard)",
+      "source_ids": []
+    },
+    {
       "id": "nfc-integration",
       "name": "NFC (Near Field Communication) — Non-Barcode Technology",
       "category": "Related Technology",
@@ -3999,6 +4485,91 @@
       "source_ids": [
         "gs1-genspecs"
       ]
+    },
+    {
+      "id": "ocr-a",
+      "name": "OCR-A (Optical Character Recognition Font A) — Non-Barcode",
+      "category": "Related Technology",
+      "family": "Related Technologies",
+      "variants": [
+        "OCR-A Size I–IV"
+      ],
+      "standard": "ISO 1073-1:1976 / ANSI X3.17",
+      "is_barcode_symbology": false,
+      "numeric_support": true,
+      "uppercase_support": true,
+      "lowercase_support": true,
+      "alphabetic_restrictions": "Human-readable monospace OCR typeface (NOT a barcode)",
+      "alphanumeric_support": "Yes",
+      "special_characters": "Standard OCR-A symbols",
+      "ascii_support": "ASCII subset",
+      "unicode_support": "Not applicable",
+      "binary_support": false,
+      "character_encoding": "Stylized human-readable printed font (NOT optical bars/matrix)",
+      "input_length": "Variable text",
+      "length_type": "not-applicable",
+      "capacity": "Not a barcode symbology",
+      "encoding_modes": [
+        "OCR font"
+      ],
+      "checksum": "Application-defined",
+      "error_correction": "None",
+      "start_stop_patterns": "Not applicable",
+      "quiet_zone": "Not applicable",
+      "check_digit": "not-applicable",
+      "orientation": "Horizontal text",
+      "color_support": "Monochrome",
+      "gs1_support": "No",
+      "applications": [
+        "Passports",
+        "Checks",
+        "Book ISBN human-readable lines"
+      ],
+      "official_spec_url": "https://www.iso.org/standard/5576.html",
+      "verification_status": "Verified (standard)",
+      "source_ids": []
+    },
+    {
+      "id": "ocr-b",
+      "name": "OCR-B (Optical Character Recognition Font B) — Non-Barcode",
+      "category": "Related Technology",
+      "family": "Related Technologies",
+      "variants": [
+        "OCR-B Size I–IV"
+      ],
+      "standard": "ISO 1073-2:1976",
+      "is_barcode_symbology": false,
+      "numeric_support": true,
+      "uppercase_support": true,
+      "lowercase_support": true,
+      "alphabetic_restrictions": "Human-readable monospace OCR typeface (NOT a barcode)",
+      "alphanumeric_support": "Yes",
+      "special_characters": "Standard OCR-B symbols (incl. '<' MRZ filler)",
+      "ascii_support": "ASCII subset",
+      "unicode_support": "Not applicable",
+      "binary_support": false,
+      "character_encoding": "Human-readable printed font (Machine Readable Zones)",
+      "input_length": "Variable text (e.g., 2x44 or 3x30 MRZ)",
+      "length_type": "not-applicable",
+      "capacity": "Not a barcode symbology",
+      "encoding_modes": [
+        "OCR font"
+      ],
+      "checksum": "Application-defined (e.g., ICAO 9303 Mod 10 weights 7-3-1)",
+      "error_correction": "None",
+      "start_stop_patterns": "Not applicable",
+      "quiet_zone": "Not applicable",
+      "check_digit": "not-applicable",
+      "orientation": "Horizontal text",
+      "color_support": "Monochrome",
+      "gs1_support": "No",
+      "applications": [
+        "Passport/ID Machine Readable Zones (MRZ)",
+        "EAN/UPC HRI"
+      ],
+      "official_spec_url": "https://www.iso.org/standard/5577.html",
+      "verification_status": "Verified (standard)",
+      "source_ids": []
     },
     {
       "id": "rfid-uhf",

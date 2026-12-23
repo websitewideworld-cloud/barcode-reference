@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.1.0 — 2026-12-23
+- Added `scripts/audit_completeness.py` checking the Master Catalog checklist (now **93 / 93** items present).
+- Added 13 previously missing records across `data/symbologies_1d.json`, `data/symbologies_2d.json`, and `data/symbologies_other.json`: `isbt-128`, `anker-code`, `usps-fim`, `cpc-4-state`, `data-matrix-ecc000-140`, `dmre`, `datastrip-2d`, `supercode`, `hccb`, `ocr-a`, `ocr-b`, `micr-e-13b`, and `cmc-7` (keeping OCR/MICR strictly under `Related Technology`, `is_barcode_symbology: false`).
+- Added `MISSING_AND_UNCOVERED_FORMATS.md` documenting added items and remaining research-pending/excluded candidates.
+
 ## 2.0.0 — 2026-12-23
 - Shallow-cloned and source-inspected all three primary repositories directly:
   - `PostalDecode@efa46d9` (**Apache-2.0**): **9 / 9** registered format IDs mapped to `.cpp` decoder files (`PRIMARY_REPO_POSTALDECODE.md`).
