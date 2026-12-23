@@ -244,6 +244,27 @@
 
 ---
 
+### 12. `WebReflection/barcode` (`@webreflection/barcode`)
+- **GitHub URL:** https://github.com/WebReflection/barcode
+- **Type:** Independent implementation (Web Workers + WASM + WebGPU)
+- **License:** MIT
+- **Maintenance:** Active
+- **Image / Camera:** Image input supported; worker-ready for live browser frames
+- **Supported formats:** QR Code, Data Matrix, Aztec Code, PDF417 (plus 1D formats; kept conservative until per-format test inspection).
+- **Verification:** Documented by upstream (`WebReflection/barcode`).
+
+---
+
+## GS1 Parsers, Validators & Syntax Tools (NOT Optical Scanners)
+
+These repositories parse/validate decoded payload strings and are intentionally kept separate from optical barcode decoders (see [`data/gs1_validators.json`](data/gs1_validators.json)):
+
+- **`gs1/gs1-syntax-engine`** (Apache-2.0, C + C++/C#/Java/Kotlin/Swift/JS-WASM bindings) — https://github.com/gs1/gs1-syntax-engine
+- **`gs1/gs1-syntax-dictionary`** (Apache-2.0, machine-readable AI rules + C linters) — https://github.com/gs1/gs1-syntax-dictionary
+- **`gs1/digital-link.js`** (Apache-2.0, JavaScript/TypeScript Digital Link URI SDK) — https://github.com/gs1/digital-link.js
+
+---
+
 ## Commercial SDKs (Not Open-Source)
 
 - **Dynamsoft GitHub Samples** (https://github.com/Dynamsoft): Repositories such as `barcode-reader-python-samples` and `barcode-reader-javascript-samples` provide **sample integration code** wrapping Dynamsoft's **proprietary commercial SDK**. Production use requires a paid Dynamsoft license. They are intentionally excluded from open-source engine compatibility counts.

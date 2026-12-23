@@ -57,6 +57,7 @@ def main() -> int:
         "character_sets.json",
         "checksums.json",
         "gs1_reference.json",
+        "gs1_validators.json",
         "glossary.json",
         "symbologies_1d.json",
         "symbologies_2d.json",
@@ -160,6 +161,7 @@ def main() -> int:
     print(f"[INFO] Scanner repos: {len(loaded['scanner_repositories.json']['repositories'])}")
     print(f"[INFO] Generator repos: {len(loaded['generator_repositories.json']['repositories'])}")
     print(f"[INFO] Standards: {len(loaded['standards.json']['standards'])}")
+    print(f"[INFO] GS1 parser/validator repos: {len(loaded['gs1_validators.json']['repositories'])}")
 
     for w in warnings:
         print(f"[WARN] {w}")

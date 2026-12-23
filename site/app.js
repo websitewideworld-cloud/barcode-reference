@@ -498,6 +498,17 @@
           <div class="table-wrap"><table><thead><tr><th>GS1 Name</th><th>Base Symbology</th><th>Framing</th><th>Typical Use</th></tr></thead><tbody>
           ${DB.gs1.gs1_carriers.map(c => `<tr><td><strong>${esc(c.name)}</strong></td><td>${esc(c.base_symbology)}</td><td>${esc(c.prefix)}</td><td>${esc(c.typical_use)}</td></tr>`).join("")}
           </tbody></table></div>
+          ${DB.gs1_validators ? `
+            <h2>GS1 Parsers, Validators &amp; Syntax Tools (Not Scanners/Generators)</h2>
+            <p class="card-meta">${esc(DB.gs1_validators.note)}</p>
+            <div class="card-grid">
+              ${DB.gs1_validators.repositories.map(r => `<div class="card">
+                <a class="card-title" href="${esc(r.github_url)}" target="_blank" rel="noopener">${esc(r.name)}</a>
+                <div class="card-meta">${esc(r.languages.join(", "))} · ${esc(r.license)}</div>
+                <div style="font-size:0.86rem">${esc(r.purpose)}</div>
+              </div>`).join("")}
+            </div>
+          ` : ""}
         `;
         break;
       case "glossary":

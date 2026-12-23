@@ -190,4 +190,16 @@
 - **Maintenance status:** Stable / low maintenance
 - **Output formats:** Go `image.Image` (PNG/JPEG via standard library)
 - **Write support:** 2 of 5, Interleaved 2 of 5, Codabar, Code 128, Code 39, Code 93, EAN-8, EAN-13, Aztec Code, Data Matrix, PDF417, QR Code.
-- **Verification:** Documented by upstream README and MIT license.
+### 14. `WebReflection/barcode` (`@webreflection/barcode`)
+
+- **GitHub URL:** https://github.com/WebReflection/barcode
+- **Type:** Independent implementation (JS / Rust-WASM)
+- **License:** MIT
+- **Maintenance status:** Active
+- **Output formats:** SVG / Canvas / module output
+- **Write support:** QR Code Model 2, Data Matrix ECC 200, Aztec Code, PDF417 (plus 1D formats; kept conservative until per-format test inspection).
+- **Verification:** Documented by upstream (`WebReflection/barcode`).
+
+---
+
+> **Note:** `gs1/gs1-syntax-engine`, `gs1/gs1-syntax-dictionary`, and `gs1/digital-link.js` are payload parsers/validators/URI builders — **not** optical barcode image generators. See [`data/gs1_validators.json`](data/gs1_validators.json).

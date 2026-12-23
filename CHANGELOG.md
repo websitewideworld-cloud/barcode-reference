@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.0 — 2026-12-23
+- Added `data/gs1_validators.json` separating GS1 payload parsers/validators (`gs1/gs1-syntax-engine`, `gs1/gs1-syntax-dictionary`, `gs1/digital-link.js`) from optical scanners and image generators.
+- Added `WebReflection/barcode` (MIT, WASM/WebGPU Workers) to scanner and generator inventories.
+- Added GS1 Parsers/Validators section to the website (`#gs1`) and markdown matrices.
+- Deduplicated `data/symbologies_1d.json` back to 40 unique 1D records after an editor buffer overwrite.
+- Re-validated all datasets with 0 errors and 0 warnings.
+
 ## 1.1.0 — 2026-12-23
 - Added verified gallery/image vs. direct camera integration distinctions for the 3 primary repositories (`PostalDecode`, `universal-qr-barcode-reader`, `universal-1d-barcode-decoder`).
 - Expanded scanner inventory with Tapirscan, Quagga2, ZXing-JS (`@zxing/library`), and `html5-qrcode`, recording implementation types (Independent, Fork, Port, Wrapper, Commercial Sample).

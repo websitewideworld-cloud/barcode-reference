@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0.0",
+  "last_verified": "2026-12-23",
+  "note": "Parsers, validators, and syntax dictionaries process decoded payload strings (GS1 element strings / Digital Link URIs). They are NOT optical barcode decoders or image generators.",
+  "repositories": [
+    {
+      "id": "gs1-syntax-engine",
+      "name": "GS1 Syntax Engine",
+      "github_url": "https://github.com/gs1/gs1-syntax-engine",
+      "role": "Payload parser, validator & converter (NOT optical scanner/generator)",
+      "languages": ["C", "C++", "C#", "Java/Kotlin", "Swift", "JavaScript/WASM"],
+      "license": "Apache-2.0",
+      "is_open_source": true,
+      "maintenance_status": "Active",
+      "purpose": "Validates and converts GS1 Application Identifier element strings, FNC1/AIM scan data, HRI, and GS1 Digital Link URIs.",
+      "verification_evidence": "Official gs1/gs1-syntax-engine GitHub repository and Apache-2.0 license."
+    },
+    {
+      "id": "gs1-syntax-dictionary",
+      "name": "GS1 Syntax Dictionary",
+      "github_url": "https://github.com/gs1/gs1-syntax-dictionary",
+      "role": "AI syntax specification & reference linters (NOT optical scanner/generator)",
+      "languages": ["Text dictionary", "C linters"],
+      "license": "Apache-2.0",
+      "is_open_source": true,
+      "maintenance_status": "Active",
+      "purpose": "Machine- and human-readable rules for every official GS1 Application Identifier plus reference syntax validation linters.",
+      "verification_evidence": "Official gs1/gs1-syntax-dictionary GitHub repository and Apache-2.0 license."
+    },
+    {
+      "id": "gs1-digital-link-js",
+      "name": "gs1/digital-link.js",
+      "github_url": "https://github.com/gs1/digital-link.js",
+      "role": "GS1 Digital Link URI SDK (NOT optical scanner/generator)",
+      "languages": ["JavaScript", "TypeScript"],
+      "license": "Apache-2.0",
+      "is_open_source": true,
+      "maintenance_status": "Active / Stable",
+      "purpose": "Creates, parses, validates, and compresses/decompresses GS1 Digital Link Web URIs as structured JavaScript objects.",
+      "verification_evidence": "Official gs1/digital-link.js GitHub repository and Apache-2.0 license."
+    }
+  ]
+}
