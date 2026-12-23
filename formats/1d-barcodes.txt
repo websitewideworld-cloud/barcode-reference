@@ -1,0 +1,96 @@
+1D Barcodes (Linear)
+
+EAN/UPC Family
+├── EAN-2
+├── EAN-5
+├── EAN-8
+├── EAN-13
+├── JAN-13
+├── UPC-A
+├── UPC-E
+├── Bookland EAN
+├── ISBN
+└── ISSN
+
+Code 128 Family
+├── Code 128
+├── Code 128A
+├── Code 128B
+├── Code 128C
+├── GS1-128
+├── ISBT 128
+└── USPS IMpb
+
+Code 39 Family
+├── Code 39
+├── Code 39 Full ASCII / Extended
+├── Code 32
+├── HIBC Code 39
+└── Trioptic Code 39
+
+Code 93 Family
+├── Code 93
+├── Code 93 Extended
+└── Code 93i
+
+2 of 5 Family
+├── Standard 2 of 5
+├── Discrete 2 of 5
+├── Interleaved 2 of 5
+├── IATA 2 of 5
+├── ITF-6
+├── ITF-14
+├── Matrix 2 of 5
+├── Datalogic 2 of 5
+├── Chinese 2 of 5
+├── Korean 3 of 5
+└── COOP 2 of 5
+
+GS1 DataBar Family
+├── GS1 DataBar Omnidirectional
+├── GS1 DataBar Truncated
+├── GS1 DataBar Stacked
+├── GS1 DataBar Stacked Omnidirectional
+├── GS1 DataBar Limited
+├── GS1 DataBar Expanded
+└── GS1 DataBar Expanded Stacked
+
+Codabar Family
+├── Codabar
+├── NW-7
+├── Monarch
+└── Code 2 of 7
+
+MSI/Plessey Family
+├── MSI Plessey
+└── Plessey
+
+Specialized and Legacy Linear
+├── Code 11
+├── Telepen
+├── Telepen Alpha
+├── Telepen Numeric
+├── Pharmacode One-Track
+├── Pharmacode Two-Track
+├── BC412
+├── Anker Code
+├── Channel Code
+├── DX Film Edge
+├── Pharmazentralnummer (PZN)
+├── Patch Code
+└── PosiCode
+
+Postal Family
+├── USPS IMb
+├── POSTNET
+├── PLANET
+├── Australia Post 4-State
+├── Japan Post Customer
+├── KIX
+├── RM4SCC
+├── UPU FICS Postal
+├── Royal Mail Mailmark 4-State
+├── Canada Post CPC 4-State
+├── Deutsche Post Identcode
+└── Deutsche Post Leitcode
+

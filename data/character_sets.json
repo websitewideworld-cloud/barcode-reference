@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0.0",
+  "character_sets": [
+    {
+      "id": "ascii",
+      "name": "US-ASCII (7-bit)",
+      "range": "0x00–0x7F (128 code points)",
+      "description": "Standard 7-bit character set covering control characters (0x00–0x1F, 0x7F), digits 0–9, uppercase A–Z, lowercase a–z, and standard punctuation.",
+      "used_by": ["Code 128", "Code 39 Extended", "Code 93 Extended", "Telepen Alpha", "QR Code", "Data Matrix", "PDF417", "Aztec"]
+    },
+    {
+      "id": "iso-8859-1",
+      "name": "ISO/IEC 8859-1 (Latin-1)",
+      "range": "0x00–0xFF (256 code points)",
+      "description": "Default byte-mode interpretation for QR Code (historically Shift JIS / ISO-8859-1), Data Matrix ECC 200, and Aztec Code when no ECI is signaled.",
+      "used_by": ["QR Code (ECI 000003)", "Data Matrix ECC 200", "Aztec Code", "PDF417", "DotCode"]
+    },
+    {
+      "id": "utf-8",
+      "name": "UTF-8 (Unicode)",
+      "range": "U+0000 to U+10FFFF (1–4 bytes per code point)",
+      "description": "Variable-length encoding of full Unicode. Signaled explicitly in modern 2D symbologies via ECI 000026 for interoperable decoding across scanners.",
+      "used_by": ["QR Code (ECI 000026)", "Data Matrix (ECI 000026)", "Aztec (ECI 000026)", "PDF417 (ECI 000026)", "JAB Code"]
+    },
+    {
+      "id": "eci",
+      "name": "ECI (Extended Channel Interpretations)",
+      "range": "6-digit designator 000000–999999",
+      "description": "Escape mechanism defined in AIM/ISO symbologies allowing a single symbol to declare or switch character sets (e.g., 000003 = ISO-8859-1, 000020 = Shift JIS, 000026 = UTF-8).",
+      "used_by": ["QR Code", "Data Matrix", "Aztec Code", "PDF417", "MicroPDF417", "MaxiCode", "DotCode", "Code One", "Han Xin"]
+    },
+    {
+      "id": "code128-abc",
+      "name": "Code 128 Character Sets A, B, and C",
+      "range": "Values 0–105 per code set",
+      "description": "Code Set A encodes uppercase, digits, punctuation, and ASCII control chars (0x00–0x1F). Code Set B encodes uppercase, lowercase, digits, and printable ASCII (0x20–0x7F). Code Set C double-density encodes digit pairs 00–99.",
+      "used_by": ["Code 128", "GS1-128", "ISBT 128", "USPS IMpb"]
+    },
+    {
+      "id": "fnc1",
+      "name": "FNC1 (Function Code 1)",
+      "range": "Symbol control codeword",
+      "description": "Non-data control character used immediately after the start character to identify GS1-formatted payloads (GS1-128, GS1 DataMatrix, GS1 QR) and later inside variable-length fields as the Group Separator (ASCII 0x1D / GS).",
+      "used_by": ["GS1-128", "GS1 DataMatrix", "GS1 QR Code", "GS1 DotCode", "GS1 DataBar"]
+    },
+    {
+      "id": "shift-jis",
+      "name": "Shift JIS (Kanji Mode)",
+      "range": "0x8140–0x9FFC and 0xE040–0xEBBF",
+      "description": "Dedicated 13-bit-per-character compaction mode in QR Code, Micro QR, and rMQR allowing compact encoding of Japanese Kanji/Kana characters.",
+      "used_by": ["QR Code", "Micro QR M3/M4", "rMQR Code", "Han Xin (GB 18030 analog)"]
+    }
+  ]
+}

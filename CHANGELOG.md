@@ -1,0 +1,16 @@
+# Changelog
+
+## 1.1.0 — 2026-12-23
+- Added verified gallery/image vs. direct camera integration distinctions for the 3 primary repositories (`PostalDecode`, `universal-qr-barcode-reader`, `universal-1d-barcode-decoder`).
+- Expanded scanner inventory with Tapirscan, Quagga2, ZXing-JS (`@zxing/library`), and `html5-qrcode`, recording implementation types (Independent, Fork, Port, Wrapper, Commercial Sample).
+- Expanded generator inventory with Nayuki QR Code Generator, `python-qrcode`, and Go `barcode` (`boombuler/barcode`).
+- Added separate symbology records for distinct variants (`pharmacode-two-track`, `datalogic-2-of-5`, `coop-2-of-5`, `posicode`, `gs1-databar-truncated`, `gs1-databar-stacked`, `gs1-databar-stacked-omnidirectional`, `gs1-databar-expanded-stacked`, `swiss-qr-code`, `gs1-dotcode`) to eliminate all dangling reference warnings.
+- Updated `SCANNER_REPOSITORIES.md`, `GENERATOR_REPOSITORIES.md`, and `site/app.js`.
+
+## 1.0.0 — 2026-12-23
+- Added structured JSON database under `data/` covering 1D, 2D, stacked, composite, postal, color, and related non-barcode technologies.
+- Added JSON Schema (`data/schema/symbology.schema.json`) and automated validator (`scripts/validate_database.py`).
+- Added separate research documents: `SCANNER_REPOSITORIES.md` and `GENERATOR_REPOSITORIES.md`.
+- Added reference datasets and docs for standards, character sets, checksum algorithms, GS1 Application Identifiers, glossary, methodology, and sources.
+- Added open-source governance files, GitHub issue/PR templates, and GitHub Actions CI workflow.
+- Added responsive, offline-capable static documentation website (`site/`).

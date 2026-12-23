@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0.0",
+  "last_updated": "2026-12-23",
+  "categories": [
+    {
+      "id": "1d",
+      "name": "1D",
+      "title": "1D / Linear Barcodes",
+      "description": "Single-row optical symbols encoding data in the widths and spacings of parallel vertical bars and spaces.",
+      "is_optical_barcode": true
+    },
+    {
+      "id": "2d",
+      "name": "2D",
+      "title": "2D / Matrix Barcodes",
+      "description": "Two-dimensional grid or hexagonal matrix symbols encoding data horizontally and vertically with finder/timing patterns and typically Reed-Solomon error correction.",
+      "is_optical_barcode": true
+    },
+    {
+      "id": "stacked",
+      "name": "Stacked",
+      "title": "Stacked 2D Barcodes",
+      "description": "Multiple linear barcode rows stacked vertically into a single compact symbol readable by raster laser or 2D imaging scanners.",
+      "is_optical_barcode": true
+    },
+    {
+      "id": "composite",
+      "name": "Composite",
+      "title": "Composite & Linked Barcodes",
+      "description": "Hybrid symbols pairing a linear base component with a stacked 2D component (such as GS1 Composite CC-A/CC-B/CC-C or TLC-39).",
+      "is_optical_barcode": true
+    },
+    {
+      "id": "postal",
+      "name": "Postal",
+      "title": "Postal Barcodes",
+      "description": "Height-modulated (2-state or 4-state), width-modulated, and 2D matrix symbols designed for automated mail sorting and routing.",
+      "is_optical_barcode": true
+    },
+    {
+      "id": "color",
+      "name": "Color",
+      "title": "Color / Polychrome Barcodes",
+      "description": "Multi-color 2D optical symbols that increase data density per unit area using color palettes alongside spatial modules.",
+      "is_optical_barcode": true
+    },
+    {
+      "id": "specialized",
+      "name": "Specialized",
+      "title": "Specialized & Industrial Formats",
+      "description": "Application-specific optical marks, film-edge codes, pharmaceutical codes, Direct Part Marking (DPM) profiles, and legacy industrial symbologies.",
+      "is_optical_barcode": true
+    },
+    {
+      "id": "related",
+      "name": "Related Technology",
+      "title": "Related Identification Technologies (Non-Barcode)",
+      "description": "Radio-frequency, near-field, and payload/application conventions that coexist with or complement optical barcodes but are NOT barcode symbologies.",
+      "is_optical_barcode": false
+    }
+  ]
+}

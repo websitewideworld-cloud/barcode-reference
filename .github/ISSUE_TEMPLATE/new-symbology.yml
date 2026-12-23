@@ -1,0 +1,29 @@
+name: New Barcode Symbology
+description: Propose adding a verified optical barcode symbology or related technology.
+labels: ["symbology", "needs-verification"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Official Symbology Name
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options: ["1D", "2D", "Stacked", "Composite", "Postal", "Color", "Specialized", "Related Technology"]
+    validations:
+      required: true
+  - type: input
+    id: standard
+    attributes:
+      label: Normative Standard / Specification URL
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Verified Technical Details (character set, capacity, checksum, EC)
+    validations:
+      required: true

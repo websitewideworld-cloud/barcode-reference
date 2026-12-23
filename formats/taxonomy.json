@@ -1,0 +1,306 @@
+{
+    "categories":  [
+                       {
+                           "name":  "1D Barcodes (Linear)",
+                           "families":  [
+                                            {
+                                                "name":  "EAN/UPC Family",
+                                                "formats":  [
+                                                                "EAN-2",
+                                                                "EAN-5",
+                                                                "EAN-8",
+                                                                "EAN-13",
+                                                                "JAN-13",
+                                                                "UPC-A",
+                                                                "UPC-E",
+                                                                "Bookland EAN",
+                                                                "ISBN",
+                                                                "ISSN"
+                                                            ]
+                                            },
+                                            {
+                                                "name":  "Code 128 Family",
+                                                "formats":  [
+                                                                "Code 128",
+                                                                "Code 128A",
+                                                                "Code 128B",
+                                                                "Code 128C",
+                                                                "GS1-128",
+                                                                "ISBT 128",
+                                                                "USPS IMpb"
+                                                            ]
+                                            },
+                                            {
+                                                "name":  "Code 39 Family",
+                                                "formats":  [
+                                                                "Code 39",
+                                                                "Code 39 Full ASCII / Extended",
+                                                                "Code 32",
+                                                                "HIBC Code 39",
+                                                                "Trioptic Code 39"
+                                                            ]
+                                            },
+                                            {
+                                                "name":  "Code 93 Family",
+                                                "formats":  [
+                                                                "Code 93",
+                                                                "Code 93 Extended",
+                                                                "Code 93i"
+                                                            ]
+                                            },
+                                            {
+                                                "name":  "2 of 5 Family",
+                                                "formats":  [
+                                                                "Standard 2 of 5",
+                                                                "Discrete 2 of 5",
+                                                                "Interleaved 2 of 5",
+                                                                "IATA 2 of 5",
+                                                                "ITF-6",
+                                                                "ITF-14",
+                                                                "Matrix 2 of 5",
+                                                                "Datalogic 2 of 5",
+                                                                "Chinese 2 of 5",
+                                                                "Korean 3 of 5",
+                                                                "COOP 2 of 5"
+                                                            ]
+                                            },
+                                            {
+                                                "name":  "GS1 DataBar Family",
+                                                "formats":  [
+                                                                "GS1 DataBar Omnidirectional",
+                                                                "GS1 DataBar Truncated",
+                                                                "GS1 DataBar Stacked",
+                                                                "GS1 DataBar Stacked Omnidirectional",
+                                                                "GS1 DataBar Limited",
+                                                                "GS1 DataBar Expanded",
+                                                                "GS1 DataBar Expanded Stacked"
+                                                            ]
+                                            },
+                                            {
+                                                "name":  "Codabar Family",
+                                                "formats":  [
+                                                                "Codabar",
+                                                                "NW-7",
+                                                                "Monarch",
+                                                                "Code 2 of 7"
+                                                            ]
+                                            },
+                                            {
+                                                "name":  "MSI/Plessey Family",
+                                                "formats":  [
+                                                                "MSI Plessey",
+                                                                "Plessey"
+                                                            ]
+                                            },
+                                            {
+                                                "name":  "Specialized and Legacy Linear",
+                                                "formats":  [
+                                                                "Code 11",
+                                                                "Telepen",
+                                                                "Telepen Alpha",
+                                                                "Telepen Numeric",
+                                                                "Pharmacode One-Track",
+                                                                "Pharmacode Two-Track",
+                                                                "BC412",
+                                                                "Anker Code",
+                                                                "Channel Code",
+                                                                "DX Film Edge",
+                                                                "Pharmazentralnummer (PZN)",
+                                                                "Patch Code",
+                                                                "PosiCode"
+                                                            ]
+                                            },
+                                            {
+                                                "name":  "Postal Family",
+                                                "formats":  [
+                                                                "USPS IMb",
+                                                                "POSTNET",
+                                                                "PLANET",
+                                                                "Australia Post 4-State",
+                                                                "Japan Post Customer",
+                                                                "KIX",
+                                                                "RM4SCC",
+                                                                "UPU FICS Postal",
+                                                                "Royal Mail Mailmark 4-State",
+                                                                "Canada Post CPC 4-State",
+                                                                "Deutsche Post Identcode",
+                                                                "Deutsche Post Leitcode"
+                                                            ]
+                                            }
+                                        ]
+                       },
+                       {
+                           "name":  "2D Barcodes (Matrix \u0026 Stacked)",
+                           "families":  [
+                                            {
+                                                "name":  "Data Matrix Family",
+                                                "formats":  [
+                                                                "Data Matrix ECC 200",
+                                                                "GS1 DataMatrix",
+                                                                "DMRE",
+                                                                "HIBC Data Matrix",
+                                                                "HIBC Data Matrix Rectangular"
+                                                            ]
+                                            },
+                                            {
+                                                "name":  "PDF417 Family",
+                                                "formats":  [
+                                                                "PDF417",
+                                                                "Truncated PDF417",
+                                                                "Compact PDF417",
+                                                                "MacroPDF417",
+                                                                "MicroPDF417",
+                                                                "HIBC PDF417",
+                                                                "HIBC MicroPDF417"
+                                                            ]
+                                            },
+                                            {
+                                                "name":  "Aztec Family",
+                                                "formats":  [
+                                                                "Aztec Code",
+                                                                "Full Aztec",
+                                                                "Compact Aztec",
+                                                                "Rune Aztec",
+                                                                "Aztec Mesa"
+                                                            ]
+                                            },
+                                            {
+                                                "name":  "MaxiCode Family",
+                                                "formats":  [
+                                                                "MaxiCode Mode 2",
+                                                                "MaxiCode Mode 3",
+                                                                "MaxiCode Mode 4",
+                                                                "MaxiCode Mode 5",
+                                                                "MaxiCode Mode 6"
+                                                            ]
+                                            },
+                                            {
+                                                "name":  "DotCode Family",
+                                                "formats":  [
+                                                                "DotCode",
+                                                                "GS1 DotCode"
+                                                            ]
+                                            },
+                                            {
+                                                "name":  "Han Xin Family",
+                                                "formats":  [
+                                                                "Han Xin Code"
+                                                            ]
+                                            },
+                                            {
+                                                "name":  "Grid Matrix Family",
+                                                "formats":  [
+                                                                "Grid Matrix"
+                                                            ]
+                                            },
+                                            {
+                                                "name":  "Codablock Family",
+                                                "formats":  [
+                                                                "Codablock A",
+                                                                "Codablock F"
+                                                            ]
+                                            },
+                                            {
+                                                "name":  "Code 16K Family",
+                                                "formats":  [
+                                                                "Code 16K"
+                                                            ]
+                                            },
+                                            {
+                                                "name":  "Code 49 Family",
+                                                "formats":  [
+                                                                "Code 49"
+                                                            ]
+                                            },
+                                            {
+                                                "name":  "Code One Family",
+                                                "formats":  [
+                                                                "Code One"
+                                                            ]
+                                            },
+                                            {
+                                                "name":  "GS1 Composite Family",
+                                                "formats":  [
+                                                                "CC-A",
+                                                                "CC-B",
+                                                                "CC-C"
+                                                            ]
+                                            },
+                                            {
+                                                "name":  "Linked and Application-Specific 2D",
+                                                "formats":  [
+                                                                "TLC-39",
+                                                                "Royal Mail Mailmark 2D Type 7",
+                                                                "Royal Mail Mailmark 2D Type 9",
+                                                                "Royal Mail Mailmark 2D Type 29"
+                                                            ]
+                                            },
+                                            {
+                                                "name":  "Color and Proprietary 2D",
+                                                "formats":  [
+                                                                "JAB Code",
+                                                                "CP Code",
+                                                                "DataGlyphs"
+                                                            ]
+                                            },
+                                            {
+                                                "name":  "UltraCode Family",
+                                                "formats":  [
+                                                                "UltraCode"
+                                                            ]
+                                            }
+                                        ]
+                       },
+                       {
+                           "name":  "QR Codes",
+                           "families":  [
+                                            {
+                                                "name":  "Standard QR Code Family",
+                                                "formats":  [
+                                                                "QR Code Model 1",
+                                                                "QR Code Model 2",
+                                                                "GS1 QR Code",
+                                                                "GS1 Digital Link QR Code",
+                                                                "Swiss QR Code",
+                                                                "HIBC QR Code"
+                                                            ]
+                                            },
+                                            {
+                                                "name":  "Micro QR Code Family",
+                                                "formats":  [
+                                                                "Micro QR M1",
+                                                                "Micro QR M2",
+                                                                "Micro QR M3",
+                                                                "Micro QR M4"
+                                                            ]
+                                            },
+                                            {
+                                                "name":  "Rectangular Micro QR Family",
+                                                "formats":  [
+                                                                "rMQR Code"
+                                                            ]
+                                            },
+                                            {
+                                                "name":  "iQR Code Family",
+                                                "formats":  [
+                                                                "Square iQR Code",
+                                                                "Rectangular iQR Code"
+                                                            ]
+                                            },
+                                            {
+                                                "name":  "Secure and Framed QR Family",
+                                                "formats":  [
+                                                                "SQRC",
+                                                                "Frame QR"
+                                                            ]
+                                            },
+                                            {
+                                                "name":  "Color QR Family",
+                                                "formats":  [
+                                                                "HCC2D"
+                                                            ]
+                                            }
+                                        ]
+                       }
+                   ]
+}

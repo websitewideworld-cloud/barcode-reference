@@ -1,0 +1,74 @@
+2D Barcodes (Matrix & Stacked)
+
+Data Matrix Family
+├── Data Matrix ECC 200
+├── GS1 DataMatrix
+├── DMRE
+├── HIBC Data Matrix
+└── HIBC Data Matrix Rectangular
+
+PDF417 Family
+├── PDF417
+├── Truncated PDF417
+├── Compact PDF417
+├── MacroPDF417
+├── MicroPDF417
+├── HIBC PDF417
+└── HIBC MicroPDF417
+
+Aztec Family
+├── Aztec Code
+├── Full Aztec
+├── Compact Aztec
+├── Rune Aztec
+└── Aztec Mesa
+
+MaxiCode Family
+├── MaxiCode Mode 2
+├── MaxiCode Mode 3
+├── MaxiCode Mode 4
+├── MaxiCode Mode 5
+└── MaxiCode Mode 6
+
+DotCode Family
+├── DotCode
+└── GS1 DotCode
+
+Han Xin Family
+└── Han Xin Code
+
+Grid Matrix Family
+└── Grid Matrix
+
+Codablock Family
+├── Codablock A
+└── Codablock F
+
+Code 16K Family
+└── Code 16K
+
+Code 49 Family
+└── Code 49
+
+Code One Family
+└── Code One
+
+GS1 Composite Family
+├── CC-A
+├── CC-B
+└── CC-C
+
+Linked and Application-Specific 2D
+├── TLC-39
+├── Royal Mail Mailmark 2D Type 7
+├── Royal Mail Mailmark 2D Type 9
+└── Royal Mail Mailmark 2D Type 29
+
+Color and Proprietary 2D
+├── JAB Code
+├── CP Code
+└── DataGlyphs
+
+UltraCode Family
+└── UltraCode
+

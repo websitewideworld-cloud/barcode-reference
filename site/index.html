@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Barcode Details — Universal Barcode Knowledge Base</title>
+  <meta name="description" content="Every Barcode. Every Format. Every Detail. Open-source technical reference for 1D, 2D, stacked, composite, postal, and color barcode symbologies.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="24" height="24">
+            <rect x="2" y="4" width="3" height="20" fill="currentColor"/>
+            <rect x="7" y="4" width="1.5" height="20" fill="currentColor"/>
+            <rect x="10.5" y="4" width="4" height="20" fill="currentColor"/>
+            <rect x="16.5" y="4" width="1.5" height="20" fill="currentColor"/>
+            <rect x="20" y="4" width="2" height="20" fill="currentColor"/>
+            <rect x="24" y="4" width="2" height="20" fill="currentColor"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">Barcode Details</div>
+          <div class="brand-sub">Knowledge Base</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <div class="nav-group">Explore</div>
+        <a href="#home" data-route="home">Home Dashboard</a>
+        <a href="#directory" data-route="directory">Complete Directory</a>
+        <a href="#1d" data-route="1d">1D / Linear</a>
+        <a href="#2d" data-route="2d">2D / Matrix &amp; Color</a>
+        <a href="#stacked" data-route="stacked">Stacked &amp; Composite</a>
+        <a href="#postal" data-route="postal">Postal Barcodes</a>
+        <a href="#other" data-route="other">Related Technologies</a>
+
+        <div class="nav-group">Ecosystem</div>
+        <a href="#scanners" data-route="scanners">Scanner Repositories</a>
+        <a href="#generators" data-route="generators">Generator Repositories</a>
+        <a href="#compare-scanners" data-route="compare-scanners">Scanner Comparison</a>
+        <a href="#compare-generators" data-route="compare-generators">Generator Comparison</a>
+
+        <div class="nav-group">Reference</div>
+        <a href="#standards" data-route="standards">Standards Directory</a>
+        <a href="#charsets" data-route="charsets">Character Sets</a>
+        <a href="#checksums" data-route="checksums">Checksum Algorithms</a>
+        <a href="#gs1" data-route="gs1">GS1 Reference</a>
+        <a href="#glossary" data-route="glossary">Technical Glossary</a>
+        <a href="#methodology" data-route="methodology">Sources &amp; Methodology</a>
+        <a href="#contributing" data-route="contributing">Contribution Guide</a>
+      </nav>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+        <div class="search-wrap">
+          <input type="search" id="globalSearch" placeholder="Search symbologies, standards, repos, AIs... (press /)" aria-label="Search knowledge base">
+        </div>
+        <button class="icon-btn" id="themeBtn" aria-label="Toggle light or dark theme" title="Toggle theme">◐</button>
+      </header>
+
+      <main class="content" id="app" tabindex="-1"></main>
+
+      <footer class="footer">
+        <span>Barcode Details — Every Barcode. Every Format. Every Detail.</span>
+        <span>MIT License · Data verified 2026-12-23</span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

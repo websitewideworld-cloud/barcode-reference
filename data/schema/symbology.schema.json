@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/websitewideworld-cloud/barcode-reference/data/schema/symbology.schema.json",
+  "title": "Barcode Details Symbology Record",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "category",
+    "family",
+    "standard",
+    "is_barcode_symbology",
+    "numeric_support",
+    "uppercase_support",
+    "lowercase_support",
+    "alphanumeric_support",
+    "special_characters",
+    "ascii_support",
+    "unicode_support",
+    "binary_support",
+    "character_encoding",
+    "input_length",
+    "length_type",
+    "capacity",
+    "encoding_modes",
+    "checksum",
+    "error_correction",
+    "check_digit",
+    "orientation",
+    "color_support",
+    "gs1_support",
+    "applications",
+    "verification_status",
+    "source_ids"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "name": { "type": "string" },
+    "category": {
+      "type": "string",
+      "enum": ["1D", "2D", "Stacked", "Composite", "Postal", "Color", "Specialized", "Related Technology"]
+    },
+    "family": { "type": "string" },
+    "variants": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "standard": { "type": "string" },
+    "is_barcode_symbology": { "type": "boolean" },
+    "numeric_support": { "type": "boolean" },
+    "uppercase_support": { "type": "boolean" },
+    "lowercase_support": { "type": "boolean" },
+    "alphabetic_restrictions": { "type": "string" },
+    "alphanumeric_support": { "type": "string" },
+    "special_characters": { "type": "string" },
+    "ascii_support": { "type": "string" },
+    "unicode_support": { "type": "string" },
+    "binary_support": { "type": "boolean" },
+    "character_encoding": { "type": "string" },
+    "input_length": { "type": "string" },
+    "length_type": {
+      "type": "string",
+      "enum": ["fixed", "variable", "fixed-set", "not-applicable"]
+    },
+    "capacity": { "type": "string" },
+    "encoding_modes": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "checksum": { "type": "string" },
+    "error_correction": { "type": "string" },
+    "start_stop_patterns": { "type": "string" },
+    "quiet_zone": { "type": "string" },
+    "check_digit": {
+      "type": "string",
+      "enum": ["required", "optional", "absent", "per-variant", "not-applicable"]
+    },
+    "orientation": { "type": "string" },
+    "color_support": { "type": "string" },
+    "gs1_support": { "type": "string" },
+    "applications": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "official_spec_url": { "type": "string" },
+    "verification_status": {
+      "type": "string",
+      "enum": ["Verified (standard)", "Verified (ecosystem)", "Limited verification", "Documented (proprietary)", "Unknown"]
+    },
+    "source_ids": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "notes": { "type": "string" }
+  }
+}

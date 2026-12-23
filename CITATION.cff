@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you reference Barcode Details in technical documentation or research, please cite it using the metadata below."
+title: "Barcode Details — Universal Barcode Knowledge Base"
+version: "1.0.0"
+date-released: "2026-12-23"
+license: MIT
+repository-code: "https://github.com/websitewideworld-cloud/barcode-reference"
+authors:
+  - name: "Barcode Details Contributors"

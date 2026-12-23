@@ -1,0 +1,32 @@
+name: CI Validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Validate legacy taxonomy and TXT/JSON parity
+        run: python scripts/verify_taxonomy.py
+
+      - name: Validate structured database schema and references
+        run: python scripts/validate_database.py
+
+      - name: Rebuild combined database and static site bundle
+        run: python scripts/build_site_data.py
+
+      - name: Verify JSON syntax across all data and verification files
+        run: python -m json.tool data/symbologies.json > /dev/null && python -m json.tool verification/sources.json > /dev/null

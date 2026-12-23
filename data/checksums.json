@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0.0",
+  "algorithms": [
+    {
+      "id": "mod-10-gs1",
+      "name": "Modulo 10 (GS1 Standard / Weighted 3-1)",
+      "formula": "Multiply digits from right to left (excluding check digit) alternately by 3 and 1; sum S; check = (10 - (S mod 10)) mod 10.",
+      "example": "EAN-13 data 400638133393 -> weighted sum = 4*1+0*3+0*1+6*3+3*1+8*3+1*1+3*3+3*1+3*3+9*1+3*3 = 89 -> check = (10 - 9) mod 10 = 1.",
+      "used_by": ["EAN-13", "EAN-8", "UPC-A", "UPC-E", "ITF-14", "GS1 DataBar", "SSCC-18", "POSTNET (unweighted sum)"]
+    },
+    {
+      "id": "mod-11",
+      "name": "Modulo 11 (Code 11 / Weight Cycling)",
+      "formula": "Multiply digits from right to left by cycling weights (1–10 for Code 11 C check; 1–9 for K check; 2–7 for PZN/ISBN-10); compute S mod 11.",
+      "example": "Code 11 uses C check digit for all lengths and adds a second K check digit when data length >= 10 characters.",
+      "used_by": ["Code 11", "ISBN-10 (legacy)", "PZN (legacy 7-digit)", "MSI (optional)"]
+    },
+    {
+      "id": "mod-43",
+      "name": "Modulo 43 (Code 39)",
+      "formula": "Map each of the 43 Code 39 characters (0–9 = 0–9, A–Z = 10–35, - = 36, . = 37, space = 38, $ = 39, / = 40, + = 41, % = 42), sum values, take S mod 43, map back to character.",
+      "example": "Used optionally in standard Code 39 and mandatorily in LOGMARS, HIBC, and Code 32 (mod 10 variant).",
+      "used_by": ["Code 39 (optional)", "Code 39 Extended (optional)", "HIBC Code 39", "LOGMARS"]
+    },
+    {
+      "id": "mod-47",
+      "name": "Modulo 47 Dual Check (C and K — Code 93)",
+      "formula": "Compute C check character using weights 1..20 cycling right-to-left mod 47 over data values; append C; compute K check character using weights 1..15 cycling right-to-left mod 47.",
+      "example": "Mandatory in every Code 93 and Extended Code 93 symbol immediately before the Stop character.",
+      "used_by": ["Code 93", "Code 93 Extended", "Code 93i"]
+    },
+    {
+      "id": "mod-103",
+      "name": "Modulo 103 (Code 128)",
+      "formula": "Weighted sum = StartCodeValue + sum(i * value_i for i = 1..n); CheckSymbol = WeightedSum mod 103.",
+      "example": "Mandatory in every Code 128 and GS1-128 symbol immediately before the Stop pattern.",
+      "used_by": ["Code 128", "GS1-128", "ISBT 128", "USPS IMpb"]
+    },
+    {
+      "id": "luhn-mod-10",
+      "name": "Luhn Algorithm (MSI Mod 10)",
+      "formula": "From right to left, double every odd-positioned digit (from rightmost data digit); if product >= 10 subtract 9; sum S; check = (10 - (S mod 10)) mod 10.",
+      "example": "Standard check option for MSI Plessey.",
+      "used_by": ["MSI Plessey"]
+    },
+    {
+      "id": "reed-solomon",
+      "name": "Reed-Solomon Error Correction",
+      "formula": "Polynomial division over a finite Galois Field GF(2^m) or GF(p) generating k error-correction codewords; corrects up to floor((k - p)/2) unknown errors or k erasures.",
+      "example": "QR Code uses GF(256) with primitive polynomial x^8 + x^4 + x^3 + x^2 + 1 (0x11D). Data Matrix ECC 200 uses GF(256) with 0x12D. PDF417 uses GF(929). MaxiCode uses GF(64).",
+      "used_by": ["QR Code", "Micro QR", "rMQR", "Data Matrix ECC 200", "Aztec Code", "PDF417", "MicroPDF417", "MaxiCode", "DotCode", "Han Xin Code", "Grid Matrix", "JAB Code"]
+    },
+    {
+      "id": "crc-11-fcs",
+      "name": "CRC-11 Frame Check Sequence (USPS IMb)",
+      "formula": "11-bit CRC computed over the 102-bit binary data field using generator polynomial 0x0F35.",
+      "example": "Provides strong error detection (not correction) across the 65 4-state bars of USPS Intelligent Mail.",
+      "used_by": ["USPS IMb"]
+    },
+    {
+      "id": "bch-format-version",
+      "name": "BCH Error Correction (Format & Version Info)",
+      "formula": "Binary Bose-Chaudhuri-Hocquenghem cyclic codes protecting critical structural metadata (format info BCH(15,5) and version info BCH(18,6) in QR Code).",
+      "example": "Ensures error-correction level and mask pattern can be decoded even if several modules around finder patterns are damaged.",
+      "used_by": ["QR Code", "Micro QR", "Aztec Code (mode message)"]
+    }
+  ]
+}

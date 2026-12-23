@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "note": "GS1 defines data structures and Application Identifiers (AIs) carried INSIDE optical symbologies. GS1-128, GS1 DataMatrix, GS1 QR Code, and GS1 Digital Link are application profiles/payload conventions—not separate geometric symbologies.",
+  "application_identifiers": [
+    { "ai": "00", "title": "SSCC (Serial Shipping Container Code)", "format": "N2 + N18 (fixed 18 digits)", "description": "Unique identifier for a logistics unit (pallet, case, parcel)." },
+    { "ai": "01", "title": "GTIN (Global Trade Item Number)", "format": "N2 + N14 (fixed 14 digits)", "description": "Primary trade item identifier (GTIN-8/12/13 zero-padded left to 14 digits)." },
+    { "ai": "02", "title": "GTIN of Contained Trade Items", "format": "N2 + N14 (fixed 14 digits)", "description": "GTIN of items contained within a logistics unit (paired with AI 37)." },
+    { "ai": "10", "title": "Batch or Lot Number", "format": "N2 + X..20 (variable, up to 20 chars)", "description": "Production batch or lot identifier; requires FNC1/GS terminator if not last." },
+    { "ai": "11", "title": "Production Date", "format": "N2 + N6 (YYMMDD)", "description": "Date of production." },
+    { "ai": "15", "title": "Best Before Date", "format": "N2 + N6 (YYMMDD)", "description": "Quality best-before date." },
+    { "ai": "17", "title": "Expiration Date", "format": "N2 + N6 (YYMMDD)", "description": "Expiry/use-by date (healthcare, food safety)." },
+    { "ai": "21", "title": "Serial Number", "format": "N2 + X..20 (variable, up to 20 chars)", "description": "Unique serial number assigned to an individual trade item." },
+    { "ai": "37", "title": "Count of Trade Items", "format": "N2 + N..8 (variable, up to 8 digits)", "description": "Number of contained items in a logistics unit." },
+    { "ai": "310n", "title": "Net Weight (kg)", "format": "N4 + N6 (n = decimal places)", "description": "Variable-measure net weight in kilograms." },
+    { "ai": "400", "title": "Customer Purchase Order Number", "format": "N3 + X..30 (variable, up to 30 chars)", "description": "Customer PO reference." },
+    { "ai": "414", "title": "GLN (Global Location Number)", "format": "N3 + N13 (fixed 13 digits)", "description": "Physical location identifier." }
+  ],
+  "gs1_carriers": [
+    { "name": "GS1-128", "base_symbology": "Code 128", "prefix": "Leading FNC1", "typical_use": "Logistics cartons, pallets, SSCC shipping labels" },
+    { "name": "GS1 DataMatrix", "base_symbology": "Data Matrix ECC 200", "prefix": "Leading FNC1", "typical_use": "Healthcare/pharma serialization, medical devices (UDI), retail small items" },
+    { "name": "GS1 QR Code", "base_symbology": "QR Code Model 2", "prefix": "Leading FNC1", "typical_use": "Non-POS industrial/logistics carrying element strings" },
+    { "name": "GS1 Digital Link QR", "base_symbology": "QR Code Model 2", "prefix": "HTTPS URI syntax (no FNC1 required)", "typical_use": "Retail POS Sunrise 2027, consumer web links + structured GTIN/lot/expiry/serial" },
+    { "name": "GS1 DataBar Family", "base_symbology": "GS1 DataBar (ISO/IEC 24724)", "prefix": "Native GS1 framing", "typical_use": "Fresh food, variable-measure items, coupons, small retail items" },
+    { "name": "GS1 Composite (CC-A/B/C)", "base_symbology": "Linear GS1 base + MicroPDF417/PDF417", "prefix": "Linkage flag", "typical_use": "Fresh produce, healthcare unit-dose pairing GTIN with batch/expiry" },
+    { "name": "GS1 DotCode", "base_symbology": "DotCode", "prefix": "Leading FNC1", "typical_use": "High-speed inkjet/laser tobacco & pharma production lines" }
+  ]
+}

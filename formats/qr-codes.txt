@@ -1,0 +1,30 @@
+QR Codes
+
+Standard QR Code Family
+├── QR Code Model 1
+├── QR Code Model 2
+├── GS1 QR Code
+├── GS1 Digital Link QR Code
+├── Swiss QR Code
+└── HIBC QR Code
+
+Micro QR Code Family
+├── Micro QR M1
+├── Micro QR M2
+├── Micro QR M3
+└── Micro QR M4
+
+Rectangular Micro QR Family
+└── rMQR Code
+
+iQR Code Family
+├── Square iQR Code
+└── Rectangular iQR Code
+
+Secure and Framed QR Family
+├── SQRC
+└── Frame QR
+
+Color QR Family
+└── HCC2D
+

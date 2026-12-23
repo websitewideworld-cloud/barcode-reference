@@ -1,0 +1,237 @@
+{
+    "verification_timestamp":  "2026-12-18",
+    "sources":  [
+                    {
+                        "organization":  "GS1",
+                        "name":  "2D Barcodes at Retail Point-of-Sale Implementation Guideline",
+                        "url":  "https://ref.gs1.org/guidelines/2d-in-retail/1.2.0/",
+                        "type":  "official guideline",
+                        "categories":  [
+                                           "GS1",
+                                           "Data Matrix",
+                                           "QR",
+                                           "DataBar"
+                                       ],
+                        "coverage_notes":  "Verified GS1 DataMatrix, QR/Data Matrix with Digital Link, and retail transition."
+                    },
+                    {
+                        "organization":  "GS1",
+                        "name":  "GS1 General Specifications",
+                        "url":  "https://ref.gs1.org/standards/genspecs/23.0.0/",
+                        "type":  "official standard",
+                        "categories":  [
+                                           "GS1 DataBar",
+                                           "GS1 DataMatrix",
+                                           "GS1 DotCode",
+                                           "GS1 Composite",
+                                           "QR"
+                                       ],
+                        "coverage_notes":  "Verified GS1 symbology families, Composite components, DotCode, and ISO references."
+                    },
+                    {
+                        "organization":  "ISO",
+                        "name":  "ISO/IEC 24724:2011 GS1 DataBar",
+                        "url":  "https://www.iso.org/standard/51426.html",
+                        "type":  "official standard record",
+                        "categories":  [
+                                           "GS1 DataBar"
+                                       ],
+                        "coverage_notes":  "Verified the seven DataBar variants and historical RSS naming."
+                    },
+                    {
+                        "organization":  "ISO",
+                        "name":  "ISO/IEC 24778:2024 Aztec Code",
+                        "url":  "https://www.iso.org/standard/82441.html",
+                        "type":  "official standard record",
+                        "categories":  [
+                                           "Aztec"
+                                       ],
+                        "coverage_notes":  "Verified current Aztec standard reference."
+                    },
+                    {
+                        "organization":  "USPS",
+                        "name":  "Intelligent Mail Barcode",
+                        "url":  "https://postalpro.usps.com/mailing/intelligent-mail-barcode/",
+                        "type":  "official postal source",
+                        "categories":  [
+                                           "Postal",
+                                           "USPS IMb",
+                                           "POSTNET",
+                                           "PLANET"
+                                       ],
+                        "coverage_notes":  "Verified IMb combines POSTNET and PLANET data."
+                    },
+                    {
+                        "organization":  "Royal Mail",
+                        "name":  "Royal Mail Mailmark specification",
+                        "url":  "https://www.royalmailwholesale.com/mint-project/uploads/214907370.pdf",
+                        "type":  "official postal specification",
+                        "categories":  [
+                                           "Postal",
+                                           "Mailmark"
+                                       ],
+                        "coverage_notes":  "Verified Mailmark 4-state and 2D types 7, 9, and 29."
+                    },
+                    {
+                        "organization":  "AIM/Zebra",
+                        "name":  "AIM Code Identifiers",
+                        "url":  "https://docs.zebra.com/us/en/scanners/general/sm72-ig/c-param-desc-programming-reference/r-param-desc-aim-code-identifiers.html",
+                        "type":  "commercial AIM reference",
+                        "categories":  [
+                                           "ISO/AIM",
+                                           "Postal",
+                                           "Legacy"
+                                       ],
+                        "coverage_notes":  "Cross-checked Code One, TLC-39, UPU FICS, Mailmark, and legacy identifiers."
+                    },
+                    {
+                        "organization":  "SEMI/Computer Identics/IBM",
+                        "name":  "BC412 Barcode Guide",
+                        "url":  "https://barcodeguide.seagullscientific.com/Content/Symbologies/BC412.htm",
+                        "type":  "industrial reference",
+                        "categories":  [
+                                           "BC412"
+                                       ],
+                        "coverage_notes":  "Verified BC412 and SEMI T1-95 association."
+                    },
+                    {
+                        "organization":  "Honeywell",
+                        "name":  "TLC 39 documentation",
+                        "url":  "https://help.honeywellaidc.com/Hardware/en-us/Content/ScannerParameters/TLC39.html",
+                        "type":  "commercial scanner documentation",
+                        "categories":  [
+                                           "TLC-39"
+                                       ],
+                        "coverage_notes":  "Verified linked Code 39 and MicroPDF417 structure."
+                    },
+                    {
+                        "organization":  "ZXing-C++",
+                        "name":  "BarcodeFormat.h and README",
+                        "url":  "https://github.com/zxing-cpp/zxing-cpp/blob/master/core/src/BarcodeFormat.h",
+                        "type":  "open-source repository",
+                        "categories":  [
+                                           "1D",
+                                           "2D",
+                                           "QR"
+                                       ],
+                        "coverage_notes":  "Cross-checked common reader/writer families and variants."
+                    },
+                    {
+                        "organization":  "ZBar",
+                        "name":  "ZBar Barcode Reader",
+                        "url":  "https://github.com/mchehab/zbar",
+                        "type":  "open-source repository",
+                        "categories":  [
+                                           "1D",
+                                           "QR"
+                                       ],
+                        "coverage_notes":  "Cross-checked common decoder coverage."
+                    },
+                    {
+                        "organization":  "BoofCV",
+                        "name":  "BoofCV repository",
+                        "url":  "https://github.com/lessthanoptimal/BoofCV",
+                        "type":  "open-source repository",
+                        "categories":  [
+                                           "QR",
+                                           "computer vision"
+                                       ],
+                        "coverage_notes":  "Cross-checked QR and fiducial-adjacent scope."
+                    },
+                    {
+                        "organization":  "BWIPP/bwip-js",
+                        "name":  "bwip-js repository",
+                        "url":  "https://github.com/metafloor/bwip-js/",
+                        "type":  "open-source repository",
+                        "categories":  [
+                                           "1D",
+                                           "2D",
+                                           "QR",
+                                           "postal"
+                                       ],
+                        "coverage_notes":  "Cross-checked BC412, Pharmacode Two-Track, Mailmark, PZN, and postal formats."
+                    },
+                    {
+                        "organization":  "ISO/IEC",
+                        "name":  "ISO/IEC 23634:2022 JAB Code",
+                        "url":  "https://committee.iso.org/cms/live/live/en/sites/isoorg/contents/data/standard/07/64/76478.html?browse=tc",
+                        "type":  "official standard record",
+                        "categories":  [
+                                           "Color 2D"
+                                       ],
+                        "coverage_notes":  "Verified JAB Code as an international polychrome 2D symbology standard."
+                    },
+                    {
+                        "organization":  "barKoder",
+                        "name":  "Barcode SDK FAQ",
+                        "url":  "https://barkoder.com/faq",
+                        "type":  "commercial SDK taxonomy",
+                        "categories":  [
+                                           "1D",
+                                           "2D",
+                                           "postal"
+                                       ],
+                        "coverage_notes":  "Cross-checked COOP 2 of 5, UPC-E1, postal, GS1, DotCode, Telepen and common industrial families."
+                    },
+                    {
+                        "organization":  "Dynamsoft",
+                        "name":  "Barcode Reader supported formats",
+                        "url":  "https://www.dynamsoft.com/barcode-reader/docs/core/introduction/",
+                        "type":  "commercial SDK taxonomy",
+                        "categories":  [
+                                           "1D",
+                                           "2D",
+                                           "GS1",
+                                           "postal"
+                                       ],
+                        "coverage_notes":  "Cross-checked Patch Code, GS1 Composite, DataBar, postal, Pharmacode and common matrix families."
+                    },
+                    {
+                        "organization":  "quirc",
+                        "name":  "QR decoder library",
+                        "url":  "https://github.com/dlbeer/quirc",
+                        "type":  "open-source repository",
+                        "categories":  [
+                                           "QR"
+                                       ],
+                        "coverage_notes":  "Verified QR-only decoder scope."
+                    },
+                    {
+                        "organization":  "libdmtx",
+                        "name":  "Data Matrix Encoding \u0026 Decoding Library",
+                        "url":  "https://github.com/dmtx/libdmtx/blob/master/man/libdmtx.3",
+                        "type":  "open-source repository",
+                        "categories":  [
+                                           "Data Matrix"
+                                       ],
+                        "coverage_notes":  "Verified modern ECC200 Data Matrix scope."
+                    },
+                    {
+                        "organization":  "libqrencode",
+                        "name":  "QR Code encoding library",
+                        "url":  "https://github.com/fukuchi/libqrencode",
+                        "type":  "open-source repository",
+                        "categories":  [
+                                           "QR"
+                                       ],
+                        "coverage_notes":  "Verified Model 2 and experimental Micro QR support; Model 1 is deprecated/not supported."
+                    },
+                    {
+                        "organization":  "CP Tron",
+                        "name":  "CP Code reference",
+                        "url":  "https://www.abr.com/wp-content/uploads/2014/04/barcode-basics.pdf",
+                        "type":  "industrial reference",
+                        "categories":  [
+                                           "2D",
+                                           "proprietary"
+                                       ],
+                        "coverage_notes":  "Verified CP Code as a proprietary square matrix format."
+                    }
+                ],
+    "limitations":  [
+                        "The current session retrieved no primary source for CM Code; it is excluded rather than guessed.",
+                        "Some commercial SDK pages expose support inventories rather than normative specifications; they are used for coverage discovery, not standards authority.",
+                        "NFC, RFID, GS1 Digital Link syntax, ArUco, and AprilTag remain carrier/application or fiducial metadata, not barcode symbologies.",
+                        "The catalog is comprehensive practical coverage, not a claim that every vendor-specific encoder alias is a distinct symbology."
+                    ]
+}

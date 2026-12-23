@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0.0",
+  "terms": [
+    { "term": "Module (X-dimension)", "definition": "The narrowest element (bar width, space width, or square cell width) in a barcode symbol." },
+    { "term": "Quiet Zone", "definition": "Clear, unprinted margin required around a barcode symbol so scanners can distinguish start/stop or finder patterns from surrounding graphics." },
+    { "term": "Symbology", "definition": "A standardized optical encoding scheme specifying bar/space widths or matrix patterns, character sets, framing, and error detection/correction." },
+    { "term": "Check Digit / Checksum", "definition": "One or more calculated characters or codewords added to detect transcription or scanning errors." },
+    { "term": "Error Correction (EC)", "definition": "Redundant codewords (typically Reed-Solomon) enabling damaged, smudged, or partially occluded symbols to be reconstructed mathematically." },
+    { "term": "Finder Pattern", "definition": "Distinctive geometric feature (e.g., QR Code three corner squares, Aztec bullseye, Data Matrix L-shaped solid border) used to locate and orient a 2D symbol." },
+    { "term": "Timing / Clock Pattern", "definition": "Alternating dark/light modules along symbol borders allowing a decoder to determine module pitch and grid distortion." },
+    { "term": "FNC1 (Function Code 1)", "definition": "Control codeword indicating GS1 element string syntax or separating variable-length Application Identifier fields." },
+    { "term": "ECI (Extended Channel Interpretation)", "definition": "Mechanism allowing a 2D barcode to explicitly declare the character encoding (such as UTF-8 via ECI 000026) used inside the payload." },
+    { "term": "GS1 Digital Link", "definition": "URI syntax standard embedding GS1 keys (GTIN, lot, expiry, serial) inside web URLs so a single QR Code serves both retail POS and consumers." },
+    { "term": "DPM (Direct Part Marking)", "definition": "Process of permanently marking a barcode (usually Data Matrix or QR) directly onto metal, plastic, or glass via laser etching, dot peening, or chemical etching." },
+    { "term": "Codeword", "definition": "Basic unit of data or error correction in a barcode symbol (e.g., 8-bit byte in QR/Data Matrix, value 0–928 in PDF417)." },
+    { "term": "Self-Checking Symbology", "definition": "A symbology (such as Code 39 or Codabar) where a single printing defect within one character cannot transform it into another valid character." },
+    { "term": "Continuous vs. Discrete", "definition": "Continuous symbologies (e.g., Code 128, EAN-13) leave no inter-character gap; discrete symbologies (e.g., Code 39) separate characters with non-data gaps." },
+    { "term": "4-State Postal Barcode", "definition": "Height-modulated postal symbol whose bars occupy four vertical states: Tracker (T), Ascender (A), Descender (D), and Full (F)." },
+    { "term": "Structured Append", "definition": "Feature allowing a single large payload to be split across multiple linked 2D symbols and reassembled by the decoder." },
+    { "term": "AIM Code Identifier", "definition": "Standardized 3-character prefix (] + letter + modifier) emitted by barcode scanners to report the decoded symbology and mode (e.g., ]C1 = GS1-128, ]Q1 = QR Code)." }
+  ]
+}

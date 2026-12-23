@@ -1,0 +1,23 @@
+name: Repository Compatibility Update
+description: Update scanner or generator library compatibility with verified test/source evidence.
+labels: ["ecosystem"]
+body:
+  - type: input
+    id: repo
+    attributes:
+      label: Repository Name and GitHub URL
+    validations:
+      required: true
+  - type: dropdown
+    id: role
+    attributes:
+      label: Capability Type
+      options: ["Scanner (Decoder)", "Generator (Encoder)", "Both (verify separately)"]
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Source / Release / Test Evidence
+    validations:
+      required: true

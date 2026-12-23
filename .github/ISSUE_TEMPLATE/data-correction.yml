@@ -1,0 +1,17 @@
+name: Technical Data Correction
+description: Report an inaccuracy in a symbology specification, capacity, checksum, or compatibility matrix.
+labels: ["correction"]
+body:
+  - type: input
+    id: target
+    attributes:
+      label: File / Symbology ID
+    validations:
+      required: true
+  - type: textarea
+    id: issue
+    attributes:
+      label: What is incorrect and what is the evidence?
+      placeholder: Include official specification section, release tag, or source/test file URL.
+    validations:
+      required: true
