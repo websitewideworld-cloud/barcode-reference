@@ -137,6 +137,25 @@ def main() -> int:
             print(f"  - {m}")
     else:
         print("All mandatory checklist items present!")
+    report = {
+        "schema_version": "1.0.0",
+        "audited_at": "2026-12-23",
+        "total_records": len(syms),
+        "optical_barcode_records": optical,
+        "related_non_optical_technologies": non_optical,
+        "by_category": dict(sorted(cat_counts.items())),
+        "mandatory_checklist_total": len(MANDATORY_ITEMS),
+        "mandatory_checklist_covered": len(MANDATORY_ITEMS) - len(missing),
+        "missing": missing,
+        "classification_notes": [
+            "NEC 2 of 5 is an alias of COOP 2 of 5 (grouped under coop-2-of-5, not duplicated).",
+            "UPU S10 is a 13-character tracking identifier carried over Code 128 (application format, not a separate symbology).",
+            "DPD parcel routing barcode is an application profile carried over Code 128 (~28 chars, not a separate symbology)."
+        ]
+    }
+    report_path = ROOT / "data" / "coverage_audit.json"
+    report_path.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"Wrote {report_path.relative_to(ROOT).as_posix()}")
     return 0
 
 

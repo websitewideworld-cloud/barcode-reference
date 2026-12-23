@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0.0",
+  "audited_at": "2026-12-23",
+  "total_records": 108,
+  "optical_barcode_records": 101,
+  "related_non_optical_technologies": 7,
+  "by_category": {
+    "1D": 40,
+    "2D": 26,
+    "Color": 4,
+    "Composite": 5,
+    "Postal": 14,
+    "Related Technology": 7,
+    "Specialized": 2,
+    "Stacked": 10
+  },
+  "mandatory_checklist_total": 93,
+  "mandatory_checklist_covered": 93,
+  "missing": [],
+  "classification_notes": [
+    "NEC 2 of 5 is an alias of COOP 2 of 5 (grouped under coop-2-of-5, not duplicated).",
+    "UPU S10 is a 13-character tracking identifier carried over Code 128 (application format, not a separate symbology).",
+    "DPD parcel routing barcode is an application profile carried over Code 128 (~28 chars, not a separate symbology)."
+  ]
+}

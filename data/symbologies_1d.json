@@ -137,11 +137,12 @@
     },
     {
       "id": "coop-2-of-5",
-      "name": "COOP 2 of 5",
+      "name": "COOP 2 of 5 (NEC 2 of 5)",
       "category": "1D",
       "family": "2 of 5 Family",
       "variants": [
-        "COOP 2 of 5"
+        "COOP 2 of 5",
+        "NEC 2 of 5"
       ],
       "standard": "Legacy industrial/retail specification",
       "is_barcode_symbology": true,

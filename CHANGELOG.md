@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.3.0 — 2026-12-23
+- Added machine-readable `data/coverage_audit.json` generated automatically by `scripts/audit_completeness.py`.
+- Updated `coop-2-of-5` to record its `NEC 2 of 5` alias rather than creating a duplicate entry.
+- Documented `UPU S10` and `DPD` parcel routing barcodes as Code 128 application profiles rather than separate optical symbologies.
+
 ## 2.2.0 — 2026-12-23
 - Cross-diffed `data/symbologies.json` against `formats/taxonomy.json` and open-source ecosystems (`zint`, `bwipp`).
 - Added 9 newly discovered/missing records: `flattermarken`, `patch-code`, `code-93i`, `dataglyphs`, `hcc2d`, `upnqr`, `cepnet`, `aztec-mesa`, and `codablock-a`.

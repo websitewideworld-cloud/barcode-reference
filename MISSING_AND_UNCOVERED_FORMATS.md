@@ -46,3 +46,11 @@
 | CEPNet | Postal | Correios Brazil (POSTNET-derived) | Added (`cepnet`) |
 | Aztec Mesa | Composite | AIM / Aztec extension | Added (`aztec-mesa`) |
 | Codablock A | Stacked (legacy) | AIM ISS-Codablock A | Added (`codablock-a`) |
+
+## 4. Classification Audit Notes (v2.3.0 — Avoided Duplicate Inflation)
+
+| Candidate | Finding | Action |
+|---|---|---|
+| NEC 2 of 5 | Same symbology as COOP 2 of 5 | Added alias to `coop-2-of-5` (no duplicate) |
+| UPU S10 | 13-character tracking identifier carried inside Code 128 | Classified as application format (not a separate symbology) |
+| DPD Parcel Barcode | Carrier routing payload (~28 chars) carried inside Code 128 | Classified as application profile (not a separate symbology) |
