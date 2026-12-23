@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.0.0 — 2026-12-23
+- Shallow-cloned and source-inspected all three primary repositories directly:
+  - `PostalDecode@efa46d9` (**Apache-2.0**): **9 / 9** registered format IDs mapped to `.cpp` decoder files (`PRIMARY_REPO_POSTALDECODE.md`).
+  - `universal-qr-barcode-reader@bc9a9a8` (**MIT**): **100 / 100** registered C API IDs mapped to `.cpp` decoder files (`PRIMARY_REPO_UNIVERSAL_QR.md`).
+  - `universal-1d-barcode-decoder@3a0786d` (**MIT**): **81 / 81** registered C API IDs mapped to `.cpp` decoder files (`PRIMARY_REPO_UNIVERSAL_1D.md`).
+- Rebuilt `data/primary_repos.json` (`schema_version: 2.0.0`) with complete enum IDs, decoder file paths, and 83-row master compatibility matrix.
+- Upgraded `#repo/<id>` website pages with complete searchable/filterable format tables, enum IDs, decoder `.cpp` file paths, and inspected commit SHAs.
+
 ## 1.3.0 — 2026-12-23
 - Added **three completely separate primary repository pages** (`#repo/postaldecode`, `#repo/universal-qr-barcode-reader`, `#repo/universal-1d-barcode-decoder`) in `site/index.html` and `site/app.js`, plus three independent per-format tables in `SCANNER_REPOSITORIES.md` and `data/primary_repos.json`.
 - Updated `#compare-scanners` to display all three primary repositories individually alongside external open-source decoders.

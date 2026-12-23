@@ -32,8 +32,8 @@
   function statusBadge(status) {
     if (!status) return `<span class="badge badge-muted">Unknown</span>`;
     const s = status.toLowerCase();
-    if (s.includes("verified (standard)") || s.includes("independently verified")) return `<span class="badge badge-green">${esc(status)}</span>`;
-    if (s.includes("verified (ecosystem)") || s.includes("limited") || s.includes("partial")) return `<span class="badge badge-amber">${esc(status)}</span>`;
+    if (s.includes("verified (standard)") || s.includes("independently verified") || s === "verified") return `<span class="badge badge-green">${esc(status)}</span>`;
+    if (s.includes("implemented") || s.includes("verified (ecosystem)") || s.includes("limited") || s.includes("partial")) return `<span class="badge badge-amber">${esc(status)}</span>`;
     if (s.includes("unsupported")) return `<span class="badge badge-red">${esc(status)}</span>`;
     return `<span class="badge badge-muted">${esc(status)}</span>`;
   }
@@ -350,42 +350,80 @@
     const r = DB.primary_repos.repositories.find(x => x.id === id);
     if (!r) return `<h1>Repository Not Found</h1><p class="lead">No primary repository with ID <code>${esc(id)}</code>.</p><a class="btn" href="#home">Back to Home</a>`;
     const rows = r.formats || [];
-    const oneD = rows.filter(f => f.category === "1D");
-    const twoD = rows.filter(f => f.category === "2D" || f.category === "Stacked" || f.category === "Composite");
-    const postal = rows.filter(f => f.category === "Postal");
+    const dim1 = rows.filter(f => f.dimension === "1D" && f.category !== "Postal").length;
+    const dim2 = rows.filter(f => f.dimension === "2D").length;
+    const stacked = rows.filter(f => f.category === "Stacked").length;
+    const postal = rows.filter(f => f.category === "Postal").length;
     return `
       <p><a href="#home">← Back to Home</a> · <a href="#compare-scanners">Compare All Scanners</a></p>
-      <h1>${esc(r.name)}</h1>
+      <h1>${esc(r.name)} — Complete Decoder Coverage</h1>
       <p class="lead">${esc(r.description)}</p>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-value">${rows.length}</div><div class="stat-label">Registered Format IDs</div></div>
+        <div class="stat-card"><div class="stat-value">${r.decoder_files_verified || rows.length}</div><div class="stat-label">Decoder .cpp Files Verified</div></div>
+        <div class="stat-card"><div class="stat-value">${r.test_files_count || 0}</div><div class="stat-label">Test Files in Repo</div></div>
+        <div class="stat-card"><div class="stat-value">${dim1} / ${dim2} / ${postal}</div><div class="stat-label">1D / 2D / Postal (Stacked: ${stacked})</div></div>
+      </div>
       <div class="notice">${esc(DB.primary_repos.verification_notice)}</div>
       <div class="table-wrap" style="margin-bottom:20px">
         <table class="kv-table"><tbody>
           <tr><td>GitHub URL</td><td><a href="${esc(r.github_url)}" target="_blank" rel="noopener">${esc(r.github_url)}</a></td></tr>
+          <tr><td>Inspected Commit</td><td><code>${esc(r.inspected_commit || "N/A")}</code></td></tr>
           <tr><td>Language / Build</td><td>${esc(r.language)}</td></tr>
           <tr><td>License</td><td>${esc(r.license)}</td></tr>
           <tr><td>Gallery / Image Decoding</td><td><span class="badge badge-green">${esc(r.gallery_image_decoding)}</span></td></tr>
           <tr><td>Direct Camera Integration</td><td><span class="badge ${r.direct_camera === "Supported" ? "badge-green" : "badge-amber"}">${esc(r.direct_camera)}</span></td></tr>
           <tr><td>Generator Capability</td><td>${esc(r.generator_capability || "None (decoder-only)")}</td></tr>
-          <tr><td>Verification Status</td><td>${statusBadge(r.verification_status)}</td></tr>
+          <tr><td>Markdown Report</td><td><code>${esc(r.report_file || "")}</code></td></tr>
         </tbody></table>
       </div>
-      <h2>Independent Format Compatibility Table (${rows.length} entries: ${oneD.length} 1D · ${twoD.length} 2D/Stacked · ${postal.length} Postal)</h2>
+      <h2>Complete Registered Format Inventory (${rows.length} formats)</h2>
+      <div class="filters">
+        <input type="text" id="repoFilter" placeholder="Filter formats, enum names, or decoder files..." aria-label="Filter repository formats" style="flex:1;min-width:220px">
+        <select id="repoCat" aria-label="Filter by category">
+          <option value="ALL">All Categories</option>
+          <option value="1D">1D</option>
+          <option value="2D">2D</option>
+          <option value="Stacked">Stacked</option>
+          <option value="Composite">Composite</option>
+          <option value="Postal">Postal</option>
+          <option value="Color">Color</option>
+        </select>
+      </div>
       <div class="table-wrap">
-        <table>
-          <thead><tr><th>Barcode Format</th><th>Category</th><th>Decoder Status</th><th>Gallery</th><th>Camera</th><th>Verification</th></tr></thead>
+        <table id="repoTable">
+          <thead><tr><th>ID</th><th>Enum Identifier</th><th>Format Name</th><th>Dim</th><th>Category</th><th>Decoder File</th><th>Status</th></tr></thead>
           <tbody>
-            ${rows.map(f => `<tr>
-              <td><a href="#symbology/${esc(f.id)}"><strong>${esc(f.name)}</strong></a></td>
+            ${rows.map(f => `<tr data-cat="${esc(f.category)}">
+              <td class="mono">${esc(f.enum_id)}</td>
+              <td class="mono" style="font-size:0.78rem">${esc(f.enum_name)}</td>
+              <td><strong>${esc(f.name)}</strong></td>
+              <td>${esc(f.dimension || "")}</td>
               <td><span class="badge badge-blue">${esc(f.category)}</span></td>
+              <td class="mono" style="font-size:0.78rem">${esc(f.decoder_file || "")}</td>
               <td>${statusBadge(f.status)}</td>
-              <td>${esc(r.gallery_image_decoding)}</td>
-              <td>${esc(r.direct_camera)}</td>
-              <td>${statusBadge(f.verification)}</td>
             </tr>`).join("")}
           </tbody>
         </table>
       </div>
     `;
+  }
+
+  function bindRepoFilter() {
+    const inp = document.getElementById("repoFilter");
+    const sel = document.getElementById("repoCat");
+    if (!inp || !sel) return;
+    function apply() {
+      const q = inp.value.trim().toLowerCase();
+      const cat = sel.value;
+      document.querySelectorAll("#repoTable tbody tr").forEach(tr => {
+        const matchCat = cat === "ALL" || tr.dataset.cat === cat;
+        const matchText = !q || tr.textContent.toLowerCase().includes(q);
+        tr.style.display = matchCat && matchText ? "" : "none";
+      });
+    }
+    inp.addEventListener("input", apply);
+    sel.addEventListener("change", apply);
   }
 
   function renderComparison(list, title, role) {
@@ -478,6 +516,7 @@
     }
     if (hash.startsWith("repo/")) {
       app.innerHTML = renderPrimaryRepoPage(hash.slice("repo/".length));
+      bindRepoFilter();
       return;
     }
 

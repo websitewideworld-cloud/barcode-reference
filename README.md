@@ -23,15 +23,15 @@ An open-source, evidence-backed technical reference repository covering 1D, 2D, 
 - [Machine-readable taxonomy](formats/taxonomy.json)
 - [Verification sources](verification/sources.json)
 
-## Primary Comparison Group
+## Primary Comparison Group (Source-Inspected 2026-12-23)
 
-Compatibility columns are tracked separately for three owner repositories:
+Each repository has its own dedicated source-verified report and website page:
 
-1. `universal-qr-barcode-reader` (C++17, MIT)
-2. `PostalDecode` (C/C++)
-3. `universal-1d-barcode-decoder` (C++17)
+1. **`PostalDecode`** (`efa46d9`, Apache-2.0, **9/9** postal formats) — [`PRIMARY_REPO_POSTALDECODE.md`](PRIMARY_REPO_POSTALDECODE.md) · Gallery: Supported · Direct camera: Supported
+2. **`universal-qr-barcode-reader`** (`bc9a9a8`, MIT, **100/100** registered C API IDs: 1D + 2D + Postal + Stacked + Composite) — [`PRIMARY_REPO_UNIVERSAL_QR.md`](PRIMARY_REPO_UNIVERSAL_QR.md) · Gallery: Supported · Direct camera: Requires frontend integration
+3. **`universal-1d-barcode-decoder`** (`3a0786d`, MIT, **81/81** registered C API IDs: 1D + Postal + Stacked) — [`PRIMARY_REPO_UNIVERSAL_1D.md`](PRIMARY_REPO_UNIVERSAL_1D.md) · Gallery: Supported · Direct camera: Requires frontend integration
 
-See [`data/primary_repos.json`](data/primary_repos.json) and [`SCANNER_REPOSITORIES.md`](SCANNER_REPOSITORIES.md) for current verification status.
+See [`data/primary_repos.json`](data/primary_repos.json) and [`SCANNER_REPOSITORIES.md`](SCANNER_REPOSITORIES.md) for the complete compatibility matrices.
 
 ## Structured Database (`data/`)
 

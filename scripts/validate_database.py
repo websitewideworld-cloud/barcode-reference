@@ -17,16 +17,19 @@ VALID_VERIFICATION = {
     "Verified (standard)", "Verified (ecosystem)", "Limited verification", "Documented (proprietary)", "Unknown"
 }
 VALID_COMPAT_STATUS = {
+    "Verified",
     "Verified by independent fixture",
     "Verified by upstream test",
-    "Documented by upstream",
+    "Implemented / Not independently tested",
     "Implemented and independently verified",
     "Implemented, verification limited",
+    "Documented by upstream",
     "Partial support",
     "Partial",
     "Read-only",
     "Write-only",
     "Unsupported",
+    "Requires frontend integration",
     "Unknown",
     "Not independently tested",
     "Proprietary restriction",

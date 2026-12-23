@@ -1,113 +1,2588 @@
 {
-  "schema_version": "1.1.0",
+  "schema_version": "2.0.0",
   "last_verified": "2026-12-23",
   "compatibility_statuses": [
+    "Verified",
     "Verified by independent fixture",
     "Verified by upstream test",
+    "Implemented / Not independently tested",
     "Documented by upstream",
-    "Implemented and independently verified",
-    "Implemented, verification limited",
-    "Partial support",
     "Partial",
-    "Read-only",
-    "Write-only",
     "Unsupported",
-    "Unknown",
-    "Not independently tested",
-    "Proprietary restriction"
+    "Requires frontend integration",
+    "Unknown"
   ],
-  "verification_notice": "Each of the three owner repositories has its own independent entry, route, and compatibility table. None of these three repositories under websitewideworld-cloud were publicly indexed for automated source inspection during this session; statuses strictly reflect owner-supplied descriptions and remain honestly flagged as 'Documented by upstream', 'Not independently tested', 'Partial', 'Unsupported', or 'Unknown' until direct source/test inspection is performed.",
+  "verification_notice": "All three primary repositories were shallow-cloned and source-inspected directly on 2026-12-23 (PostalDecode@efa46d9, universal-qr-barcode-reader@bc9a9a8, universal-1d-barcode-decoder@3a0786d). Every registered C API enum ID and decoder .cpp file path below comes directly from source.",
   "repositories": [
     {
       "id": "postaldecode",
       "name": "PostalDecode",
       "github_url": "https://github.com/websitewideworld-cloud/PostalDecode",
+      "inspected_commit": "efa46d9",
       "language": "C/C++ (CMake)",
-      "license": "Other (verify LICENSE file in repository)",
+      "license": "Apache-2.0",
       "visibility": "Public",
       "role": "Primary postal barcode decoder library",
       "gallery_image_decoding": "Supported",
       "direct_camera": "Supported",
       "generator_capability": "None (decoder-only)",
-      "description": "Lightweight, cross-platform C/C++ library for decoding postal barcodes including POSTNET, PLANET, USPS IMb, Australia Post, RM4SCC, KIX, Japan Post, Korean Postal Authority Code, and Royal Mail variants.",
-      "verification_status": "Documented by upstream; source/test inspection pending",
+      "total_registered_formats": 9,
+      "decoder_files_verified": 9,
+      "test_files_count": 16,
+      "description": "Lightweight cross-platform C/C++ postal barcode decoder supporting 9 postal authority symbologies with dedicated decoder implementations.",
+      "verification_status": "Source-inspected (commit efa46d9)",
+      "report_file": "PRIMARY_REPO_POSTALDECODE.md",
       "formats": [
-        { "id": "postnet", "name": "POSTNET", "category": "Postal", "status": "Documented by upstream", "verification": "Not independently tested" },
-        { "id": "planet", "name": "PLANET", "category": "Postal", "status": "Documented by upstream", "verification": "Not independently tested" },
-        { "id": "usps-imb", "name": "USPS IMb", "category": "Postal", "status": "Documented by upstream", "verification": "Not independently tested" },
-        { "id": "australia-post-4-state", "name": "Australia Post 4-State", "category": "Postal", "status": "Documented by upstream", "verification": "Not independently tested" },
-        { "id": "rm4scc", "name": "RM4SCC", "category": "Postal", "status": "Documented by upstream", "verification": "Not independently tested" },
-        { "id": "kix", "name": "KIX", "category": "Postal", "status": "Documented by upstream", "verification": "Not independently tested" },
-        { "id": "japan-post", "name": "Japan Post Customer Barcode", "category": "Postal", "status": "Documented by upstream", "verification": "Not independently tested" },
-        { "id": "korean-postal-authority", "name": "Korean Postal Authority Code", "category": "Postal", "status": "Documented by upstream", "verification": "Not independently tested" },
-        { "id": "royal-mail-mailmark-4-state", "name": "Royal Mail Mailmark", "category": "Postal", "status": "Partial", "verification": "Not independently tested" }
+        {
+          "id": "postnet",
+          "enum_id": 2,
+          "enum_name": "POSTAL_FORMAT_POSTNET",
+          "name": "Postnet",
+          "dimension": "1D",
+          "category": "Postal",
+          "decoder_file": "src/formats/postnet/postnet_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "planet",
+          "enum_id": 3,
+          "enum_name": "POSTAL_FORMAT_PLANET",
+          "name": "Planet",
+          "dimension": "1D",
+          "category": "Postal",
+          "decoder_file": "src/formats/planet/planet_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "rm4scc",
+          "enum_id": 4,
+          "enum_name": "POSTAL_FORMAT_RM4SCC",
+          "name": "RM4SCC",
+          "dimension": "1D",
+          "category": "Postal",
+          "decoder_file": "src/formats/rm4scc/rm4scc_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "kix",
+          "enum_id": 5,
+          "enum_name": "POSTAL_FORMAT_KIX",
+          "name": "KIX",
+          "dimension": "1D",
+          "category": "Postal",
+          "decoder_file": "src/formats/kix/kix_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "japan-post",
+          "enum_id": 6,
+          "enum_name": "POSTAL_FORMAT_JAPAN_POST",
+          "name": "Japan Post",
+          "dimension": "1D",
+          "category": "Postal",
+          "decoder_file": "src/formats/japan_post/japan_post_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "imb",
+          "enum_id": 7,
+          "enum_name": "POSTAL_FORMAT_IMB",
+          "name": "USPS IMb",
+          "dimension": "1D",
+          "category": "Postal",
+          "decoder_file": "src/formats/imb/imb_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "auspost",
+          "enum_id": 8,
+          "enum_name": "POSTAL_FORMAT_AUSPOST",
+          "name": "Australia Post 4-State",
+          "dimension": "1D",
+          "category": "Postal",
+          "decoder_file": "src/formats/auspost/auspost_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "mailmark",
+          "enum_id": 9,
+          "enum_name": "POSTAL_FORMAT_MAILMARK",
+          "name": "Royal Mail Mailmark 4-State",
+          "dimension": "1D",
+          "category": "Postal",
+          "decoder_file": "src/formats/mailmark/mailmark_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "korea-post",
+          "enum_id": 10,
+          "enum_name": "POSTAL_FORMAT_KOREA_POST",
+          "name": "Korea Post",
+          "dimension": "1D",
+          "category": "Postal",
+          "decoder_file": "src/formats/korea_post/korea_post_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        }
       ]
     },
     {
       "id": "universal-qr-barcode-reader",
       "name": "universal-qr-barcode-reader",
       "github_url": "https://github.com/websitewideworld-cloud/universal-qr-barcode-reader",
+      "inspected_commit": "bc9a9a8",
       "language": "C++17 (stable C API, CMake)",
       "license": "MIT",
       "visibility": "Public",
-      "role": "Primary decoder library (1D + 2D)",
+      "role": "Primary decoder library (1D + 2D + Postal + Stacked + Composite)",
       "gallery_image_decoding": "Supported",
       "direct_camera": "Requires additional frontend integration",
       "generator_capability": "None (decoder-only)",
-      "description": "Universal cross-platform C++17 barcode decoding library for 1D and 2D symbologies, including QR Code, with a stable C API, CMake support, and offline image decoding.",
-      "verification_status": "Documented by upstream; source/test inspection pending",
+      "total_registered_formats": 100,
+      "decoder_files_verified": 100,
+      "test_files_count": 35,
+      "description": "Universal cross-platform C++17 barcode decoding library with 100 registered C API format IDs (IDs 1–81 linear/postal/stacked + IDs 82–100 2D/composite/color).",
+      "verification_status": "Source-inspected (commit bc9a9a8)",
+      "report_file": "PRIMARY_REPO_UNIVERSAL_QR.md",
       "formats": [
-        { "id": "qr-code-model-2", "name": "QR Code Model 2", "category": "2D", "status": "Documented by upstream", "verification": "Not independently tested" },
-        { "id": "data-matrix-ecc200", "name": "Data Matrix ECC 200", "category": "2D", "status": "Unknown", "verification": "Not independently tested" },
-        { "id": "aztec-code", "name": "Aztec Code", "category": "2D", "status": "Unknown", "verification": "Not independently tested" },
-        { "id": "pdf417", "name": "PDF417", "category": "Stacked", "status": "Unknown", "verification": "Not independently tested" },
-        { "id": "code-128", "name": "Code 128", "category": "1D", "status": "Unknown", "verification": "Not independently tested" },
-        { "id": "ean-13", "name": "EAN-13", "category": "1D", "status": "Unknown", "verification": "Not independently tested" }
+        {
+          "id": "code-11",
+          "enum_id": 1,
+          "enum_name": "BARCODE_FORMAT_CODE_11",
+          "name": "Code 11",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/code11/code11_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "code-2-of-5-standard",
+          "enum_id": 2,
+          "enum_name": "BARCODE_FORMAT_CODE_2_OF_5_STANDARD",
+          "name": "Code 2 Of 5 Standard",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/code2of5/standard_2of5_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "code-2-of-5-iata",
+          "enum_id": 3,
+          "enum_name": "BARCODE_FORMAT_CODE_2_OF_5_IATA",
+          "name": "Code 2 Of 5 IATA",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/code2of5/iata_2of5_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "code-2-of-5-data-logic",
+          "enum_id": 4,
+          "enum_name": "BARCODE_FORMAT_CODE_2_OF_5_DATA_LOGIC",
+          "name": "Code 2 Of 5 Data Logic",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/code2of5/datalogic_2of5_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "code-2-of-5-industrial",
+          "enum_id": 5,
+          "enum_name": "BARCODE_FORMAT_CODE_2_OF_5_INDUSTRIAL",
+          "name": "Code 2 Of 5 Industrial",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/code2of5/industrial_2of5_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "msi-plessey",
+          "enum_id": 6,
+          "enum_name": "BARCODE_FORMAT_MSI_PLESSEY",
+          "name": "MSI Plessey",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/msi/msi_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "uk-plessey",
+          "enum_id": 7,
+          "enum_name": "BARCODE_FORMAT_UK_PLESSEY",
+          "name": "UK Plessey",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/msi/uk_plessey_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "channel-code",
+          "enum_id": 8,
+          "enum_name": "BARCODE_FORMAT_CHANNEL_CODE",
+          "name": "Channel Code",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/other/channel_code_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "flattermarken",
+          "enum_id": 9,
+          "enum_name": "BARCODE_FORMAT_FLATTERMARKEN",
+          "name": "Flattermarken",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/other/flattermarken_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "bc412",
+          "enum_id": 10,
+          "enum_name": "BARCODE_FORMAT_BC412",
+          "name": "BC412",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/other/bc412_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "pharmacode-one-track",
+          "enum_id": 11,
+          "enum_name": "BARCODE_FORMAT_PHARMACODE_ONE_TRACK",
+          "name": "Pharmacode One Track",
+          "dimension": "2D",
+          "category": "2D",
+          "decoder_file": "src/2d/codeone/codeone_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "pharmacode-two-track",
+          "enum_id": 12,
+          "enum_name": "BARCODE_FORMAT_PHARMACODE_TWO_TRACK",
+          "name": "Pharmacode Two Track",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/pharmacode/pharmacode_two_track_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "australia-post-standard",
+          "enum_id": 13,
+          "enum_name": "BARCODE_FORMAT_AUSTRALIA_POST_STANDARD",
+          "name": "Australia Post Standard",
+          "dimension": "1D",
+          "category": "Postal",
+          "decoder_file": "src/decoders/postal/auspost_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "australia-post-reply-paid",
+          "enum_id": 14,
+          "enum_name": "BARCODE_FORMAT_AUSTRALIA_POST_REPLY_PAID",
+          "name": "Australia Post Reply Paid",
+          "dimension": "1D",
+          "category": "Postal",
+          "decoder_file": "src/decoders/postal/auspost_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "australia-post-routing",
+          "enum_id": 15,
+          "enum_name": "BARCODE_FORMAT_AUSTRALIA_POST_ROUTING",
+          "name": "Australia Post Routing",
+          "dimension": "1D",
+          "category": "Postal",
+          "decoder_file": "src/decoders/postal/auspost_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "australia-post-redirection",
+          "enum_id": 16,
+          "enum_name": "BARCODE_FORMAT_AUSTRALIA_POST_REDIRECTION",
+          "name": "Australia Post Redirection",
+          "dimension": "1D",
+          "category": "Postal",
+          "decoder_file": "src/decoders/postal/auspost_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "dutch-post-kix",
+          "enum_id": 17,
+          "enum_name": "BARCODE_FORMAT_DUTCH_POST_KIX",
+          "name": "Dutch Post KIX",
+          "dimension": "1D",
+          "category": "Postal",
+          "decoder_file": "src/decoders/postal/kix_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "japan-post",
+          "enum_id": 18,
+          "enum_name": "BARCODE_FORMAT_JAPAN_POST",
+          "name": "Japan Post",
+          "dimension": "1D",
+          "category": "Postal",
+          "decoder_file": "src/decoders/postal/japanpost_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "korea-post",
+          "enum_id": 19,
+          "enum_name": "BARCODE_FORMAT_KOREA_POST",
+          "name": "Korea Post",
+          "dimension": "1D",
+          "category": "Postal",
+          "decoder_file": "src/decoders/postal/korea_post_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "usps-planet",
+          "enum_id": 20,
+          "enum_name": "BARCODE_FORMAT_USPS_PLANET",
+          "name": "Usps Planet",
+          "dimension": "1D",
+          "category": "Postal",
+          "decoder_file": "src/decoders/postal/planet_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "usps-intelligent-mail",
+          "enum_id": 21,
+          "enum_name": "BARCODE_FORMAT_USPS_INTELLIGENT_MAIL",
+          "name": "Usps Intelligent Mail",
+          "dimension": "1D",
+          "category": "Postal",
+          "decoder_file": "src/decoders/postal/imb_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "royal-mail-mailmark",
+          "enum_id": 22,
+          "enum_name": "BARCODE_FORMAT_ROYAL_MAIL_MAILMARK",
+          "name": "Royal Mail Royal Mail Mailmark 4-State",
+          "dimension": "1D",
+          "category": "Postal",
+          "decoder_file": "src/decoders/postal/mailmark_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "brazilian-cepnet",
+          "enum_id": 23,
+          "enum_name": "BARCODE_FORMAT_BRAZILIAN_CEPNET",
+          "name": "Brazilian Cepnet",
+          "dimension": "1D",
+          "category": "Postal",
+          "decoder_file": "src/decoders/postal/cepnet_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "fim",
+          "enum_id": 24,
+          "enum_name": "BARCODE_FORMAT_FIM",
+          "name": "FIM",
+          "dimension": "1D",
+          "category": "Postal",
+          "decoder_file": "src/decoders/postal/fim_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "code-128",
+          "enum_id": 25,
+          "enum_name": "BARCODE_FORMAT_CODE_128",
+          "name": "Code 128",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/common/code128_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "code-39",
+          "enum_id": 26,
+          "enum_name": "BARCODE_FORMAT_CODE_39",
+          "name": "Code 39",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/common/code39_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "code-93",
+          "enum_id": 27,
+          "enum_name": "BARCODE_FORMAT_CODE_93",
+          "name": "Code 93",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/common/code93_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "ean-13",
+          "enum_id": 28,
+          "enum_name": "BARCODE_FORMAT_EAN_13",
+          "name": "EAN-13",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/common/ean_upc_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "ean-8",
+          "enum_id": 29,
+          "enum_name": "BARCODE_FORMAT_EAN_8",
+          "name": "EAN-8",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/common/ean_upc_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "upc-a",
+          "enum_id": 30,
+          "enum_name": "BARCODE_FORMAT_UPC_A",
+          "name": "UPC-A",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/common/ean_upc_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "upc-e",
+          "enum_id": 31,
+          "enum_name": "BARCODE_FORMAT_UPC_E",
+          "name": "UPC-E",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/common/ean_upc_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "itf",
+          "enum_id": 32,
+          "enum_name": "BARCODE_FORMAT_ITF",
+          "name": "ITF",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/code2of5/itf_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "codabar",
+          "enum_id": 33,
+          "enum_name": "BARCODE_FORMAT_CODABAR",
+          "name": "Codabar",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/common/codabar_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "telepen",
+          "enum_id": 34,
+          "enum_name": "BARCODE_FORMAT_TELEPEN",
+          "name": "Telepen",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/common/telepen_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "gs1-databar-omnidirectional",
+          "enum_id": 35,
+          "enum_name": "BARCODE_FORMAT_GS1_DATABAR_OMNIDIRECTIONAL",
+          "name": "GS1 Databar Omnidirectional",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/common/databar_omni_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "dx-film-edge",
+          "enum_id": 36,
+          "enum_name": "BARCODE_FORMAT_DX_FILM_EDGE",
+          "name": "Dx Film Edge",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/other/dx_film_edge_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "gs1-databar-limited",
+          "enum_id": 37,
+          "enum_name": "BARCODE_FORMAT_GS1_DATABAR_LIMITED",
+          "name": "GS1 Databar Limited",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/common/databar_limited_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "code-32",
+          "enum_id": 38,
+          "enum_name": "BARCODE_FORMAT_CODE_32",
+          "name": "Code 32",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/other/code32_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "pzn",
+          "enum_id": 39,
+          "enum_name": "BARCODE_FORMAT_PZN",
+          "name": "PZN",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/other/pzn_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "matrix-2-of-5",
+          "enum_id": 40,
+          "enum_name": "BARCODE_FORMAT_MATRIX_2_OF_5",
+          "name": "Matrix 2 Of 5",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/code2of5/matrix_2of5_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "royal-mail-rm4scc",
+          "enum_id": 41,
+          "enum_name": "BARCODE_FORMAT_ROYAL_MAIL_RM4SCC",
+          "name": "Royal Mail RM4SCC",
+          "dimension": "1D",
+          "category": "Postal",
+          "decoder_file": "src/decoders/postal/rm4scc_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "postnet",
+          "enum_id": 42,
+          "enum_name": "BARCODE_FORMAT_POSTNET",
+          "name": "Postnet",
+          "dimension": "1D",
+          "category": "Postal",
+          "decoder_file": "src/decoders/postal/postnet_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "gs1-databar-expanded",
+          "enum_id": 43,
+          "enum_name": "BARCODE_FORMAT_GS1_DATABAR_EXPANDED",
+          "name": "GS1 Databar Expanded",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/common/databar_expanded_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "gs1-databar-stacked",
+          "enum_id": 44,
+          "enum_name": "BARCODE_FORMAT_GS1_DATABAR_STACKED",
+          "name": "GS1 Databar Stacked",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/common/databar_stacked_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "gs1-128",
+          "enum_id": 45,
+          "enum_name": "BARCODE_FORMAT_GS1_128",
+          "name": "GS1 128",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/common/gs1_128_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "itf-14",
+          "enum_id": 46,
+          "enum_name": "BARCODE_FORMAT_ITF_14",
+          "name": "ITF-14",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/code2of5/itf14_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "ean-2",
+          "enum_id": 47,
+          "enum_name": "BARCODE_FORMAT_EAN_2",
+          "name": "EAN-2",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/common/ean_addon_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "ean-5",
+          "enum_id": 48,
+          "enum_name": "BARCODE_FORMAT_EAN_5",
+          "name": "EAN-5",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/common/ean_addon_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "itf-6",
+          "enum_id": 49,
+          "enum_name": "BARCODE_FORMAT_ITF_6",
+          "name": "ITF-6",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/code2of5/itf_variants_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "gs1-databar-truncated",
+          "enum_id": 50,
+          "enum_name": "BARCODE_FORMAT_GS1_DATABAR_TRUNCATED",
+          "name": "GS1 Databar Truncated",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/common/databar_variants_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "gs1-databar-stacked-omni",
+          "enum_id": 51,
+          "enum_name": "BARCODE_FORMAT_GS1_DATABAR_STACKED_OMNI",
+          "name": "GS1 Databar Stacked Omni",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/common/databar_variants_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "gs1-databar-expanded-stacked",
+          "enum_id": 52,
+          "enum_name": "BARCODE_FORMAT_GS1_DATABAR_EXPANDED_STACKED",
+          "name": "GS1 Databar Expanded Stacked",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/common/databar_variants_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "deutsche-post-identcode",
+          "enum_id": 53,
+          "enum_name": "BARCODE_FORMAT_DEUTSCHE_POST_IDENTCODE",
+          "name": "Deutsche Post Identcode",
+          "dimension": "1D",
+          "category": "Postal",
+          "decoder_file": "src/decoders/code2of5/itf_variants_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "deutsche-post-leitcode",
+          "enum_id": 54,
+          "enum_name": "BARCODE_FORMAT_DEUTSCHE_POST_LEITCODE",
+          "name": "Deutsche Post Leitcode",
+          "dimension": "1D",
+          "category": "Postal",
+          "decoder_file": "src/decoders/code2of5/itf_variants_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "codablock-f",
+          "enum_id": 55,
+          "enum_name": "BARCODE_FORMAT_CODABLOCK_F",
+          "name": "Codablock F",
+          "dimension": "Stacked",
+          "category": "Stacked",
+          "decoder_file": "src/decoders/common/codablock_f_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "code-16k",
+          "enum_id": 56,
+          "enum_name": "BARCODE_FORMAT_CODE_16K",
+          "name": "Code 16K",
+          "dimension": "Stacked",
+          "category": "Stacked",
+          "decoder_file": "src/decoders/common/stacked_1d_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "code-49",
+          "enum_id": 57,
+          "enum_name": "BARCODE_FORMAT_CODE_49",
+          "name": "Code 49",
+          "dimension": "Stacked",
+          "category": "Stacked",
+          "decoder_file": "src/decoders/common/stacked_1d_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "patch-code",
+          "enum_id": 58,
+          "enum_name": "BARCODE_FORMAT_PATCH_CODE",
+          "name": "Patch Code",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/other/patch_code_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "postbar-c10",
+          "enum_id": 59,
+          "enum_name": "BARCODE_FORMAT_POSTBAR_C10",
+          "name": "Postbar C10",
+          "dimension": "1D",
+          "category": "Postal",
+          "decoder_file": "src/decoders/postal/batch9_postal_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "postbar-d22",
+          "enum_id": 60,
+          "enum_name": "BARCODE_FORMAT_POSTBAR_D22",
+          "name": "Postbar D22",
+          "dimension": "1D",
+          "category": "Postal",
+          "decoder_file": "src/decoders/postal/batch9_postal_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "postbar-g12",
+          "enum_id": 61,
+          "enum_name": "BARCODE_FORMAT_POSTBAR_G12",
+          "name": "Postbar G12",
+          "dimension": "1D",
+          "category": "Postal",
+          "decoder_file": "src/decoders/postal/batch9_postal_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "singapore-post",
+          "enum_id": 62,
+          "enum_name": "BARCODE_FORMAT_SINGAPORE_POST",
+          "name": "Singapore Post",
+          "dimension": "1D",
+          "category": "Postal",
+          "decoder_file": "src/decoders/postal/batch9_postal_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "tri-optic",
+          "enum_id": 63,
+          "enum_name": "BARCODE_FORMAT_TRI_OPTIC",
+          "name": "Tri Optic",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/other/code39_variants_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "hibc-code39",
+          "enum_id": 64,
+          "enum_name": "BARCODE_FORMAT_HIBC_CODE39",
+          "name": "HIBC Code39",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/other/code39_variants_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "hibc-code128",
+          "enum_id": 65,
+          "enum_name": "BARCODE_FORMAT_HIBC_CODE128",
+          "name": "HIBC Code128",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/common/extended_variants_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "logmars",
+          "enum_id": 66,
+          "enum_name": "BARCODE_FORMAT_LOGMARS",
+          "name": "Logmars",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/other/code39_variants_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "vin",
+          "enum_id": 67,
+          "enum_name": "BARCODE_FORMAT_VIN",
+          "name": "VIN",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/other/code39_variants_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "code-39-extended",
+          "enum_id": 68,
+          "enum_name": "BARCODE_FORMAT_CODE_39_EXTENDED",
+          "name": "Code 39 Extended",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/common/extended_variants_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "code-93-extended",
+          "enum_id": 69,
+          "enum_name": "BARCODE_FORMAT_CODE_93_EXTENDED",
+          "name": "Code 93 Extended",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/common/extended_variants_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "swiss-post",
+          "enum_id": 70,
+          "enum_name": "BARCODE_FORMAT_SWISS_POST",
+          "name": "Swiss Post",
+          "dimension": "1D",
+          "category": "Postal",
+          "decoder_file": "src/decoders/postal/postal_variants_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "china-post",
+          "enum_id": 71,
+          "enum_name": "BARCODE_FORMAT_CHINA_POST",
+          "name": "China Post",
+          "dimension": "1D",
+          "category": "Postal",
+          "decoder_file": "src/decoders/postal/postal_variants_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "telepen-numeric",
+          "enum_id": 72,
+          "enum_name": "BARCODE_FORMAT_TELEPEN_NUMERIC",
+          "name": "Telepen Numeric",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/common/telepen_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "plessey",
+          "enum_id": 73,
+          "enum_name": "BARCODE_FORMAT_PLESSEY",
+          "name": "Plessey",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/msi/uk_plessey_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "daft",
+          "enum_id": 74,
+          "enum_name": "BARCODE_FORMAT_DAFT",
+          "name": "DAFT",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/other/batch11_decoders.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "dpd",
+          "enum_id": 75,
+          "enum_name": "BARCODE_FORMAT_DPD",
+          "name": "DPD",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/other/batch11_decoders.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "isbn-13",
+          "enum_id": 76,
+          "enum_name": "BARCODE_FORMAT_ISBN_13",
+          "name": "ISBN-13",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/common/ean_upc_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "issn",
+          "enum_id": 77,
+          "enum_name": "BARCODE_FORMAT_ISSN",
+          "name": "ISSN",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/common/ean_upc_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "jan-13",
+          "enum_id": 78,
+          "enum_name": "BARCODE_FORMAT_JAN_13",
+          "name": "JAN-13",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/common/ean_upc_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "nec-2-of-5",
+          "enum_id": 79,
+          "enum_name": "BARCODE_FORMAT_NEC_2_OF_5",
+          "name": "NEC 2 Of 5",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/code2of5/nec_2of5_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "upu-id-tag",
+          "enum_id": 80,
+          "enum_name": "BARCODE_FORMAT_UPU_ID_TAG",
+          "name": "UPU Id Tag",
+          "dimension": "1D",
+          "category": "Postal",
+          "decoder_file": "src/decoders/postal/upu_id_tag_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "posicode",
+          "enum_id": 81,
+          "enum_name": "BARCODE_FORMAT_POSICODE",
+          "name": "Posicode",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/other/posicode_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "qr-code",
+          "enum_id": 82,
+          "enum_name": "BARCODE_FORMAT_QR_CODE",
+          "name": "QR Code",
+          "dimension": "2D",
+          "category": "2D",
+          "decoder_file": "src/2d/qr/qr_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "micro-qr-code",
+          "enum_id": 83,
+          "enum_name": "BARCODE_FORMAT_MICRO_QR_CODE",
+          "name": "Micro QR Code",
+          "dimension": "2D",
+          "category": "2D",
+          "decoder_file": "src/2d/qr/qr_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "data-matrix",
+          "enum_id": 84,
+          "enum_name": "BARCODE_FORMAT_DATA_MATRIX",
+          "name": "Data Matrix",
+          "dimension": "2D",
+          "category": "2D",
+          "decoder_file": "src/2d/datamatrix/dm_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "aztec-code",
+          "enum_id": 85,
+          "enum_name": "BARCODE_FORMAT_AZTEC_CODE",
+          "name": "Aztec Code",
+          "dimension": "2D",
+          "category": "2D",
+          "decoder_file": "src/2d/aztec/aztec_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "pdf417",
+          "enum_id": 86,
+          "enum_name": "BARCODE_FORMAT_PDF417",
+          "name": "PDF417",
+          "dimension": "2D",
+          "category": "Stacked",
+          "decoder_file": "src/2d/pdf417/pdf417_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "compact-pdf417",
+          "enum_id": 87,
+          "enum_name": "BARCODE_FORMAT_COMPACT_PDF417",
+          "name": "Compact PDF417",
+          "dimension": "2D",
+          "category": "Stacked",
+          "decoder_file": "src/2d/pdf417/pdf417_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "maxicode",
+          "enum_id": 88,
+          "enum_name": "BARCODE_FORMAT_MAXICODE",
+          "name": "Maxicode",
+          "dimension": "2D",
+          "category": "2D",
+          "decoder_file": "src/2d/maxicode/maxicode_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "micro-pdf417",
+          "enum_id": 89,
+          "enum_name": "BARCODE_FORMAT_MICRO_PDF417",
+          "name": "Micro PDF417",
+          "dimension": "2D",
+          "category": "Stacked",
+          "decoder_file": "src/2d/micropdf417/micropdf417_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "rmqr-code",
+          "enum_id": 90,
+          "enum_name": "BARCODE_FORMAT_RMQR_CODE",
+          "name": "rMQR Code",
+          "dimension": "2D",
+          "category": "2D",
+          "decoder_file": "src/2d/qr/qr_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "dotcode",
+          "enum_id": 91,
+          "enum_name": "BARCODE_FORMAT_DOTCODE",
+          "name": "Dotcode",
+          "dimension": "2D",
+          "category": "2D",
+          "decoder_file": "src/2d/dotcode/dotcode_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "han-xin",
+          "enum_id": 92,
+          "enum_name": "BARCODE_FORMAT_HAN_XIN",
+          "name": "Han Xin",
+          "dimension": "2D",
+          "category": "2D",
+          "decoder_file": "src/2d/hanxin/hanxin_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "grid-matrix",
+          "enum_id": 93,
+          "enum_name": "BARCODE_FORMAT_GRID_MATRIX",
+          "name": "Grid Matrix",
+          "dimension": "2D",
+          "category": "2D",
+          "decoder_file": "src/2d/gridmatrix/gridmatrix_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "code-one",
+          "enum_id": 94,
+          "enum_name": "BARCODE_FORMAT_CODE_ONE",
+          "name": "Code One",
+          "dimension": "2D",
+          "category": "2D",
+          "decoder_file": "src/2d/codeone/codeone_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "gs1-composite-cca",
+          "enum_id": 95,
+          "enum_name": "BARCODE_FORMAT_GS1_COMPOSITE_CCA",
+          "name": "GS1 Composite CC-A",
+          "dimension": "2D",
+          "category": "Composite",
+          "decoder_file": "src/2d/gs1_composite/gs1_composite_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "gs1-composite-ccb",
+          "enum_id": 96,
+          "enum_name": "BARCODE_FORMAT_GS1_COMPOSITE_CCB",
+          "name": "GS1 Composite CC-B",
+          "dimension": "2D",
+          "category": "Composite",
+          "decoder_file": "src/2d/gs1_composite/gs1_composite_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "gs1-composite-ccc",
+          "enum_id": 97,
+          "enum_name": "BARCODE_FORMAT_GS1_COMPOSITE_CCC",
+          "name": "GS1 Composite CC-C",
+          "dimension": "2D",
+          "category": "Composite",
+          "decoder_file": "src/2d/gs1_composite/gs1_composite_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "qr-code-model-1",
+          "enum_id": 98,
+          "enum_name": "BARCODE_FORMAT_QR_CODE_MODEL_1",
+          "name": "QR Code Model 1",
+          "dimension": "2D",
+          "category": "2D",
+          "decoder_file": "src/2d/qr/qr_model1_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "ultracode",
+          "enum_id": 99,
+          "enum_name": "BARCODE_FORMAT_ULTRACODE",
+          "name": "Ultracode",
+          "dimension": "2D",
+          "category": "Color",
+          "decoder_file": "src/2d/ultracode/ultracode_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "jab-code",
+          "enum_id": 100,
+          "enum_name": "BARCODE_FORMAT_JAB_CODE",
+          "name": "JAB Code",
+          "dimension": "2D",
+          "category": "Color",
+          "decoder_file": "src/2d/jabcode/jabcode_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        }
       ]
     },
     {
       "id": "universal-1d-barcode-decoder",
       "name": "universal-1d-barcode-decoder",
       "github_url": "https://github.com/websitewideworld-cloud/universal-1d-barcode-decoder",
+      "inspected_commit": "3a0786d",
       "language": "C++17 (stable C API, CMake)",
-      "license": "Verify LICENSE file in repository",
+      "license": "MIT",
       "visibility": "Public",
-      "role": "Primary 1D barcode decoder library",
+      "role": "Primary 1D / postal / stacked barcode decoder library",
       "gallery_image_decoding": "Supported",
       "direct_camera": "Requires additional frontend integration",
       "generator_capability": "None (decoder-only)",
-      "description": "Cross-platform C++17 library for offline 1D barcode decoding with a stable C API and CMake. Upstream description states 81 registered formats across retail, industrial, logistics, and postal families.",
-      "verification_status": "Documented by upstream; enum/registry vs. decoder verification pending",
+      "total_registered_formats": 81,
+      "decoder_files_verified": 81,
+      "test_files_count": 34,
+      "description": "Cross-platform C++17 offline barcode decoding library with 81 registered C API format IDs across retail, industrial, postal, and stacked families.",
+      "verification_status": "Source-inspected (commit 3a0786d)",
+      "report_file": "PRIMARY_REPO_UNIVERSAL_1D.md",
       "formats": [
-        { "id": "ean-13", "name": "EAN-13", "category": "1D", "status": "Unknown", "verification": "Not independently tested" },
-        { "id": "ean-8", "name": "EAN-8", "category": "1D", "status": "Unknown", "verification": "Not independently tested" },
-        { "id": "upc-a", "name": "UPC-A", "category": "1D", "status": "Unknown", "verification": "Not independently tested" },
-        { "id": "upc-e", "name": "UPC-E", "category": "1D", "status": "Unknown", "verification": "Not independently tested" },
-        { "id": "code-128", "name": "Code 128", "category": "1D", "status": "Unknown", "verification": "Not independently tested" },
-        { "id": "code-39", "name": "Code 39", "category": "1D", "status": "Unknown", "verification": "Not independently tested" },
-        { "id": "code-93", "name": "Code 93", "category": "1D", "status": "Unknown", "verification": "Not independently tested" },
-        { "id": "interleaved-2-of-5", "name": "Interleaved 2 of 5", "category": "1D", "status": "Unknown", "verification": "Not independently tested" },
-        { "id": "codabar", "name": "Codabar", "category": "1D", "status": "Unknown", "verification": "Not independently tested" },
-        { "id": "qr-code-model-2", "name": "QR Code Model 2", "category": "2D", "status": "Unsupported", "verification": "1D-only library scope" },
-        { "id": "data-matrix-ecc200", "name": "Data Matrix ECC 200", "category": "2D", "status": "Unsupported", "verification": "1D-only library scope" }
+        {
+          "id": "code-11",
+          "enum_id": 1,
+          "enum_name": "BARCODE_FORMAT_CODE_11",
+          "name": "Code 11",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/code11/code11_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "code-2-of-5-standard",
+          "enum_id": 2,
+          "enum_name": "BARCODE_FORMAT_CODE_2_OF_5_STANDARD",
+          "name": "Code 2 Of 5 Standard",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/code2of5/standard_2of5_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "code-2-of-5-iata",
+          "enum_id": 3,
+          "enum_name": "BARCODE_FORMAT_CODE_2_OF_5_IATA",
+          "name": "Code 2 Of 5 IATA",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/code2of5/iata_2of5_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "code-2-of-5-data-logic",
+          "enum_id": 4,
+          "enum_name": "BARCODE_FORMAT_CODE_2_OF_5_DATA_LOGIC",
+          "name": "Code 2 Of 5 Data Logic",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/code2of5/datalogic_2of5_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "code-2-of-5-industrial",
+          "enum_id": 5,
+          "enum_name": "BARCODE_FORMAT_CODE_2_OF_5_INDUSTRIAL",
+          "name": "Code 2 Of 5 Industrial",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/code2of5/industrial_2of5_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "msi-plessey",
+          "enum_id": 6,
+          "enum_name": "BARCODE_FORMAT_MSI_PLESSEY",
+          "name": "MSI Plessey",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/msi/msi_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "uk-plessey",
+          "enum_id": 7,
+          "enum_name": "BARCODE_FORMAT_UK_PLESSEY",
+          "name": "UK Plessey",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/msi/uk_plessey_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "channel-code",
+          "enum_id": 8,
+          "enum_name": "BARCODE_FORMAT_CHANNEL_CODE",
+          "name": "Channel Code",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/other/channel_code_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "flattermarken",
+          "enum_id": 9,
+          "enum_name": "BARCODE_FORMAT_FLATTERMARKEN",
+          "name": "Flattermarken",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/other/flattermarken_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "bc412",
+          "enum_id": 10,
+          "enum_name": "BARCODE_FORMAT_BC412",
+          "name": "BC412",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/other/bc412_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "pharmacode-one-track",
+          "enum_id": 11,
+          "enum_name": "BARCODE_FORMAT_PHARMACODE_ONE_TRACK",
+          "name": "Pharmacode One Track",
+          "dimension": "2D",
+          "category": "2D",
+          "decoder_file": "src/decoders/pharmacode/pharmacode_one_track_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "pharmacode-two-track",
+          "enum_id": 12,
+          "enum_name": "BARCODE_FORMAT_PHARMACODE_TWO_TRACK",
+          "name": "Pharmacode Two Track",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/pharmacode/pharmacode_two_track_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "australia-post-standard",
+          "enum_id": 13,
+          "enum_name": "BARCODE_FORMAT_AUSTRALIA_POST_STANDARD",
+          "name": "Australia Post Standard",
+          "dimension": "1D",
+          "category": "Postal",
+          "decoder_file": "src/decoders/postal/auspost_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "australia-post-reply-paid",
+          "enum_id": 14,
+          "enum_name": "BARCODE_FORMAT_AUSTRALIA_POST_REPLY_PAID",
+          "name": "Australia Post Reply Paid",
+          "dimension": "1D",
+          "category": "Postal",
+          "decoder_file": "src/decoders/postal/auspost_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "australia-post-routing",
+          "enum_id": 15,
+          "enum_name": "BARCODE_FORMAT_AUSTRALIA_POST_ROUTING",
+          "name": "Australia Post Routing",
+          "dimension": "1D",
+          "category": "Postal",
+          "decoder_file": "src/decoders/postal/auspost_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "australia-post-redirection",
+          "enum_id": 16,
+          "enum_name": "BARCODE_FORMAT_AUSTRALIA_POST_REDIRECTION",
+          "name": "Australia Post Redirection",
+          "dimension": "1D",
+          "category": "Postal",
+          "decoder_file": "src/decoders/postal/auspost_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "dutch-post-kix",
+          "enum_id": 17,
+          "enum_name": "BARCODE_FORMAT_DUTCH_POST_KIX",
+          "name": "Dutch Post KIX",
+          "dimension": "1D",
+          "category": "Postal",
+          "decoder_file": "src/decoders/postal/kix_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "japan-post",
+          "enum_id": 18,
+          "enum_name": "BARCODE_FORMAT_JAPAN_POST",
+          "name": "Japan Post",
+          "dimension": "1D",
+          "category": "Postal",
+          "decoder_file": "src/decoders/postal/japanpost_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "korea-post",
+          "enum_id": 19,
+          "enum_name": "BARCODE_FORMAT_KOREA_POST",
+          "name": "Korea Post",
+          "dimension": "1D",
+          "category": "Postal",
+          "decoder_file": "src/decoders/postal/korea_post_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "usps-planet",
+          "enum_id": 20,
+          "enum_name": "BARCODE_FORMAT_USPS_PLANET",
+          "name": "Usps Planet",
+          "dimension": "1D",
+          "category": "Postal",
+          "decoder_file": "src/decoders/postal/planet_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "usps-intelligent-mail",
+          "enum_id": 21,
+          "enum_name": "BARCODE_FORMAT_USPS_INTELLIGENT_MAIL",
+          "name": "Usps Intelligent Mail",
+          "dimension": "1D",
+          "category": "Postal",
+          "decoder_file": "src/decoders/postal/imb_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "royal-mail-mailmark",
+          "enum_id": 22,
+          "enum_name": "BARCODE_FORMAT_ROYAL_MAIL_MAILMARK",
+          "name": "Royal Mail Royal Mail Mailmark 4-State",
+          "dimension": "1D",
+          "category": "Postal",
+          "decoder_file": "src/decoders/postal/mailmark_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "brazilian-cepnet",
+          "enum_id": 23,
+          "enum_name": "BARCODE_FORMAT_BRAZILIAN_CEPNET",
+          "name": "Brazilian Cepnet",
+          "dimension": "1D",
+          "category": "Postal",
+          "decoder_file": "src/decoders/postal/cepnet_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "fim",
+          "enum_id": 24,
+          "enum_name": "BARCODE_FORMAT_FIM",
+          "name": "FIM",
+          "dimension": "1D",
+          "category": "Postal",
+          "decoder_file": "src/decoders/postal/fim_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "code-128",
+          "enum_id": 25,
+          "enum_name": "BARCODE_FORMAT_CODE_128",
+          "name": "Code 128",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/common/code128_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "code-39",
+          "enum_id": 26,
+          "enum_name": "BARCODE_FORMAT_CODE_39",
+          "name": "Code 39",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/common/code39_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "code-93",
+          "enum_id": 27,
+          "enum_name": "BARCODE_FORMAT_CODE_93",
+          "name": "Code 93",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/common/code93_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "ean-13",
+          "enum_id": 28,
+          "enum_name": "BARCODE_FORMAT_EAN_13",
+          "name": "EAN-13",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/common/ean_upc_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "ean-8",
+          "enum_id": 29,
+          "enum_name": "BARCODE_FORMAT_EAN_8",
+          "name": "EAN-8",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/common/ean_upc_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "upc-a",
+          "enum_id": 30,
+          "enum_name": "BARCODE_FORMAT_UPC_A",
+          "name": "UPC-A",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/common/ean_upc_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "upc-e",
+          "enum_id": 31,
+          "enum_name": "BARCODE_FORMAT_UPC_E",
+          "name": "UPC-E",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/common/ean_upc_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "itf",
+          "enum_id": 32,
+          "enum_name": "BARCODE_FORMAT_ITF",
+          "name": "ITF",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/code2of5/itf_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "codabar",
+          "enum_id": 33,
+          "enum_name": "BARCODE_FORMAT_CODABAR",
+          "name": "Codabar",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/common/codabar_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "telepen",
+          "enum_id": 34,
+          "enum_name": "BARCODE_FORMAT_TELEPEN",
+          "name": "Telepen",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/common/telepen_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "gs1-databar-omnidirectional",
+          "enum_id": 35,
+          "enum_name": "BARCODE_FORMAT_GS1_DATABAR_OMNIDIRECTIONAL",
+          "name": "GS1 Databar Omnidirectional",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/common/databar_omni_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "dx-film-edge",
+          "enum_id": 36,
+          "enum_name": "BARCODE_FORMAT_DX_FILM_EDGE",
+          "name": "Dx Film Edge",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/other/dx_film_edge_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "gs1-databar-limited",
+          "enum_id": 37,
+          "enum_name": "BARCODE_FORMAT_GS1_DATABAR_LIMITED",
+          "name": "GS1 Databar Limited",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/common/databar_limited_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "code-32",
+          "enum_id": 38,
+          "enum_name": "BARCODE_FORMAT_CODE_32",
+          "name": "Code 32",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/other/code32_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "pzn",
+          "enum_id": 39,
+          "enum_name": "BARCODE_FORMAT_PZN",
+          "name": "PZN",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/other/pzn_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "matrix-2-of-5",
+          "enum_id": 40,
+          "enum_name": "BARCODE_FORMAT_MATRIX_2_OF_5",
+          "name": "Matrix 2 Of 5",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/code2of5/matrix_2of5_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "royal-mail-rm4scc",
+          "enum_id": 41,
+          "enum_name": "BARCODE_FORMAT_ROYAL_MAIL_RM4SCC",
+          "name": "Royal Mail RM4SCC",
+          "dimension": "1D",
+          "category": "Postal",
+          "decoder_file": "src/decoders/postal/rm4scc_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "postnet",
+          "enum_id": 42,
+          "enum_name": "BARCODE_FORMAT_POSTNET",
+          "name": "Postnet",
+          "dimension": "1D",
+          "category": "Postal",
+          "decoder_file": "src/decoders/postal/postnet_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "gs1-databar-expanded",
+          "enum_id": 43,
+          "enum_name": "BARCODE_FORMAT_GS1_DATABAR_EXPANDED",
+          "name": "GS1 Databar Expanded",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/common/databar_expanded_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "gs1-databar-stacked",
+          "enum_id": 44,
+          "enum_name": "BARCODE_FORMAT_GS1_DATABAR_STACKED",
+          "name": "GS1 Databar Stacked",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/common/databar_stacked_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "gs1-128",
+          "enum_id": 45,
+          "enum_name": "BARCODE_FORMAT_GS1_128",
+          "name": "GS1 128",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/common/gs1_128_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "itf-14",
+          "enum_id": 46,
+          "enum_name": "BARCODE_FORMAT_ITF_14",
+          "name": "ITF-14",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/code2of5/itf14_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "ean-2",
+          "enum_id": 47,
+          "enum_name": "BARCODE_FORMAT_EAN_2",
+          "name": "EAN-2",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/common/ean_addon_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "ean-5",
+          "enum_id": 48,
+          "enum_name": "BARCODE_FORMAT_EAN_5",
+          "name": "EAN-5",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/common/ean_addon_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "itf-6",
+          "enum_id": 49,
+          "enum_name": "BARCODE_FORMAT_ITF_6",
+          "name": "ITF-6",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/code2of5/itf_variants_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "gs1-databar-truncated",
+          "enum_id": 50,
+          "enum_name": "BARCODE_FORMAT_GS1_DATABAR_TRUNCATED",
+          "name": "GS1 Databar Truncated",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/common/databar_variants_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "gs1-databar-stacked-omni",
+          "enum_id": 51,
+          "enum_name": "BARCODE_FORMAT_GS1_DATABAR_STACKED_OMNI",
+          "name": "GS1 Databar Stacked Omni",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/common/databar_variants_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "gs1-databar-expanded-stacked",
+          "enum_id": 52,
+          "enum_name": "BARCODE_FORMAT_GS1_DATABAR_EXPANDED_STACKED",
+          "name": "GS1 Databar Expanded Stacked",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/common/databar_variants_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "deutsche-post-identcode",
+          "enum_id": 53,
+          "enum_name": "BARCODE_FORMAT_DEUTSCHE_POST_IDENTCODE",
+          "name": "Deutsche Post Identcode",
+          "dimension": "1D",
+          "category": "Postal",
+          "decoder_file": "src/decoders/code2of5/itf_variants_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "deutsche-post-leitcode",
+          "enum_id": 54,
+          "enum_name": "BARCODE_FORMAT_DEUTSCHE_POST_LEITCODE",
+          "name": "Deutsche Post Leitcode",
+          "dimension": "1D",
+          "category": "Postal",
+          "decoder_file": "src/decoders/code2of5/itf_variants_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "codablock-f",
+          "enum_id": 55,
+          "enum_name": "BARCODE_FORMAT_CODABLOCK_F",
+          "name": "Codablock F",
+          "dimension": "Stacked",
+          "category": "Stacked",
+          "decoder_file": "src/decoders/common/codablock_f_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "code-16k",
+          "enum_id": 56,
+          "enum_name": "BARCODE_FORMAT_CODE_16K",
+          "name": "Code 16K",
+          "dimension": "Stacked",
+          "category": "Stacked",
+          "decoder_file": "src/decoders/common/stacked_1d_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "code-49",
+          "enum_id": 57,
+          "enum_name": "BARCODE_FORMAT_CODE_49",
+          "name": "Code 49",
+          "dimension": "Stacked",
+          "category": "Stacked",
+          "decoder_file": "src/decoders/common/stacked_1d_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "patch-code",
+          "enum_id": 58,
+          "enum_name": "BARCODE_FORMAT_PATCH_CODE",
+          "name": "Patch Code",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/other/patch_code_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "postbar-c10",
+          "enum_id": 59,
+          "enum_name": "BARCODE_FORMAT_POSTBAR_C10",
+          "name": "Postbar C10",
+          "dimension": "1D",
+          "category": "Postal",
+          "decoder_file": "src/decoders/postal/batch9_postal_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "postbar-d22",
+          "enum_id": 60,
+          "enum_name": "BARCODE_FORMAT_POSTBAR_D22",
+          "name": "Postbar D22",
+          "dimension": "1D",
+          "category": "Postal",
+          "decoder_file": "src/decoders/postal/batch9_postal_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "postbar-g12",
+          "enum_id": 61,
+          "enum_name": "BARCODE_FORMAT_POSTBAR_G12",
+          "name": "Postbar G12",
+          "dimension": "1D",
+          "category": "Postal",
+          "decoder_file": "src/decoders/postal/batch9_postal_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "singapore-post",
+          "enum_id": 62,
+          "enum_name": "BARCODE_FORMAT_SINGAPORE_POST",
+          "name": "Singapore Post",
+          "dimension": "1D",
+          "category": "Postal",
+          "decoder_file": "src/decoders/postal/batch9_postal_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "tri-optic",
+          "enum_id": 63,
+          "enum_name": "BARCODE_FORMAT_TRI_OPTIC",
+          "name": "Tri Optic",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/other/code39_variants_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "hibc-code39",
+          "enum_id": 64,
+          "enum_name": "BARCODE_FORMAT_HIBC_CODE39",
+          "name": "HIBC Code39",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/other/code39_variants_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "hibc-code128",
+          "enum_id": 65,
+          "enum_name": "BARCODE_FORMAT_HIBC_CODE128",
+          "name": "HIBC Code128",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/common/extended_variants_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "logmars",
+          "enum_id": 66,
+          "enum_name": "BARCODE_FORMAT_LOGMARS",
+          "name": "Logmars",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/other/code39_variants_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "vin",
+          "enum_id": 67,
+          "enum_name": "BARCODE_FORMAT_VIN",
+          "name": "VIN",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/other/code39_variants_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "code-39-extended",
+          "enum_id": 68,
+          "enum_name": "BARCODE_FORMAT_CODE_39_EXTENDED",
+          "name": "Code 39 Extended",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/common/extended_variants_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "code-93-extended",
+          "enum_id": 69,
+          "enum_name": "BARCODE_FORMAT_CODE_93_EXTENDED",
+          "name": "Code 93 Extended",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/common/extended_variants_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "swiss-post",
+          "enum_id": 70,
+          "enum_name": "BARCODE_FORMAT_SWISS_POST",
+          "name": "Swiss Post",
+          "dimension": "1D",
+          "category": "Postal",
+          "decoder_file": "src/decoders/postal/postal_variants_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "china-post",
+          "enum_id": 71,
+          "enum_name": "BARCODE_FORMAT_CHINA_POST",
+          "name": "China Post",
+          "dimension": "1D",
+          "category": "Postal",
+          "decoder_file": "src/decoders/postal/postal_variants_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "telepen-numeric",
+          "enum_id": 72,
+          "enum_name": "BARCODE_FORMAT_TELEPEN_NUMERIC",
+          "name": "Telepen Numeric",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/common/telepen_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "plessey",
+          "enum_id": 73,
+          "enum_name": "BARCODE_FORMAT_PLESSEY",
+          "name": "Plessey",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/msi/uk_plessey_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "daft",
+          "enum_id": 74,
+          "enum_name": "BARCODE_FORMAT_DAFT",
+          "name": "DAFT",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/other/batch11_decoders.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "dpd",
+          "enum_id": 75,
+          "enum_name": "BARCODE_FORMAT_DPD",
+          "name": "DPD",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/other/batch11_decoders.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "isbn-13",
+          "enum_id": 76,
+          "enum_name": "BARCODE_FORMAT_ISBN_13",
+          "name": "ISBN-13",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/common/ean_upc_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "issn",
+          "enum_id": 77,
+          "enum_name": "BARCODE_FORMAT_ISSN",
+          "name": "ISSN",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/common/ean_upc_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "jan-13",
+          "enum_id": 78,
+          "enum_name": "BARCODE_FORMAT_JAN_13",
+          "name": "JAN-13",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/common/ean_upc_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "nec-2-of-5",
+          "enum_id": 79,
+          "enum_name": "BARCODE_FORMAT_NEC_2_OF_5",
+          "name": "NEC 2 Of 5",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/code2of5/nec_2of5_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "upu-id-tag",
+          "enum_id": 80,
+          "enum_name": "BARCODE_FORMAT_UPU_ID_TAG",
+          "name": "UPU Id Tag",
+          "dimension": "1D",
+          "category": "Postal",
+          "decoder_file": "src/decoders/postal/upu_id_tag_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        },
+        {
+          "id": "posicode",
+          "enum_id": 81,
+          "enum_name": "BARCODE_FORMAT_POSICODE",
+          "name": "Posicode",
+          "dimension": "1D",
+          "category": "1D",
+          "decoder_file": "src/decoders/other/posicode_decoder.cpp",
+          "status": "Implemented / Not independently tested",
+          "verification": "Source file inspected (commit verified)"
+        }
       ]
     }
   ],
   "compatibility_matrix": {
-    "qr-code-model-2": { "universal-qr-barcode-reader": "Documented by upstream", "postaldecode": "Unsupported", "universal-1d-barcode-decoder": "Unsupported" },
-    "postnet": { "universal-qr-barcode-reader": "Unknown", "postaldecode": "Documented by upstream", "universal-1d-barcode-decoder": "Unknown" },
-    "planet": { "universal-qr-barcode-reader": "Unknown", "postaldecode": "Documented by upstream", "universal-1d-barcode-decoder": "Unknown" },
-    "usps-imb": { "universal-qr-barcode-reader": "Unknown", "postaldecode": "Documented by upstream", "universal-1d-barcode-decoder": "Unknown" },
-    "australia-post-4-state": { "universal-qr-barcode-reader": "Unknown", "postaldecode": "Documented by upstream", "universal-1d-barcode-decoder": "Unknown" },
-    "rm4scc": { "universal-qr-barcode-reader": "Unknown", "postaldecode": "Documented by upstream", "universal-1d-barcode-decoder": "Unknown" },
-    "kix": { "universal-qr-barcode-reader": "Unknown", "postaldecode": "Documented by upstream", "universal-1d-barcode-decoder": "Unknown" },
-    "japan-post": { "universal-qr-barcode-reader": "Unknown", "postaldecode": "Documented by upstream", "universal-1d-barcode-decoder": "Unknown" },
-    "korean-postal-authority": { "universal-qr-barcode-reader": "Unknown", "postaldecode": "Documented by upstream", "universal-1d-barcode-decoder": "Unknown" },
-    "royal-mail-mailmark-4-state": { "universal-qr-barcode-reader": "Unknown", "postaldecode": "Partial", "universal-1d-barcode-decoder": "Unknown" },
-    "code-128": { "universal-qr-barcode-reader": "Unknown", "postaldecode": "Unsupported", "universal-1d-barcode-decoder": "Unknown" },
-    "ean-13": { "universal-qr-barcode-reader": "Unknown", "postaldecode": "Unsupported", "universal-1d-barcode-decoder": "Unknown" },
-    "data-matrix-ecc200": { "universal-qr-barcode-reader": "Unknown", "postaldecode": "Unsupported", "universal-1d-barcode-decoder": "Unsupported" },
-    "pdf417": { "universal-qr-barcode-reader": "Unknown", "postaldecode": "Unsupported", "universal-1d-barcode-decoder": "Unsupported" },
-    "aztec-code": { "universal-qr-barcode-reader": "Unknown", "postaldecode": "Unsupported", "universal-1d-barcode-decoder": "Unsupported" }
+    "code-11": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Implemented / Not independently tested",
+      "universal-1d-barcode-decoder": "Implemented / Not independently tested"
+    },
+    "pharmacode-two-track": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Implemented / Not independently tested",
+      "universal-1d-barcode-decoder": "Implemented / Not independently tested"
+    },
+    "datalogic-2-of-5": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Implemented / Not independently tested",
+      "universal-1d-barcode-decoder": "Implemented / Not independently tested"
+    },
+    "coop-2-of-5": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Unsupported",
+      "universal-1d-barcode-decoder": "Unsupported"
+    },
+    "posicode": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Implemented / Not independently tested",
+      "universal-1d-barcode-decoder": "Implemented / Not independently tested"
+    },
+    "gs1-databar-truncated": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Implemented / Not independently tested",
+      "universal-1d-barcode-decoder": "Implemented / Not independently tested"
+    },
+    "gs1-databar-stacked": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Implemented / Not independently tested",
+      "universal-1d-barcode-decoder": "Implemented / Not independently tested"
+    },
+    "gs1-databar-stacked-omnidirectional": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Implemented / Not independently tested",
+      "universal-1d-barcode-decoder": "Implemented / Not independently tested"
+    },
+    "gs1-databar-expanded-stacked": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Implemented / Not independently tested",
+      "universal-1d-barcode-decoder": "Implemented / Not independently tested"
+    },
+    "standard-2-of-5": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Implemented / Not independently tested",
+      "universal-1d-barcode-decoder": "Implemented / Not independently tested"
+    },
+    "interleaved-2-of-5": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Implemented / Not independently tested",
+      "universal-1d-barcode-decoder": "Implemented / Not independently tested"
+    },
+    "itf-14": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Implemented / Not independently tested",
+      "universal-1d-barcode-decoder": "Implemented / Not independently tested"
+    },
+    "iata-2-of-5": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Implemented / Not independently tested",
+      "universal-1d-barcode-decoder": "Implemented / Not independently tested"
+    },
+    "matrix-2-of-5": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Implemented / Not independently tested",
+      "universal-1d-barcode-decoder": "Implemented / Not independently tested"
+    },
+    "code-39": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Implemented / Not independently tested",
+      "universal-1d-barcode-decoder": "Implemented / Not independently tested"
+    },
+    "code-39-extended": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Implemented / Not independently tested",
+      "universal-1d-barcode-decoder": "Implemented / Not independently tested"
+    },
+    "code-32": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Implemented / Not independently tested",
+      "universal-1d-barcode-decoder": "Implemented / Not independently tested"
+    },
+    "code-93": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Implemented / Not independently tested",
+      "universal-1d-barcode-decoder": "Implemented / Not independently tested"
+    },
+    "code-93-extended": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Implemented / Not independently tested",
+      "universal-1d-barcode-decoder": "Implemented / Not independently tested"
+    },
+    "code-128": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Implemented / Not independently tested",
+      "universal-1d-barcode-decoder": "Implemented / Not independently tested"
+    },
+    "gs1-128": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Implemented / Not independently tested",
+      "universal-1d-barcode-decoder": "Implemented / Not independently tested"
+    },
+    "ean-13": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Implemented / Not independently tested",
+      "universal-1d-barcode-decoder": "Implemented / Not independently tested"
+    },
+    "ean-8": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Implemented / Not independently tested",
+      "universal-1d-barcode-decoder": "Implemented / Not independently tested"
+    },
+    "upc-a": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Implemented / Not independently tested",
+      "universal-1d-barcode-decoder": "Implemented / Not independently tested"
+    },
+    "upc-e": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Implemented / Not independently tested",
+      "universal-1d-barcode-decoder": "Implemented / Not independently tested"
+    },
+    "ean-2": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Implemented / Not independently tested",
+      "universal-1d-barcode-decoder": "Implemented / Not independently tested"
+    },
+    "ean-5": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Implemented / Not independently tested",
+      "universal-1d-barcode-decoder": "Implemented / Not independently tested"
+    },
+    "codabar": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Implemented / Not independently tested",
+      "universal-1d-barcode-decoder": "Implemented / Not independently tested"
+    },
+    "msi-plessey": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Implemented / Not independently tested",
+      "universal-1d-barcode-decoder": "Implemented / Not independently tested"
+    },
+    "plessey": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Implemented / Not independently tested",
+      "universal-1d-barcode-decoder": "Implemented / Not independently tested"
+    },
+    "telepen": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Implemented / Not independently tested",
+      "universal-1d-barcode-decoder": "Implemented / Not independently tested"
+    },
+    "telepen-numeric": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Implemented / Not independently tested",
+      "universal-1d-barcode-decoder": "Implemented / Not independently tested"
+    },
+    "pharmacode": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Implemented / Not independently tested",
+      "universal-1d-barcode-decoder": "Implemented / Not independently tested"
+    },
+    "pzn": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Implemented / Not independently tested",
+      "universal-1d-barcode-decoder": "Implemented / Not independently tested"
+    },
+    "gs1-databar-omnidirectional": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Implemented / Not independently tested",
+      "universal-1d-barcode-decoder": "Implemented / Not independently tested"
+    },
+    "gs1-databar-limited": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Implemented / Not independently tested",
+      "universal-1d-barcode-decoder": "Implemented / Not independently tested"
+    },
+    "gs1-databar-expanded": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Implemented / Not independently tested",
+      "universal-1d-barcode-decoder": "Implemented / Not independently tested"
+    },
+    "bc412": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Implemented / Not independently tested",
+      "universal-1d-barcode-decoder": "Implemented / Not independently tested"
+    },
+    "dx-film-edge": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Implemented / Not independently tested",
+      "universal-1d-barcode-decoder": "Implemented / Not independently tested"
+    },
+    "channel-code": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Implemented / Not independently tested",
+      "universal-1d-barcode-decoder": "Implemented / Not independently tested"
+    },
+    "qr-code-model-2": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Implemented / Not independently tested",
+      "universal-1d-barcode-decoder": "Unsupported"
+    },
+    "qr-code-model-1": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Implemented / Not independently tested",
+      "universal-1d-barcode-decoder": "Unsupported"
+    },
+    "micro-qr": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Implemented / Not independently tested",
+      "universal-1d-barcode-decoder": "Unsupported"
+    },
+    "rmqr": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Implemented / Not independently tested",
+      "universal-1d-barcode-decoder": "Unsupported"
+    },
+    "sqrc": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Unsupported",
+      "universal-1d-barcode-decoder": "Unsupported"
+    },
+    "frame-qr": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Unsupported",
+      "universal-1d-barcode-decoder": "Unsupported"
+    },
+    "iqr-code": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Unsupported",
+      "universal-1d-barcode-decoder": "Unsupported"
+    },
+    "data-matrix-ecc200": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Implemented / Not independently tested",
+      "universal-1d-barcode-decoder": "Unsupported"
+    },
+    "gs1-datamatrix": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Unsupported",
+      "universal-1d-barcode-decoder": "Unsupported"
+    },
+    "aztec-code": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Implemented / Not independently tested",
+      "universal-1d-barcode-decoder": "Unsupported"
+    },
+    "aztec-rune": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Unsupported",
+      "universal-1d-barcode-decoder": "Unsupported"
+    },
+    "maxicode": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Implemented / Not independently tested",
+      "universal-1d-barcode-decoder": "Unsupported"
+    },
+    "han-xin-code": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Implemented / Not independently tested",
+      "universal-1d-barcode-decoder": "Unsupported"
+    },
+    "grid-matrix": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Implemented / Not independently tested",
+      "universal-1d-barcode-decoder": "Unsupported"
+    },
+    "dotcode": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Implemented / Not independently tested",
+      "universal-1d-barcode-decoder": "Unsupported"
+    },
+    "code-one": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Implemented / Not independently tested",
+      "universal-1d-barcode-decoder": "Unsupported"
+    },
+    "jab-code": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Implemented / Not independently tested",
+      "universal-1d-barcode-decoder": "Unsupported"
+    },
+    "ultracode": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Implemented / Not independently tested",
+      "universal-1d-barcode-decoder": "Unsupported"
+    },
+    "vericode": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Unsupported",
+      "universal-1d-barcode-decoder": "Unsupported"
+    },
+    "cp-code": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Unsupported",
+      "universal-1d-barcode-decoder": "Unsupported"
+    },
+    "swiss-qr-code": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Unsupported",
+      "universal-1d-barcode-decoder": "Unsupported"
+    },
+    "gs1-dotcode": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Unsupported",
+      "universal-1d-barcode-decoder": "Unsupported"
+    },
+    "pdf417": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Implemented / Not independently tested",
+      "universal-1d-barcode-decoder": "Unsupported"
+    },
+    "compact-pdf417": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Implemented / Not independently tested",
+      "universal-1d-barcode-decoder": "Unsupported"
+    },
+    "micropdf417": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Implemented / Not independently tested",
+      "universal-1d-barcode-decoder": "Unsupported"
+    },
+    "code-49": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Implemented / Not independently tested",
+      "universal-1d-barcode-decoder": "Implemented / Not independently tested"
+    },
+    "code-16k": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Implemented / Not independently tested",
+      "universal-1d-barcode-decoder": "Implemented / Not independently tested"
+    },
+    "codablock-f": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Implemented / Not independently tested",
+      "universal-1d-barcode-decoder": "Implemented / Not independently tested"
+    },
+    "gs1-composite-cc-a": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Implemented / Not independently tested",
+      "universal-1d-barcode-decoder": "Unsupported"
+    },
+    "gs1-composite-cc-b": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Implemented / Not independently tested",
+      "universal-1d-barcode-decoder": "Unsupported"
+    },
+    "gs1-composite-cc-c": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Implemented / Not independently tested",
+      "universal-1d-barcode-decoder": "Unsupported"
+    },
+    "tlc-39": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Unsupported",
+      "universal-1d-barcode-decoder": "Unsupported"
+    },
+    "usps-imb": {
+      "postaldecode": "Implemented / Not independently tested",
+      "universal-qr-barcode-reader": "Implemented / Not independently tested",
+      "universal-1d-barcode-decoder": "Implemented / Not independently tested"
+    },
+    "postnet": {
+      "postaldecode": "Implemented / Not independently tested",
+      "universal-qr-barcode-reader": "Implemented / Not independently tested",
+      "universal-1d-barcode-decoder": "Implemented / Not independently tested"
+    },
+    "planet": {
+      "postaldecode": "Implemented / Not independently tested",
+      "universal-qr-barcode-reader": "Unsupported",
+      "universal-1d-barcode-decoder": "Unsupported"
+    },
+    "rm4scc": {
+      "postaldecode": "Implemented / Not independently tested",
+      "universal-qr-barcode-reader": "Implemented / Not independently tested",
+      "universal-1d-barcode-decoder": "Implemented / Not independently tested"
+    },
+    "royal-mail-mailmark-4-state": {
+      "postaldecode": "Implemented / Not independently tested",
+      "universal-qr-barcode-reader": "Implemented / Not independently tested",
+      "universal-1d-barcode-decoder": "Implemented / Not independently tested"
+    },
+    "kix": {
+      "postaldecode": "Implemented / Not independently tested",
+      "universal-qr-barcode-reader": "Implemented / Not independently tested",
+      "universal-1d-barcode-decoder": "Implemented / Not independently tested"
+    },
+    "australia-post-4-state": {
+      "postaldecode": "Implemented / Not independently tested",
+      "universal-qr-barcode-reader": "Unsupported",
+      "universal-1d-barcode-decoder": "Unsupported"
+    },
+    "japan-post": {
+      "postaldecode": "Implemented / Not independently tested",
+      "universal-qr-barcode-reader": "Implemented / Not independently tested",
+      "universal-1d-barcode-decoder": "Implemented / Not independently tested"
+    },
+    "korean-postal-authority": {
+      "postaldecode": "Implemented / Not independently tested",
+      "universal-qr-barcode-reader": "Implemented / Not independently tested",
+      "universal-1d-barcode-decoder": "Implemented / Not independently tested"
+    },
+    "deutsche-post-identcode": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Implemented / Not independently tested",
+      "universal-1d-barcode-decoder": "Implemented / Not independently tested"
+    },
+    "deutsche-post-leitcode": {
+      "postaldecode": "Unsupported",
+      "universal-qr-barcode-reader": "Implemented / Not independently tested",
+      "universal-1d-barcode-decoder": "Implemented / Not independently tested"
+    }
   }
 }

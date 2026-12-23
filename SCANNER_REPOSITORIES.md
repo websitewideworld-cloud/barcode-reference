@@ -9,13 +9,13 @@
 
 ## Primary Comparison Group (Owner Repositories)
 
-| Repository | GitHub URL | Language | License | Gallery / Image Decoding | Direct Camera | Verification Status |
-|---|---|---|---|---|---|---|
-| `PostalDecode` | https://github.com/websitewideworld-cloud/PostalDecode | C/C++ (CMake) | Other (verify `LICENSE`) | Supported | Supported | Owner-declared; source inspection pending |
-| `universal-qr-barcode-reader` | https://github.com/websitewideworld-cloud/universal-qr-barcode-reader | C++17 (C API, CMake) | MIT | Supported | Requires additional frontend integration | Owner-declared; source inspection pending |
-| `universal-1d-barcode-decoder` | https://github.com/websitewideworld-cloud/universal-1d-barcode-decoder | C++17 (C API, CMake) | Verify `LICENSE` | Supported | Requires additional frontend integration | Owner-declared; enum vs. decoder check pending |
+| Repository | GitHub URL | Commit | Language | License | Formats (Decoder `.cpp` Verified) | Gallery / Image | Direct Camera | Full Report |
+|---|---|---|---|---|---:|---|---|---|
+| `PostalDecode` | https://github.com/websitewideworld-cloud/PostalDecode | `efa46d9` | C/C++ (CMake) | Apache-2.0 | **9 / 9** | Supported | Supported | [`PRIMARY_REPO_POSTALDECODE.md`](PRIMARY_REPO_POSTALDECODE.md) |
+| `universal-qr-barcode-reader` | https://github.com/websitewideworld-cloud/universal-qr-barcode-reader | `bc9a9a8` | C++17 (C API, CMake) | MIT | **100 / 100** | Supported | Requires additional frontend integration | [`PRIMARY_REPO_UNIVERSAL_QR.md`](PRIMARY_REPO_UNIVERSAL_QR.md) |
+| `universal-1d-barcode-decoder` | https://github.com/websitewideworld-cloud/universal-1d-barcode-decoder | `3a0786d` | C++17 (C API, CMake) | MIT | **81 / 81** | Supported | Requires additional frontend integration | [`PRIMARY_REPO_UNIVERSAL_1D.md`](PRIMARY_REPO_UNIVERSAL_1D.md) |
 
-> **Accuracy note:** Because these three repositories were not publicly indexed for automated source inspection during this session, each has its own independent table below with conservative statuses (`Documented by upstream`, `Partial`, `Unsupported`, `Unknown`, `Not independently tested`).
+> **Source-verification note (2026-12-23):** All three repositories were shallow-cloned and directly inspected. The tables below are summary highlights; open each linked `PRIMARY_REPO_*.md` file (or `#repo/<id>` on the website) for the **complete** registered format inventory with exact C API enum IDs and decoder `.cpp` file paths. Note that `Implemented / Not independently tested` confirms the decoder implementation file exists at the inspected commit; it does not claim independent real-world fixture certification.
 
 ### Primary Repo 1 — PostalDecode
 
