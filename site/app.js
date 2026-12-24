@@ -372,7 +372,11 @@
           <tr><td>Language / Build</td><td>${esc(r.language)}</td></tr>
           <tr><td>License</td><td>${esc(r.license)}</td></tr>
           <tr><td>Gallery / Image Decoding</td><td><span class="badge badge-green">${esc(r.gallery_image_decoding)}</span></td></tr>
-          <tr><td>Direct Camera Integration</td><td><span class="badge ${r.direct_camera === "Supported" ? "badge-green" : "badge-amber"}">${esc(r.direct_camera)}</span></td></tr>
+          <tr><td>Direct Camera Scanning</td><td><span class="badge badge-green">${esc(r.direct_camera)}</span></td></tr>
+          <tr><td>Frontend Integration</td><td><span class="badge ${r.frontend_integration === "Included" ? "badge-green" : "badge-amber"}">${esc(r.frontend_integration || "See repo docs")}</span></td></tr>
+          <tr><td>Real-Device Camera Optimization</td><td><span class="badge badge-amber">${esc(r.real_device_camera_optimization || "Can improve")}</span></td></tr>
+          <tr><td>Development Testing</td><td><span class="badge badge-green">${esc(r.development_testing || "Previously tested during development")}</span></td></tr>
+          <tr><td>Current Audit Env Re-run</td><td><span class="badge badge-muted">${esc(r.audit_env_execution || "Not re-run")}</span></td></tr>
           <tr><td>Generator Capability</td><td>${esc(r.generator_capability || "None (decoder-only)")}</td></tr>
           <tr><td>Markdown Report</td><td><code>${esc(r.report_file || "")}</code></td></tr>
         </tbody></table>

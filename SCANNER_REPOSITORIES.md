@@ -15,7 +15,15 @@
 | `universal-qr-barcode-reader` | https://github.com/websitewideworld-cloud/universal-qr-barcode-reader | `bc9a9a8` | C++17 (C API, CMake) | MIT | **100 / 100** | Supported | Requires additional frontend integration | [`PRIMARY_REPO_UNIVERSAL_QR.md`](PRIMARY_REPO_UNIVERSAL_QR.md) |
 | `universal-1d-barcode-decoder` | https://github.com/websitewideworld-cloud/universal-1d-barcode-decoder | `3a0786d` | C++17 (C API, CMake) | MIT | **81 / 81** | Supported | Requires additional frontend integration | [`PRIMARY_REPO_UNIVERSAL_1D.md`](PRIMARY_REPO_UNIVERSAL_1D.md) |
 
-> **Source-verification note (2026-12-23):** All three repositories were shallow-cloned and directly inspected. The tables below are summary highlights; open each linked `PRIMARY_REPO_*.md` file (or `#repo/<id>` on the website) for the **complete** registered format inventory with exact C API enum IDs and decoder `.cpp` file paths. Note that `Implemented / Not independently tested` confirms the decoder implementation file exists at the inspected commit; it does not claim independent real-world fixture certification.
+> **Fair evidence standard (applied identically to primary and external repos):** Source-file presence, unit-test existence, independent-fixture existence, and runtime test execution are tracked as separate dimensions. `cmake`/`ctest`/`ninja` are not installed in this local audit environment (only `C:\MinGW\bin\g++.exe` was found), so CMake test suites were **not executed** here for either primary or external C/C++ repositories.
+
+| Primary Repository | Commit | Gallery / Image | Direct Camera | Frontend Integration | Real-Device Camera Opt. | Dev Testing | Audit Env Re-run |
+|---|---|---|---|---|---|---|---|
+| `PostalDecode` | `efa46d9` | Tested and working | Tested and working | Included | Can improve | Previously tested | Not re-run (`cmake`/`ctest` absent) |
+| `universal-qr-barcode-reader` | `bc9a9a8` | Tested and working | Tested and working | Additional setup required | Can improve | Previously tested | Not re-run (`cmake`/`ctest` absent) |
+| `universal-1d-barcode-decoder` | `3a0786d` | Tested and working | Tested and working | Additional setup required | Can improve | Previously tested | Not re-run (`cmake`/`ctest` absent) |
+
+> **Source-verification note (2026-12-23):** All three repositories were shallow-cloned and directly inspected. The tables below are summary highlights; open each linked `PRIMARY_REPO_*.md` file (or `#repo/<id>` on the website) for the **complete** registered format inventory with exact C API enum IDs and decoder `.cpp` file paths.
 
 ### Primary Repo 1 — PostalDecode
 

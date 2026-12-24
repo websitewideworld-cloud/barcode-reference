@@ -21,5 +21,14 @@ Authoritative JSON Schema: [`data/schema/symbology.schema.json`](data/schema/sym
 ```bash
 python scripts/verify_taxonomy.py
 python scripts/validate_database.py
+python scripts/audit_completeness.py
 python scripts/build_site_data.py
 ```
+
+## Fair Evidence Policy (Primary & External Repositories)
+Every scanner or generator entry — whether one of the three primary repositories or an external library — is evaluated using the same evidence dimensions:
+1. **Decoder/encoder implementation exists** (source file verified).
+2. **Unit tests exist** (test file path recorded).
+3. **Independent fixtures exist** (non-self-generated vector with provenance).
+4. **Runtime test execution** (reported as executed only when actually run in the current environment).
+5. **Frontend camera integration** is tracked separately from core decoder verification.
